@@ -546,6 +546,76 @@ dialog::backdrop { background:#202b4080; }
   .performance-table tbody th, .performance-table td { font-size:.73rem; }
   .performance-table th { white-space:normal; }
 }
+
+.workspace { max-width:1210px; }
+.content { padding:16px 21px 19px; }
+.page-head h1 { font-size:clamp(1.3rem, 3.1vw, 1.8rem); }
+.stock-metric { padding:10px 13px; gap:4px; background:#fff; }
+.stock-metric .metric-value { font-size:clamp(1.35rem, 3.7vw, 2rem); }
+.stock-metric:nth-child(2) { border-color:#aabed6; background:#f4f8fd; }
+.stock-metric:nth-child(2):hover { background:#e9f2fc; }
+.stock-metric .metric-name { font-weight:620; }
+.stock-note { font-size:.78rem; }
+
+.executive-grid {
+  display:grid;
+  grid-template-columns:minmax(0, .87fr) minmax(0, 1.13fr);
+  align-items:stretch;
+  gap:10px;
+  margin-top:10px;
+}
+.executive-grid > .panel { padding:11px 12px; }
+.attention-panel { margin:0; }
+.attention-panel .section-title, .performance-panel .section-title { margin-bottom:6px; }
+.attention-grid { grid-template-columns:1fr; gap:6px; }
+.attention-item { padding:7px 8px; border-color:#e2d9d2; background:#fffcf8; }
+.attention-heading { display:flex; align-items:baseline; justify-content:space-between; gap:3px 8px; flex-wrap:wrap; }
+.attention-heading h3 { font-weight:670; font-size:.83rem; }
+.attention-amount { white-space:nowrap; font-size:.94rem; font-variant-numeric:tabular-nums; }
+.attention-context { display:flex; flex-wrap:wrap; gap:2px 8px; color:var(--muted); line-height:1.25; font-size:.73rem; }
+.attention-attribution { font-size:.72rem; }
+.attention-attribution > span { white-space:nowrap; }
+.attention-direction { font-size:.73rem; }
+.attention-direction strong { font-weight:650; }
+
+.performance-table th, .performance-table td { padding:5px 6px; }
+.performance-table tbody tr.outcome-key { background:#eef4fb; }
+.performance-table tbody tr.outcome-key > th { color:#1e3858; font-weight:690; }
+.performance-table tbody tr.outcome-key .current-cell .value-link { font-size:.86rem; }
+.performance-table tbody tr.outcome-detail > th { padding-inline-start:13px; color:#50647d; font-weight:530; }
+.horizon-label { display:inline-block; padding:0 2px; color:#526984; font-size:.68rem; font-weight:550; white-space:nowrap; }
+.panel-note { margin-top:7px; }
+
+.overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.overview-grid .panel { padding:11px 12px; }
+.overview-waterfall { grid-column:auto; }
+.overview-grid .overview-waterfall .flow-plot { height:182px; }
+.cohort-overview .chart { height:158px; }
+.portfolio-overview { grid-column:1/-1; }
+.portfolio-overview .risk-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:12px; }
+.portfolio-overview .risk-list li { border-top:0; }
+
+@media (max-width:980px) {
+  .portfolio-overview .risk-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .attention-heading { display:block; }
+}
+@media (max-width:780px) {
+  .executive-grid { grid-template-columns:1fr; }
+  .attention-heading { display:flex; }
+}
+@media (max-width:680px) {
+  .content { padding:13px 10px 16px; }
+  .stock-metric { padding:7px 6px; }
+  .stock-metric .metric-value { font-size:clamp(.97rem, 3.8vw, 1.4rem); }
+  .stock-note { font-size:.69rem; }
+  .overview-grid { grid-template-columns:1fr; }
+  .performance-table th, .performance-table td { padding:5px 3px; }
+  .performance-table tbody tr.outcome-detail > th { padding-inline-start:7px; }
+  .performance-table tbody tr.outcome-key .current-cell .value-link { font-size:.75rem; }
+}
+@media (max-width:480px) {
+  .portfolio-overview .risk-list { grid-template-columns:1fr; }
+}
 </style>
 </head>
 <body>
@@ -736,6 +806,9 @@ const Model = (() => {
   function band(invoice, date) {
     const age = date - invoice.due;
     return age <= 0 ? 0 : age <= 30 ? 1 : age <= 60 ? 2 : age <= 90 ? 3 : 4;
+  }
+  function latestPromise(invoice, date) {
+    return invoice.promises.findLast(promise => promise.recorded <= date);
   }
   function status(invoice, date) {
     if (invoice.due >= date || balance(invoice, date) <= 0) return null;
@@ -954,23 +1027,32 @@ const Model = (() => {
       alerts.push({ kind: 'cohort', amount: d30Remaining, proportion: 1 - d30.live.ratio, delta: -drop,
         read: invoice => invoice.due <= end && months.has(monthShift(invoice.due, 0)) ? invoice.amount - paid(invoice, invoice.due + 30) : 0 });
     }
-    function attribution(read, key, reference) {
+    function attribution(affected, key, reference) {
       const totals = new Map();
-      for (const invoice of scope) {
-        const amount = read(invoice);
-        if (amount > 0) totals.set(invoice[key], (totals.get(invoice[key]) ?? 0) + amount);
+      for (const { invoice, amount } of affected) {
+        totals.set(invoice[key], (totals.get(invoice[key]) ?? 0) + amount);
       }
       const top = [...totals].sort((a, b) => b[1] - a[1])[0];
       if (!top) return null;
       const entity = reference.find(item => item.id === top[0]);
       return entity ? { id: entity.id, name: entity.name, amount: top[1] } : null;
     }
-    return { yearBefore, balancedCohorts, comparisonCohorts, comparisons, recovery, recoveryBefore,
-      alerts: alerts.sort((a, b) => b.amount - a.amount).map(({ read, ...alert }) => ({
-        ...alert, agency: attribution(read, 'agency', agencies), owner: attribution(read, 'owner', people)
-      }))
-    };
+    const signals = alerts.sort((a, b) => b.amount - a.amount).map(({ read, ...alert }) => {
+      const affected = scope.map(invoice => ({ invoice, amount: read(invoice) })).filter(row => row.amount > 0);
+      const evidence = {};
+      if (alert.kind === 'critical') {
+        evidence.withoutDate = sum(affected, ({ invoice, amount }) =>
+          (latestPromise(invoice, end)?.planned ?? -Infinity) < end ? amount : 0);
+      }
+      if (alert.kind === 'old') {
+        evidence.oldest = Math.max(0, ...affected.map(({ invoice }) => end - invoice.due));
+      }
+      return { ...alert, ...evidence, agency: attribution(affected, 'agency', agencies),
+        owner: attribution(affected, 'owner', people) };
+    });
+    return { yearBefore, balancedCohorts, comparisonCohorts, comparisons, recovery, recoveryBefore, alerts: signals };
   }
+
   function select(filters, at) {
     return invoices.filter(invoice => invoice.issued <= at &&
       (!filters.a || filters.a === invoice.agency) && (!filters.m || filters.m === invoice.owner) &&
@@ -1278,15 +1360,17 @@ function cohortSpec(row, end, offset) {
 function performance(data, executive) {
   const labels = comparisonRange();
   const lines = [
-    { key: 'delay', label: 'Средневзвешенная фактическая просрочка', now: data.settlement.delay,
+    { key: 'delay', label: 'Средневзвешенная фактическая просрочка', now: data.settlement.delay, featured: true,
       before: data.previousSettlement.delay, format: days, delta: days, preference: -1 },
     ...executive.comparisons.map(item => ({
       key: 'cohort', label: 'Доля погашения к ' + checkpointLabels[Model.offsets.indexOf(item.offset)],
       now: item.live.ratio, before: item.prior.ratio, format: percent, delta: pointsFormat, preference: 1,
       live: cohortSpec(item.live, period.end, item.offset), prior: cohortSpec(item.prior, period.previousEnd, item.offset),
-      pairs: item.count
+      featured: item.offset === 0, pairs: item.count,
+      display: item.offset === 0 ? 'Погашение по когортам' : 'К сроку + ' + item.offset + ' дн.',
+      horizonLabel: checkpointLabels[Model.offsets.indexOf(item.offset)]
     })),
-    { key: 'oldRate', label: 'Доля погашения старой просрочки', now: executive.recovery,
+    { key: 'oldRate', label: 'Погашение старой просрочки', now: executive.recovery, featured: true,
       before: executive.recoveryBefore, format: percent, delta: pointsFormat, preference: 1 }
   ];
   return `<section class="panel performance-panel" aria-labelledby="performance-title">
@@ -1299,18 +1383,21 @@ function performance(data, executive) {
         const delta = change(line.now, line.before, line.delta, line.preference);
         const basis = line.prior ?? priorWindow();
         const label = { label: line.label };
-        return `<tr><th scope="row">${line.label}${line.pairs !== undefined ? ` <small title="Число пар зрелых месячных когорт">${line.pairs || '—'}</small>` : ''}</th>
+        const horizon = line.horizonLabel
+          ? ` <span class="horizon-label" title="${line.horizonLabel === 'D0' ? 'Погашено к договорному сроку' : line.label}">${line.horizonLabel === 'D0' ? 'к сроку · ' : ''}${line.horizonLabel}</span>` : '';
+        return `<tr class="${line.featured ? 'outcome-key' : 'outcome-detail'}">
+          <th scope="row">${line.display ?? line.label}${horizon}</th>
           <td class="number prior-cell">${drill(line.key, line.format(line.before), { ...basis, ...label })}</td>
           <td class="number current-cell">${drill(line.key, line.format(line.now), { ...line.live, ...label, baseline: line.before !== null ? basis : null })}</td>
           <td class="number ${delta.mood}">${delta.text}</td></tr>`;
       }).join('')}</tbody></table>`)}
-    <p class="panel-note">Когорты за 6 месяцев до каждого среза. Для каждого горизонта сравниваются только пары, зрелые в обоих периодах.</p>
+    <p class="panel-note">Для каждого горизонта взяты сопоставимые когорты из шести месяцев до среза. Включены только завершённые горизонты.</p>
   </section>`;
 }
 const alertCopy = {
-  critical: { title: 'Критическая просрочка', share: 'от всей просрочки', direction: 'Уточнить сроки поступлений по критическим счетам.', key: 'critical' },
+  critical: { title: 'Критическая просрочка', share: 'от всей просрочки', direction: 'Сверить даты поступлений по критическим счетам.', key: 'critical' },
   overdue: { title: 'Доля просрочки выросла', share: 'от общей ДЗ', direction: 'Проверить агентства с крупнейшей просрочкой.', key: 'overdue' },
-  old: { title: 'Старая просрочка остаётся открытой', share: 'от старой просрочки на начало', direction: 'Уточнить план погашения старых счетов.', key: 'oldOpen' },
+  old: { title: 'Старая просрочка остаётся открытой', share: 'от старой просрочки на начало', direction: 'Согласовать ближайший платёж и график погашения.', key: 'oldOpen' },
   cohort: { title: 'Погашение к D+30 замедлилось', share: 'от суммы сопоставимых когорт', direction: 'Проверить причины задержек по этим когортам.', key: 'cohortOpen' }
 };
 function attention(executive, hasData = true) {
@@ -1329,17 +1416,24 @@ function attention(executive, hasData = true) {
     const config = item.kind === 'cohort' ? cohortSpec(executive.comparisons[1].live, period.end, 30) : {};
     const agency = renderEntity(item.agency, 'a', 'agencies');
     const owner = renderEntity(item.owner, 'm', 'people');
+    let evidence = '';
+    if (item.kind === 'old' && item.oldest) evidence = `Самый давний счёт просрочен на ${whole.format(item.oldest)} дн.`;
+    if (item.kind === 'critical' && item.withoutDate) {
+      evidence = item.withoutDate === item.amount ? 'По всем этим счетам нет действующей даты оплаты.'
+        : `На ${amountM(item.withoutDate)} нет действующей даты оплаты.`;
+    }
+    const direction = item.kind === 'critical' && item.withoutDate
+      ? 'Подтвердить даты ожидаемых поступлений.' : copy.direction;
     return `<article class="attention-item" data-alert="${item.kind}">
-      <h3>${copy.title}</h3>
-      <p class="attention-measure"><strong>${drill(copy.key, amountM(item.amount), { ...config, label: copy.title })}</strong>
-        <span>${percent(item.proportion)} ${copy.share}</span></p>
-      <p class="attention-delta">${deltaLine}</p>
+      <div class="attention-heading"><h3>${copy.title}</h3>
+        <strong class="attention-amount">${drill(copy.key, amountM(item.amount), { ...config, label: copy.title })}</strong></div>
+      <p class="attention-context"><span>${percent(item.proportion)} ${copy.share}</span><span>${deltaLine}</span></p>
       ${agency || owner ? `<p class="attention-attribution">${agency ? 'Агентство · ' + agency : ''}
-        ${owner ? '<br>Ответственный по портфелю · ' + owner : ''}</p>` : ''}
-      <p class="attention-direction">${copy.direction}</p>
+        ${owner ? '<br>Ответственный · ' + owner : ''}</p>` : ''}
+      <p class="attention-direction">${evidence ? `<strong>${evidence}</strong> ` : ''}${direction}</p>
     </article>`;
   }).join('');
-  return `<section class="attention-panel" aria-labelledby="attention-title">
+  return `<section class="panel attention-panel" aria-labelledby="attention-title">
     <div class="section-title"><h2 id="attention-title">Требует внимания</h2>
       <button type="button" class="panel-link rule-link" data-rule-open>Настроить пороги</button></div>
     ${count ? `<div class="attention-grid">${alerts}</div>`
@@ -1368,17 +1462,19 @@ function overview(data, executive) {
     ${stockMetric('overdue', last.overdue, yoy.overdue, yoy)}
     ${stockMetric('share', last.share, yoy.share, yoy, true)}
     </section>
-    ${attention(executive, Boolean(last.total || data.movement.first.total || data.settlement.volume || data.movement.cash || executive.comparisons[0].count))}
-    ${performance(data, executive)}
+    <div class="executive-grid">
+      ${attention(executive, Boolean(last.total || data.movement.first.total || data.settlement.volume || data.movement.cash || executive.comparisons[0].count))}
+      ${performance(data, executive)}
+    </div>
     <div class="overview-grid">
-      <article class="panel cohort-overview">${heading('Погашение по когортам', '', detailsLink('discipline', 'Все когорты'))}
+      <article class="panel cohort-overview">${heading('Погашение по когортам', 'Доля оплаченной суммы к выбранному сроку', detailsLink('discipline', 'Все когорты'))}
         <div class="horizon-picker" role="group" aria-label="Горизонт погашения">${checkpointLabels.map((label, index) =>
           `<button type="button" class="button" data-horizon="${index}" aria-pressed="${index === horizon}">${label}</button>`).join('')}</div>
         <div id="executive-cohort"></div>
       </article>
-      <article class="panel">${heading('Задолженность по светофору', '', detailsLink('risk', 'Риски'))}
-        ${portfolioLights(last)}</article>
       ${overviewWaterfall(data.movement)}
+      <article class="panel portfolio-overview">${heading('Задолженность по светофору', '', detailsLink('risk', 'Риски'))}
+        ${portfolioLights(last)}</article>
     </div>`;
 }
 
