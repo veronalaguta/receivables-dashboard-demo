@@ -174,7 +174,7 @@ tr:last-child td, tbody tr:last-child th { border-bottom-color: transparent; }
 .wf-col strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .recon { margin-top: 14px; border-radius: 7px; padding: 9px 10px; background: #e9f7f0; color: #0c614b; font-size: .79rem; line-height: 1.45; }
 .recon.fail { background: #fcebf0; color: var(--danger); }
-.transition-table { min-width: 750px; }
+.transition-table { min-width: 850px; }
 .person-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
 .person-tabs button { font-size: .83rem; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 7px; background: white; color: #484b64; }
 .person-tabs button[aria-pressed="true"] { color: #5138b2; background: #eee9ff; border-color: #d7cdf8; font-weight: 710; }
@@ -382,9 +382,10 @@ const Model = (() => {
         const due = issued + terms;
         const amount = pick(100, 1450) * 1000;
         const score = rand() + agency.bias + shock;
-        const delay = score <= .63 ? pick(-15, 0)
+        const baseDelay = score <= .63 ? pick(-15, 0)
           : score < .88 ? pick(4, 25) : score < 1.02 ? pick(33, 54)
           : score < 1.16 ? pick(65, 98) : pick(107, 151);
+        const delay = baseDelay >= 65 && (invoices.length + 1) % 53 === 18 ? baseDelay + 106 : baseDelay;
         const finalPay = due + delay;
         const payments = [];
         if (delay > 8 && rand() < .56) {
@@ -474,6 +475,7 @@ const Model = (() => {
     const last = snapshot(scope, end);
     let issued = 0, received = 0, newLate = 0, newPaid = 0, oldPaid = 0, delayedDays = 0;
     const transition = statuses.map(() => statuses.map(() => 0));
+    const transitionPaid = statuses.map(() => 0);
     for (const invoice of scope) {
       if (invoice.issued >= start && invoice.issued <= end) issued += invoice.amount;
       received += paid(invoice, end) - paid(invoice, start - 1);
@@ -482,15 +484,17 @@ const Model = (() => {
       if (invoice.due < start - 1) {
         const collected = paid(invoice, end) - paid(invoice, start - 1);
         oldPaid += collected;
+        const openingStatus = status(invoice, start - 1);
+        transitionPaid[openingStatus] += collected;
         const closing = balance(invoice, end);
-        if (closing) transition[status(invoice, start - 1)][status(invoice, end)] += closing;
+        if (closing) transition[openingStatus][status(invoice, end)] += closing;
       } else if (invoice.due < end) {
         const atDue = balance(invoice, invoice.due);
         newLate += atDue;
         newPaid += paid(invoice, end) - paid(invoice, invoice.due);
       }
     }
-    return { first, last, issued, received, newLate, newPaid, oldPaid, transition,
+    return { first, last, issued, received, newLate, newPaid, oldPaid, transition, transitionPaid,
       paidDelay: oldPaid + newPaid ? delayedDays / (oldPaid + newPaid) : null,
       totalCheck: first.total + issued - received - last.total,
       lateCheck: first.overdue + newLate - oldPaid - newPaid - last.overdue };
@@ -942,11 +946,11 @@ function movementView(data) {
       outflow('Оплата старой просрочки', value.oldPaid), outflow('Оплата новой просрочки', value.newPaid),
       total('Просрочка на конец', value.last.overdue)
     ], value.lateCheck)}
-    <article class="panel">${header('Переходы по светофору', 'Остаток на конец по счетам, просроченным уже на начало периода · млн ₽')}
+    <article class="panel">${header('Переходы по светофору', 'Конечный статус и сумма погашения по счетам, просроченным уже на начало периода · млн ₽')}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Переходы по светофору просрочки"><table class="transition-table">
-      <thead><tr><th scope="col">На начало / на конец</th>${bands.map(band => `<th scope="col" class="number">${band.name}</th>`).join('')}</tr></thead>
+      <thead><tr><th scope="col">На начало / на конец</th>${bands.map(band => `<th scope="col" class="number">${band.name}</th>`).join('')}<th scope="col" class="number">Погашено</th></tr></thead>
       <tbody>${value.transition.map((row, i) => `<tr><th scope="row">${dot(bands[i].color)}&nbsp; ${bands[i].name}</th>
-      ${row.map(amount => `<td class="number" title="${exact(amount)}">${amount ? decimal.format(amount / 1e6) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>
+      ${[...row, value.transitionPaid[i]].map(amount => `<td class="number" title="${exact(amount)}">${amount ? decimal.format(amount / 1e6) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>
   </div>`;
 }
 function personName(person) {
