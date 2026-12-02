@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Интерактивный демонстрационный дашборд дебиторской задолженности на вымышленных данных.">
+  <meta name="description" content="Интерактивный демонстрационный дашборд дебиторской задолженности. Все данные вымышлены.">
   <link rel="icon" href="data:,">
   <title>Дебиторская задолженность · Демонстрация</title>
   <style>
@@ -246,6 +246,175 @@ dd { color: var(--muted); margin: 0; font-size: .84rem; line-height: 1.55; }
   .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .tabs a { font-size: .68rem; }
 }
+
+/* Управленческие разделы и детализация */
+:root { --ink:#171c32; --bg:#f4f6fb; --edge:#e1e6f0; --muted:#565f78; --primary:#5746ba; }
+.workspace { grid-template-columns: 220px minmax(0,1fr); }
+.rail { background:#1b2038; }
+.rail-inner { padding-top: 23px; }
+.brand { margin-bottom: 40px; }
+.brand-icon { background:#7966e8; }
+.tabs a { white-space: normal; font-size:.84rem; min-height:42px; }
+.tabs a[aria-current="page"] { background:#353052; border-color:#494369; }
+.risk-icon { border:1.5px solid currentColor; border-radius:50%; display:grid; place-items:center; font-size:.7rem; font-weight:700; }
+.risk-icon::after { content:"!"; }
+.agency-icon { border:1.5px solid currentColor; border-radius:3px; height:12px; }
+.agency-icon::after { content:""; position:absolute; inset:-5px 3px auto; height:4px; border:1.4px solid currentColor; border-bottom:0; border-radius:2px 2px 0 0; }
+.topbar { min-height:56px; }
+.content { padding-top:25px; }
+.page-head { margin-bottom:18px; }
+h1 { font-size:clamp(1.8rem, 3.2vw, 2.45rem); letter-spacing:-.043em; }
+.page-head p { margin-top:6px; }
+.filters { grid-template-columns:repeat(7,minmax(0,1fr)) auto; gap:9px; padding:11px 12px; margin-bottom:19px; }
+.filters label { font-size:.73rem; }
+.filters input { width:100%; min-width:0; color:var(--ink); background:#fafafe; border:1px solid #e6e6f0; border-radius:7px; padding:5px 6px; height:36px; font:inherit; font-size:.84rem; }
+.filters select { font-size:.82rem; padding-left:7px; }
+.clear-filters { margin-inline:1px; font-size:.76rem; }
+.filter-note { margin:-8px 0 13px; font-size:.82rem; color:#5b4b8a; }
+.section-head { margin-bottom:8px; }
+.metric { border-radius:10px; padding:11px 10px 10px; text-align:left; color:var(--ink); width:100%; box-shadow:none; }
+.metric h3 { min-height:30px; line-height:1.25; }
+.metric-value { font-size:clamp(1.25rem,2.1vw,1.96rem); }
+.metric-note { min-height:20px; margin-top:6px; }
+.metric:hover, .metric:focus-visible { border-color:#998ae3; background:#f7f4ff; }
+.metric.primary:hover { background:#e9e2ff; }
+.overview-grid,.split { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:13px; margin-top:13px; }
+.overview-grid { grid-template-columns:minmax(0,1.67fr) minmax(0,1fr); }
+.panel { box-shadow:none; border-radius:10px; padding:15px; }
+.panel-head { margin-bottom:12px; }
+.panel-head p { font-size:.79rem; }
+.panel-kicker { color:var(--muted); font-weight:640; font-size:.75rem; }
+.chart { margin-top:6px; height:197px; }
+.status-bar { height:13px; margin:9px 0 6px; }
+.risk-list li { padding:5px 0; }
+.insights { margin-top:13px; }
+.insight { box-shadow:none; padding:10px; }
+.insights h2 { font-size:1rem; }
+.insight h3 { font-size:.83rem; }
+.insight p { margin-top:3px; font-size:.77rem; }
+.insight .value-link { margin-top:4px; }
+.risk-overview h3 { margin-top:9px; }
+.risk-overview .movement-rows { gap:6px; }
+.risk-overview .track { height:5px; }
+.risk-overview .movement-label { font-size:.76rem; }
+.risk-divider { margin:8px 0 0; border:0; border-top:1px solid #eaebf3; }
+.value-link { display:inline; color:#4e3ba6; padding:0; border:0; background:none; text-decoration:underline; text-underline-offset:2px; text-decoration-color:#c3b9eb; font:inherit; font-weight:650; white-space:nowrap; }
+.value-link:hover { color:#351f96; text-decoration-color:currentColor; }
+.value-link.minor { font-size:.75rem; font-weight:600; }
+.overview-grid+.insights,.stack+.insights { margin-bottom:4px; }
+.mini { box-shadow:none; }
+.mini .value-link { font-size:inherit; }
+.mini-grid { margin-bottom:13px; }
+.wf-wrap { padding-bottom:6px; }
+.wf-col strong .value-link { font-size:.77rem; }
+.tabular { font-variant-numeric:tabular-nums; }
+.profile-grid { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.profile-card { min-width:0; padding:12px; background:white; border:1px solid var(--edge); border-radius:9px; }
+.profile-card strong { display:block; font-size:1.15rem; }
+.profile-card p { color:var(--muted); font-size:.79rem; line-height:1.45; }
+.compacts { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 13px; }
+.compacts button[aria-pressed="true"] { border-color:#a595e0; color:#4f3aa5; background:#f0ebff; font-weight:680; }
+.button { display:inline-flex; align-items:center; justify-content:center; border-radius:7px; min-height:34px; padding:6px 10px; border:1px solid #dfd9f3; color:#4b399f; background:#fff; font-size:.81rem; font-weight:640; white-space:nowrap; }
+.button:hover { border-color:#907fd6; }
+.button.filled { background:#5947bd; color:#fff; border-color:#5947bd; }
+.button:disabled { opacity:.45; cursor:default; }
+.cash-table { min-width:480px; }
+.cash-table td:last-child { min-width:100px; }
+.cash-bar { display:grid; gap:2px; min-width:60px; padding:2px 0; }
+.cash-bar i { display:block; height:4px; border-radius:2px; background:#aa9ae5; }
+.cash-bar i+i { background:#5b4ac0; }
+.risk-table { min-width:625px; }
+.compact-table { min-width:660px; }
+.chip { display:inline-flex; align-items:center; gap:5px; line-height:1.25; padding:4px 6px; border-radius:5px; background:#f1eefb; color:#55488a; font-size:.72rem; white-space:nowrap; }
+.time-mark { display:inline-flex; margin-bottom:3px; font-size:.76rem; color:var(--muted); }
+.cohort-toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; }
+.status-ok { color:#087354; }
+.status-bad { color:#a4354b; }
+.drawer { position:fixed; margin:0 0 0 auto; inset:0 0 0 auto; height:100dvh; width:min(920px,100%); max-width:100vw; max-height:100dvh; border:0; border-radius:12px 0 0 12px; background:#f8f9fd; }
+.drawer[open] { display:flex; flex-direction:column; }
+.drawer-top { background:#fff; border-bottom:1px solid var(--edge); display:flex; justify-content:space-between; gap:8px; align-items:center; padding:16px 21px; }
+.drawer-top h2 { font-size:1.35rem; letter-spacing:-.034em; margin-top:3px; }
+.drawer-top h2:focus { outline:none; }
+.drawer-eyebrow { font-size:.72rem; font-weight:650; color:#5f538e; }
+.drawer-body { padding:17px 21px 24px; overflow:auto; flex:1; }
+.drill-summary { padding:12px 13px; border-radius:8px; background:#eeebfb; color:#3e326d; margin:0 0 12px; }
+.drill-summary strong { display:block; font-size:1.28rem; letter-spacing:-.025em; }
+.drill-summary p { font-size:.79rem; line-height:1.45; margin-top:5px; }
+.drill-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:12px; }
+.drill-path { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.drill-path .button { min-height:31px; white-space:normal; }
+.drill-groups { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.drill-groups small { display:block; font-size:.69rem; font-weight:500; margin-left:6px; }
+.invoice-list { min-width:700px; }
+.invoice-list .number { text-align:right; }
+.drill-list-panel { margin-bottom:12px; }
+.invoice-card { margin-bottom:12px; padding:14px; border:1px solid var(--edge); border-radius:9px; background:#fff; }
+.invoice-card header { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin-bottom:10px; }
+.invoice-card .data { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:9px 0 14px; }
+.invoice-card .data span { font-size:.78rem; color:var(--muted); }
+.invoice-card .data b { display:block; color:var(--ink); margin-top:4px; font-size:.84rem; font-weight:670; }
+.invoice-card .events { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.invoice-card h4 { margin:0 0 5px; font-size:.8rem; }
+.invoice-card ul { margin:0; padding-left:17px; color:var(--muted); font-size:.76rem; line-height:1.5; }
+.dialog-body { max-width:640px; }
+@media (max-width:1250px) {
+  .filters { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .clear-filters { justify-self:start; }
+}
+@media (max-width:1210px) {
+  .workspace { grid-template-columns:190px minmax(0,1fr); }
+  .metric h3 { min-height:21px; }
+}
+@media (max-width:980px) {
+  .overview-grid,.split { grid-template-columns:minmax(0,1fr); }
+  .profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:910px) {
+  .workspace { grid-template-columns:165px minmax(0,1fr); }
+  .tabs a { gap:7px; padding-inline:8px; }
+}
+@media (max-width:690px) {
+  .workspace { display:block; }
+  .rail-inner { padding-top:9px; }
+  .brand { margin-bottom:4px; }
+  .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+  .tabs a { text-align:center; font-size:.71rem; padding:3px; min-height:30px; }
+  .topbar { min-height:42px; }
+  .content { padding-top:17px; }
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)); padding:9px; gap:7px; margin-bottom:14px; }
+  .filters label:first-child { grid-column:auto; }
+  .clear-filters { grid-column:auto; justify-self:end; min-height:36px; }
+  .metric { padding:8px 6px; }
+  .metric h3 { min-height:27px; }
+  .metric-note { font-size:.63rem; }
+  .metric-value { font-size:clamp(1.1rem, 4.7vw, 1.65rem); }
+  .panel { padding:12px; }
+  .invoice-card .events, .invoice-card .data { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .drawer-top, .drawer-body { padding-inline:12px; }
+}
+@media (max-width:360px) {
+  .profile-grid { grid-template-columns:1fr; }
+  .invoice-card .events { grid-template-columns:1fr; }
+}
+.no-top { margin-top:0; }
+.cohort-center { text-align:center; }
+.chart-selection { display:flex; flex-wrap:wrap; gap:5px 12px; align-items:center; font-size:.78rem; color:#514495; padding:7px 8px; border-radius:6px; background:#f2effc; }
+.chart-selection[hidden] { display:none; }
+.pager { display:flex; align-items:center; justify-content:flex-end; gap:9px; margin-top:10px; }
+tfoot th { border-top:1px solid var(--edge); border-bottom:0; color:var(--ink); }
+@media (max-width:690px) {
+  .wf-col { grid-template-rows:125px minmax(34px,auto) auto; }
+}
+.extra-filters { display:contents; }
+.extra-toggle { display:none; }
+.invoice-card h3:focus { outline:none; }
+@media (max-width:690px) {
+  .tabs .nav-icon { display:none; }
+  .extra-toggle { display:flex; grid-column:1/-1; justify-self:start; min-height:30px; }
+  .extra-filters:not(.expanded) { display:none; }
+}
+.mini-grid.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:980px) { .mini-grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>
 </head>
 <body>
@@ -253,17 +422,19 @@ dd { color: var(--muted); margin: 0; font-size: .84rem; line-height: 1.55; }
   <div class="workspace">
     <aside class="rail" aria-label="Разделы отчёта">
       <div class="rail-inner">
-        <a class="brand" href="#overview" aria-label="Финансовая аналитика, обзор">
+        <a class="brand" href="#overview" data-tab="overview" aria-label="Дебиторская задолженность, обзор">
           <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
           <span><strong>Финансы</strong><small>Панель аналитики</small></span>
         </a>
         <nav class="tabs" aria-label="Разделы">
           <a href="#overview" data-tab="overview"><span class="nav-icon overview-icon" aria-hidden="true"></span>Обзор</a>
-          <a href="#cohorts" data-tab="cohorts"><span class="nav-icon cohort-icon" aria-hidden="true"></span>Когорты</a>
+          <a href="#discipline" data-tab="discipline"><span class="nav-icon cohort-icon" aria-hidden="true"></span>Платёжная дисциплина</a>
           <a href="#movement" data-tab="movement"><span class="nav-icon movement-icon" aria-hidden="true"></span>Движение ДЗ</a>
+          <a href="#risk" data-tab="risk"><span class="nav-icon risk-icon" aria-hidden="true"></span>Риски</a>
+          <a href="#agencies" data-tab="agencies"><span class="nav-icon agency-icon" aria-hidden="true"></span>Агентства</a>
           <a href="#people" data-tab="people"><span class="nav-icon people-icon" aria-hidden="true"></span>Сотрудники</a>
         </nav>
-        <div class="rail-foot"><span aria-hidden="true"></span>Демонстрационный режим</div>
+        <div class="rail-foot"><span aria-hidden="true"></span>Демонстрационная версия</div>
       </div>
     </aside>
     <div class="main-shell">
@@ -280,58 +451,68 @@ dd { color: var(--muted); margin: 0; font-size: .84rem; line-height: 1.55; }
             <h1 id="page-title" tabindex="-1"></h1>
             <p id="page-description"></p>
           </div>
-          <div class="asof"><span class="cal-icon" aria-hidden="true"></span><span>Срез на <strong id="report-date"></strong></span></div>
+          <div class="asof"><span class="cal-icon" aria-hidden="true"></span><strong id="report-date"></strong></div>
         </header>
         <form class="filters" id="filters" aria-label="Фильтры отчёта">
-          <label for="period">Период <select id="period" name="p"></select></label>
-          <label for="agency">Агентство <select id="agency" name="a"></select></label>
-          <label for="owner">Ответственный <select id="owner" name="m"></select></label>
-          <button type="reset" class="clear-filters">Сбросить</button>
+          <label for="cutoff">Дата среза<input type="date" id="cutoff" name="d" required></label>
+          <label for="period">Период<select id="period" name="p"></select></label>
+          <button type="button" class="button extra-toggle" id="extra-toggle" aria-expanded="false" aria-controls="extra-filters">Фильтры и сравнение</button>
+          <div class="extra-filters" id="extra-filters">
+            <label for="comparison">Сравнение<select id="comparison" name="c"></select></label>
+          <label for="agency">Агентство<select id="agency" name="a"></select></label>
+          <label for="owner">Сейлз<select id="owner" name="m"></select></label>
+          <label for="terms">Отсрочка<select id="terms" name="t"></select></label>
+          <label for="risk">Риск на дату среза<select id="risk" name="r"></select></label>
+            <button type="reset" class="clear-filters">Сбросить</button>
+          </div>
         </form>
+        <p id="filter-note" class="filter-note" hidden>Фильтр по риску фиксирует список счетов на дату среза. Динамика и сравнение показывают историю этих счетов.</p>
         <span id="update-status" class="sr-only" role="status"></span>
         <div id="view"></div>
         <noscript><p class="panel empty">Включите JavaScript в браузере, чтобы открыть отчёт.</p></noscript>
-        <footer class="footer">Демонстрационные данные · Все агентства, сотрудники, даты и суммы вымышлены.</footer>
+        <footer class="footer">Все агентства, сотрудники, даты и суммы вымышлены.</footer>
       </main>
     </div>
   </div>
   <dialog id="method" aria-labelledby="method-title">
     <div class="dialog-body">
       <header><h2 id="method-title">Методика расчёта</h2><form method="dialog"><button class="close-button" aria-label="Закрыть методику" autofocus>×</button></form></header>
-      <dl>
-        <dt>Остатки и просрочка</dt>
-        <dd>ДЗ — неоплаченный остаток выставленных счетов на конец дня. Просрочка начинается на следующий день после договорной даты оплаты. Давность открытой просрочки разбита на интервалы 1–30, 31–60, 61–90 и 91+ день. Средний возраст взвешен по открытому остатку. Задержка оплат взвешена по поступлениям после договорного срока за выбранный период.</dd>
-        <dt>Светофор по статусу</dt>
-        <dd>Критическая ДЗ — остаток с 91-го дня просрочки или с 61-го дня без действующей даты оплаты. Для остальных счетов приоритет имеют два и более переноса даты, затем действующая договорённость. Остаток без действующей договорённости требует контакта. Оценка учитывает только договорённости, зафиксированные к дате среза.</dd>
-        <dt>Сравнение периодов</dt>
-        <dd>Изменения остатков рассчитаны от начала выбранного периода к концу. Для «Оплачено в срок» сравниваются счета со сроком оплаты в выбранном и предыдущем окнах одинаковой длины в месяцах.</dd>
-        <dt>Когорты</dt>
-        <dd>Счета сгруппированы по месяцу договорной оплаты. D0 — дата оплаты по договору, D+30/60/90 — дни после неё. В ячейке — сумма накопленных оплат к контрольной дате каждого счёта, делённая на полную сумму когорты. Если хотя бы один счёт ещё не достиг контрольной даты, ячейка незрелая.</dd>
-        <dt>Движение</dt>
-        <dd>Остаток ДЗ на начало плюс выставленные счета минус поступления равен остатку на конец. Новая просрочка входит в расчёт по неоплаченному остатку на дату оплаты. Поступления после этой даты разделены между старой и новой просрочкой.</dd>
-        <dt>Работа сотрудников</dt>
-        <dd>Напоминание запланировано за три дня до срока, если накануне счёт открыт. Эскалация запланирована на 7-й день просрочки, если на 6-й день есть остаток. Доля действий вовремя считается от задач со сроком исполнения в выбранном периоде. В контексте портфеля срок постоплаты взвешен по сумме счетов.</dd>
-      </dl>
+      <dl id="methods"></dl>
     </div>
+  </dialog>
+  <dialog id="drill" class="drawer" aria-labelledby="drill-title">
+    <header class="drawer-top">
+      <div><p class="drawer-eyebrow">Детализация показателя</p><h2 id="drill-title" tabindex="-1"></h2></div>
+      <form method="dialog"><button class="close-button" aria-label="Закрыть детализацию" autofocus>×</button></form>
+    </header>
+    <div id="drill-body" class="drawer-body"></div>
   </dialog>
   <script>
 const Model = (() => {
   const MS = 86_400_000;
   const day = (year, month, date = 1) => Date.UTC(year, month - 1, date) / MS;
   const asDate = value => new Date(value * MS);
-  const monthShift = (value, delta) => day(asDate(value).getUTCFullYear(), asDate(value).getUTCMonth() + 1 + delta);
+  const iso = value => asDate(value).toISOString().slice(0, 10);
+  const fromISO = value => Date.parse(value + 'T00:00:00Z') / MS;
+  const parts = value => [asDate(value).getUTCFullYear(), asDate(value).getUTCMonth() + 1, asDate(value).getUTCDate()];
+  const monthShift = (value, delta, withDay = false) => {
+    const [year, month, number] = parts(value);
+    const first = day(year, month + delta);
+    if (!withDay) return first;
+    const targetDay = value === day(year, month + 1) - 1 ? monthEnd(first) : first + number - 1;
+    return Math.min(targetDay, monthEnd(first));
+  };
   const monthEnd = value => monthShift(value, 1) - 1;
   const cutoff = day(2026, 11, 30);
-  const range = (id, name, first, last) => ({
-    id, name, start: day(2026, first), end: monthEnd(day(2026, last)), months: last - first + 1
-  });
+  const earliest = day(2025, 1);
   const periods = [
-    range('jun-nov', 'Июнь — ноябрь 2026', 6, 11),
-    range('sep-nov', 'Сентябрь — ноябрь 2026', 9, 11),
-    range('nov', 'Ноябрь 2026', 11, 11),
-    range('oct', 'Октябрь 2026', 10, 10),
-    range('sep', 'Сентябрь 2026', 9, 9),
-    range('jun-aug', 'Июнь — август 2026', 6, 8)
+    { id: 'month', name: 'Месяц' }, { id: 'quarter', name: 'Квартал' },
+    { id: 'six', name: 'Последние 6 месяцев' }, { id: 'year', name: 'С начала года' }
+  ];
+  const comparisons = [
+    { id: 'month', name: 'Месяц назад', months: -1 },
+    { id: 'quarter', name: 'Квартал назад', months: -3 },
+    { id: 'year', name: 'Год назад', months: -12 }
   ];
   const people = [
     { id: 'm1', name: 'Лина Ветрова', initials: 'ЛВ', color: 'violet' },
@@ -347,18 +528,16 @@ const Model = (() => {
     { id: 'a5', name: 'Тихий Пиксель', terms: 30, bias: -.10, team: ['m1', 'm3'] },
     { id: 'a6', name: 'Линия Зенита', terms: 35, bias: -.02, team: ['m2', 'm4'] }
   ];
+  const terms = [...new Set(agencies.flatMap(agency => [agency.terms, agency.terms + 10]))].sort((a, b) => a - b);
   const buckets = [
-    { name: 'Срок не наступил', short: 'В сроке', color: '#b7acf8' },
-    { name: '1–30 дней', short: '1–30 дн.', color: '#f1bb63' },
-    { name: '31–60 дней', short: '31–60 дн.', color: '#ee8d65' },
-    { name: '61–90 дней', color: '#ed9172' },
-    { name: '91 день и более', color: '#d95773' }
+    { name: 'Срок не наступил', color: '#b5a8f3' }, { name: '1–30 дней', color: '#e5c775' },
+    { name: '31–60 дней', color: '#e8a65f' }, { name: '61–90 дней', color: '#e98269' },
+    { name: '91+ дней', color: '#c95f71' }
   ];
   const statuses = [
-    { name: 'Согласована дата оплаты', color: '#57a78e' },
-    { name: 'Повторные переносы', color: '#e5ad56' },
-    { name: 'Критическая ДЗ', color: '#d95f77' },
-    { name: 'Требует контакта', color: '#a69ad9' }
+    { id: 'agreed', name: 'Согласован срок', color: '#41967e' },
+    { id: 'shifted', name: 'Переносы', color: '#ce922f' },
+    { id: 'critical', name: 'Критическая', color: '#c75169' }
   ];
   const reasons = ['Оплата по графику агентства', 'Согласование документов', 'Кассовый разрыв', 'Причина уточняется'];
   const offsets = [0, 30, 60, 90];
@@ -370,13 +549,14 @@ const Model = (() => {
   };
   const pick = (min, max) => min + Math.floor(rand() * (max - min + 1));
   const invoices = [];
-  for (let month = 8; month <= 23; month++) {
-    const season = [.90, 1.08, .96, 1.10, 1.10, .87, .97, .98, 1.04, 1.14, 1.10, 1.28][(month - 1) % 12];
-    const shock = ({ 17: -.04, 18: .03, 19: .19, 20: .09, 21: .13, 22: .05, 23: -.09 })[month] ?? .02;
+  for (let month = 1; month <= 47; month++) {
+    const m = (month - 1) % 12;
+    const season = [.90, 1.08, .96, 1.10, 1.10, .87, .97, .98, 1.04, 1.14, 1.10, 1.28][m];
+    const shock = ({ 32: .21, 33: .13, 34: .18, 43: .13, 44: .03, 45: -.09, 46: -.12, 47: -.16 })[month] ?? .02;
     for (const agency of agencies) {
       const count = Math.round(pick(7, 11) * season);
       for (let number = 0; number < count; number++) {
-        const issued = day(2025, month, pick(1, 27));
+        const issued = day(2023, month, pick(1, 27));
         const owner = agency.team[rand() < .72 ? 0 : 1];
         const terms = agency.terms + (rand() < .22 ? 10 : 0);
         const due = issued + terms;
@@ -385,19 +565,20 @@ const Model = (() => {
         const baseDelay = score <= .63 ? pick(-15, 0)
           : score < .88 ? pick(4, 25) : score < 1.02 ? pick(33, 54)
           : score < 1.16 ? pick(65, 98) : pick(107, 151);
-        const delay = baseDelay >= 65 && (invoices.length + 1) % 53 === 18 ? baseDelay + 106 : baseDelay;
+        const id = invoices.length + 1;
+        const delay = baseDelay >= 65 && id % 53 === 18 ? baseDelay + 106 : baseDelay;
         const finalPay = due + delay;
         const payments = [];
         if (delay > 8 && rand() < .56) {
           payments.push({ date: due + pick(-5, 6), amount: Math.round(amount * pick(22, 65) / 100) });
         }
         payments.push({ date: finalPay, amount: amount - (payments[0]?.amount ?? 0) });
-        const invoice = { id: invoices.length + 1, agency: agency.id, owner, issued, due, terms, amount,
+        const invoice = { id, agency: agency.id, owner, issued, due, terms, amount,
           payments: payments.filter(payment => payment.date <= cutoff), tasks: [], promises: [],
           reason: reasons[delay > 65 ? pick(1, 3) : pick(0, 3)] };
-        const decision = (invoice.id * 73 + 29) % 17;
-        if (decision < 13) {
-          const first = { recorded: due + 4 + decision % 7, planned: due + 22 + 2 * decision };
+        if (balance(invoice, due) > 0) {
+          const decision = (id * 73 + 29) % 17;
+          const first = { recorded: due, planned: due + 12 + 2 * decision };
           const next = { recorded: first.planned - 2, planned: first.planned + 15 };
           const last = { recorded: next.planned - 2, planned: next.planned + 22 };
           const timeline = decision < 6 ? [first, next, last] : decision < 9 ? [first, next] : [first];
@@ -417,27 +598,33 @@ const Model = (() => {
     }
   }
 
-  function sum(items, measure) {
-    return items.reduce((total, item) => total + measure(item), 0);
+  function range(at, type, compare) {
+    const [year, month] = parts(at);
+    const start = ({ month: day(year, month), quarter: day(year, month - (month - 1) % 3),
+      six: day(year, month - 5), year: day(year, 1) })[type];
+    const previousEnd = monthShift(at, compare.months, true);
+    return { start, end: at, previousStart: monthShift(start, compare.months), previousEnd, compare };
   }
-  function paid(invoice, date) {
-    return sum(invoice.payments, payment => payment.date <= date ? payment.amount : 0);
-  }
-  function balance(invoice, date) {
-    return invoice.issued <= date ? invoice.amount - paid(invoice, date) : 0;
-  }
+  function sum(items, measure) { return items.reduce((total, item) => total + measure(item), 0); }
+  function paid(invoice, date) { return sum(invoice.payments, payment => payment.date <= date ? payment.amount : 0); }
+  function balance(invoice, date) { return invoice.issued <= date ? invoice.amount - paid(invoice, date) : 0; }
   function band(invoice, date) {
     const age = date - invoice.due;
     return age <= 0 ? 0 : age <= 30 ? 1 : age <= 60 ? 2 : age <= 90 ? 3 : 4;
   }
   function status(invoice, date) {
+    if (invoice.due >= date || balance(invoice, date) <= 0) return null;
     const known = invoice.promises.filter(promise => promise.recorded <= date);
     const agreement = known.at(-1);
-    const current = Boolean(agreement && agreement.planned >= date);
     const age = date - invoice.due;
-    if (age >= 91 || (age >= 61 && !current)) return 2;
-    if (known.length >= 3) return 1;
-    return current ? 0 : 3;
+    const lateBy = agreement ? date - agreement.planned : age;
+    if (age >= 91 || lateBy >= 14 || (age >= 61 && lateBy > 0)) return 2;
+    return known.length > 1 || lateBy > 0 ? 1 : 0;
+  }
+  function detailAt(invoice, end) {
+    const amount = balance(invoice, end);
+    const bucket = amount ? band(invoice, end) : null;
+    return { amount, bucket, status: bucket ? status(invoice, end) : null, age: bucket ? end - invoice.due : null };
   }
   function snapshot(scope, date) {
     const aging = buckets.map(() => 0);
@@ -445,14 +632,13 @@ const Model = (() => {
     let ageWeighted = 0;
     let open = 0;
     for (const invoice of scope) {
-      const amount = balance(invoice, date);
+      const { amount, bucket, age, status } = detailAt(invoice, date);
       if (!amount) continue;
       open++;
-      const bucket = band(invoice, date);
       aging[bucket] += amount;
       if (bucket) {
-        ageWeighted += amount * (date - invoice.due);
-        risk[status(invoice, date)] += amount;
+        ageWeighted += amount * age;
+        risk[status] += amount;
       }
     }
     const total = sum(aging, value => value);
@@ -460,49 +646,68 @@ const Model = (() => {
     return { date, aging, risk, open, total, overdue, critical: risk[2],
       share: total ? overdue / total : null, age: overdue ? ageWeighted / overdue : null };
   }
-  function dueIn(scope, start, end) {
-    return scope.filter(invoice => invoice.due >= start && invoice.due <= end);
+  function dueIn(scope, start, end) { return scope.filter(invoice => invoice.due >= start && invoice.due <= end); }
+  function received(invoice, start, end) { return paid(invoice, end) - paid(invoice, start - 1); }
+  function lateReceived(invoice, start, end) {
+    return invoice.due >= end ? 0 : received(invoice, Math.max(start, invoice.due + 1), end);
+  }
+  function elapsedDays(invoice, start, end) {
+    return sum(invoice.payments, payment => payment.date >= start && payment.date <= end
+      ? (payment.date - invoice.issued) * payment.amount : 0);
+  }
+  function delayedDays(invoice, start, end) {
+    return sum(invoice.payments, payment => payment.date >= start && payment.date <= end && payment.date > invoice.due
+      ? (payment.date - invoice.due) * payment.amount : 0);
+  }
+  function newLateAt(invoice, start, end) {
+    return invoice.due >= start - 1 && invoice.due < end ? balance(invoice, invoice.due) : 0;
   }
   function settlement(scope, start, end) {
     const due = dueIn(scope, start, end);
     const volume = sum(due, invoice => invoice.amount);
-    return { volume, count: due.length,
+    const lateCash = sum(scope, invoice => lateReceived(invoice, start, end));
+    const cash = sum(scope, invoice => received(invoice, start, end));
+    return { volume, count: due.length, lateCash,
+      actualTerms: cash ? sum(scope, invoice => elapsedDays(invoice, start, end)) / cash : null,
+      delay: lateCash ? sum(scope, invoice => delayedDays(invoice, start, end)) / lateCash : null,
       terms: volume ? sum(due, invoice => invoice.amount * invoice.terms) / volume : null,
       onTime: volume ? sum(due, invoice => paid(invoice, invoice.due)) / volume : null };
   }
   function flow(scope, start, end) {
     const first = snapshot(scope, start - 1);
     const last = snapshot(scope, end);
-    let issued = 0, received = 0, newLate = 0, newPaid = 0, oldPaid = 0, delayedDays = 0;
+    let issued = 0, cash = 0, newLate = 0, newPaid = 0, oldPaid = 0;
     const transition = statuses.map(() => statuses.map(() => 0));
     const transitionPaid = statuses.map(() => 0);
+    const newRisk = statuses.map(() => 0);
     for (const invoice of scope) {
       if (invoice.issued >= start && invoice.issued <= end) issued += invoice.amount;
-      received += paid(invoice, end) - paid(invoice, start - 1);
-      delayedDays += sum(invoice.payments, payment => payment.date >= start && payment.date <= end && payment.date > invoice.due
-        ? (payment.date - invoice.due) * payment.amount : 0);
-      if (invoice.due < start - 1) {
-        const collected = paid(invoice, end) - paid(invoice, start - 1);
-        oldPaid += collected;
+      const funds = received(invoice, start, end);
+      cash += funds;
+      if (invoice.due < start - 1 && balance(invoice, start - 1) > 0) {
+        oldPaid += funds;
         const openingStatus = status(invoice, start - 1);
-        transitionPaid[openingStatus] += collected;
+        transitionPaid[openingStatus] += funds;
         const closing = balance(invoice, end);
         if (closing) transition[openingStatus][status(invoice, end)] += closing;
-      } else if (invoice.due < end) {
-        const atDue = balance(invoice, invoice.due);
-        newLate += atDue;
-        newPaid += paid(invoice, end) - paid(invoice, invoice.due);
+      } else {
+        const newAmount = newLateAt(invoice, start, end);
+        newLate += newAmount;
+        if (newAmount) {
+          newPaid += lateReceived(invoice, start, end);
+          const closing = balance(invoice, end);
+          if (closing) newRisk[status(invoice, end)] += closing;
+        }
       }
     }
-    return { first, last, issued, received, newLate, newPaid, oldPaid, transition, transitionPaid,
-      paidDelay: oldPaid + newPaid ? delayedDays / (oldPaid + newPaid) : null,
-      totalCheck: first.total + issued - received - last.total,
+    return { first, last, issued, cash, newLate, newPaid, oldPaid, transition, transitionPaid, newRisk,
+      totalCheck: first.total + issued - cash - last.total,
       lateCheck: first.overdue + newLate - oldPaid - newPaid - last.overdue };
   }
   function cohorts(scope, start, end) {
     const grouped = [];
-    for (let month = start; month <= end; month = monthShift(month, 1)) {
-      const due = dueIn(scope, month, Math.min(monthEnd(month), end));
+    for (let month = monthShift(start, 0); month <= end; month = monthShift(month, 1)) {
+      const due = dueIn(scope, Math.max(month, start), Math.min(monthEnd(month), end));
       const volume = sum(due, invoice => invoice.amount);
       const lastDue = due.length ? Math.max(...due.map(invoice => invoice.due)) : null;
       const checkpoints = offsets.map(offset => {
@@ -526,21 +731,41 @@ const Model = (() => {
       invoice.due < date && invoice.reason === reason ? balance(invoice, date) : 0) }))
       .filter(item => item.amount > 0).sort((a, b) => b.amount - a.amount);
   }
+  function plans(scope, start, end) {
+    const spans = [];
+    const monthly = end - start > 42;
+    for (let first = start; first <= end;) {
+      const last = Math.min(monthly ? monthEnd(first) : first + 6, end);
+      spans.push({ first, last, planned: sum(dueIn(scope, first, last), invoice => invoice.amount),
+        actual: sum(scope, invoice => received(invoice, first, last)) });
+      first = last + 1;
+    }
+    return spans;
+  }
   function report(scope, period) {
-    const { start, end, months } = period;
+    const { start, end, previousStart, previousEnd } = period;
     const movement = flow(scope, start, end);
-    const trend = [movement.first];
-    for (let month = start; month <= end; month = monthShift(month, 1)) trend.push(snapshot(scope, monthEnd(month)));
+    const trend = [];
+    const historyStart = monthShift(end, -5);
+    for (let month = historyStart; month <= end; month = monthShift(month, 1)) {
+      trend.push(snapshot(scope, Math.min(end, monthEnd(month))));
+    }
+    const cohortStart = Math.min(start, historyStart);
     return {
-      movement, trend, cohorts: cohorts(scope, start, end),
-      onTime: settlement(scope, start, end),
-      previousOnTime: settlement(scope, monthShift(start, -months), start - 1),
-      agencies: agencies.map(agency => ({
-        ...agency, snapshot: snapshot(scope.filter(invoice => invoice.agency === agency.id), end)
-      })).filter(agency => agency.snapshot.overdue > 0).sort((a, b) => b.snapshot.overdue - a.snapshot.overdue),
+      movement, trend, compare: snapshot(scope, previousEnd), plans: plans(scope, start, end),
+      cohorts: cohorts(scope, cohortStart, end),
+      priorYear: cohorts(scope, monthShift(cohortStart, -12), monthShift(end, -12, true)),
+      settlement: settlement(scope, start, end),
+      previousSettlement: settlement(scope, previousStart, previousEnd),
+      agencies: agencies.map(agency => {
+        const portfolio = scope.filter(invoice => invoice.agency === agency.id);
+        return { ...agency, portfolio, snapshot: snapshot(portfolio, end), context: settlement(portfolio, start, end),
+          cash: sum(portfolio, invoice => received(invoice, start, end)), reasons: reasonBreakdown(portfolio, end) };
+      }).filter(agency => agency.snapshot.total > 0 || agency.context.count > 0 || agency.cash > 0)
+        .sort((a, b) => b.snapshot.overdue - a.snapshot.overdue),
       people: people.map(person => {
         const portfolio = scope.filter(invoice => invoice.owner === person.id);
-        return { ...person, hasData: portfolio.some(invoice => balance(invoice, start - 1) > 0 ||
+        return { ...person, portfolio, hasData: portfolio.some(invoice => balance(invoice, start - 1) > 0 ||
           (invoice.issued >= start && invoice.issued <= end)),
           snapshot: snapshot(portfolio, end), context: settlement(portfolio, start, end),
           reminders: work(portfolio, start, end, 'reminder'), escalations: work(portfolio, start, end, 'escalation'),
@@ -548,260 +773,387 @@ const Model = (() => {
       })
     };
   }
-  function select(agency, owner) {
-    return invoices.filter(invoice => (!agency || agency === invoice.agency) && (!owner || owner === invoice.owner));
+  function select(filters, at) {
+    return invoices.filter(invoice => invoice.issued <= at &&
+      (!filters.a || filters.a === invoice.agency) && (!filters.m || filters.m === invoice.owner) &&
+      (!filters.t || Number(filters.t) === invoice.terms) &&
+      (!filters.r || statuses[status(invoice, at)]?.id === filters.r));
   }
-  return { cutoff, periods, people, agencies, buckets, statuses, offsets, select, report, paid, balance, band, monthEnd };
+  return { cutoff, earliest, periods, comparisons, people, agencies, buckets, statuses, offsets, terms, day, monthEnd,
+    monthShift, range, iso, fromISO, select, report, paid, received, lateReceived, elapsedDays, delayedDays, newLateAt, balance, band, status, detailAt };
 })();
 </script>
   <script>
 const $ = selector => document.querySelector(selector);
 const view = $('#view');
-const dateStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const monthStyle = new Intl.DateTimeFormat('ru-RU', { month: 'long', timeZone: 'UTC' });
-const shortStyle = new Intl.DateTimeFormat('ru-RU', { month: 'short', timeZone: 'UTC' });
-const briefStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const whole = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const exact = amount => whole.format(amount) + ' ₽';
-const amountM = amount => decimal.format(amount / 1e6) + ' млн ₽';
-const percentage = value => value === null ? '—' : decimal.format(100 * value) + '%';
+const dateStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const shortStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fullMonthStyle = new Intl.DateTimeFormat('ru-RU', { month: 'long', timeZone: 'UTC' });
+const monthShortStyle = new Intl.DateTimeFormat('ru-RU', { month: 'short', timeZone: 'UTC' });
+const jsDate = value => new Date(value * 86400000);
+const fullDate = value => dateStyle.format(jsDate(value));
+const briefDate = value => shortStyle.format(jsDate(value));
+const monthName = value => fullMonthStyle.format(jsDate(value)).replace(/^./u, char => char.toUpperCase());
+const exact = value => value === null ? '—' : whole.format(value) + ' ₽';
+const amountM = value => value === null ? '—' : decimal.format(value / 1e6) + ' млн ₽';
+const percent = value => value === null ? '—' : decimal.format(value * 100) + '%';
 const days = value => value === null ? '—' : decimal.format(value) + ' дн.';
-const date = value => new Date(value * 86_400_000);
-const capitalize = text => text[0].toUpperCase() + text.slice(1);
-const monthLabel = value => capitalize(monthStyle.format(date(value)));
-const signed = (value, format) => (value < 0 ? '−' : value > 0 ? '+' : '') + format(Math.abs(value));
+const count = value => value === null ? '—' : whole.format(value);
+const sign = (value, format) => (value < 0 ? '−' : value > 0 ? '+' : '') + format(Math.abs(value));
+const total = (list, get) => list.reduce((sum, item) => sum + get(item), 0);
 const dot = color => `<i class="dot" style="--dot:${color}" aria-hidden="true"></i>`;
+function dateRange(start, end) {
+  if (start === end) return fullDate(end);
+  if (Model.monthShift(start, 0) === Model.monthShift(end, 0)) return jsDate(start).getUTCDate() + '–' + fullDate(end);
+  return briefDate(start) + ' — ' + fullDate(end);
+}
+const plural = new Intl.PluralRules('ru');
+function invoiceCount(value, open = false) {
+  const ordinary = { one: 'счёт', few: 'счёта', many: 'счетов' };
+  const openOnly = { one: 'открытый счёт', few: 'открытых счёта', many: 'открытых счетов' };
+  const set = open ? openOnly : ordinary;
+  return count(value) + ' ' + (set[plural.select(value)] ?? set.many);
+}
+const taskNames = { reminder: 'Напоминание', escalation: 'Эскалация' };
 const panels = {
-  overview: ['Обзор', 'Дебиторская задолженность', 'Остатки, платёжная дисциплина и риски по портфелю.'],
-  cohorts: ['Когорты', 'Когортный анализ', 'Сколько оплачено к одинаковому сроку после договорной даты.'],
-  movement: ['Движение ДЗ', 'Движение задолженности', 'Что изменило остатки ДЗ и просрочки за выбранный период.'],
-  people: ['Сотрудники', 'Работа с задолженностью', 'Состояние портфеля, работа по задачам и условия оплаты.']
+  overview: ['Обзор', 'Дебиторская задолженность', 'Сколько нам должны, как меняется просрочка и где нужен контроль.'],
+  discipline: ['Платёжная дисциплина', 'Платёжная дисциплина', 'Когда агентства платят относительно договорного срока.'],
+  movement: ['Движение ДЗ', 'Движение задолженности', 'За счёт чего изменились остатки и сколько денег поступило.'],
+  risk: ['Риски', 'Риски задолженности', 'Где сосредоточена просрочка и как меняются её статусы.'],
+  agencies: ['Агентства', 'Агентства', 'Остатки, сроки и причины просрочки по каждому агентству.'],
+  people: ['Сотрудники', 'Сотрудники', 'Состояние портфелей, условия оплаты и действия сейлзов.']
 };
-const controls = { p: $('#period'), a: $('#agency'), m: $('#owner') };
-const options = { p: Model.periods, a: Model.agencies, m: Model.people };
-const defaults = { p: Model.periods[0].id, a: '', m: '' };
-let activeTab = 'overview';
-let current;
-let chartObserver;
-
+const controls = { d: $('#cutoff'), p: $('#period'), c: $('#comparison'), a: $('#agency'), m: $('#owner'), t: $('#terms'), r: $('#risk') };
+const options = { p: Model.periods, c: Model.comparisons, a: Model.agencies, m: Model.people,
+  t: Model.terms.map(value => ({ id: String(value), name: value + ' дней' })), r: Model.statuses };
+const allLabels = { a: 'Все агентства', m: 'Все сейлзы', t: 'Любая', r: 'Все категории' };
+const defaults = { d: Model.iso(Model.cutoff), p: 'month', c: 'month', a: '', m: '', t: '', r: '' };
+controls.d.min = Model.iso(Model.earliest);
+controls.d.max = Model.iso(Model.cutoff);
 for (const [key, items] of Object.entries(options)) {
-  const allLabel = key === 'a' ? 'Все агентства' : 'Все сотрудники';
-  if (key !== 'p') controls[key].add(new Option(allLabel, ''));
+  if (allLabels[key]) controls[key].add(new Option(allLabels[key], ''));
   for (const item of items) controls[key].add(new Option(item.name, item.id));
 }
+let activeTab = 'overview';
+let current;
+let period;
+let scope;
+let drains = [];
+let specs = [];
+let drillState;
+
 function restore() {
   const params = new URLSearchParams(location.search);
-  for (const [key, control] of Object.entries(controls)) {
+  const at = Model.fromISO(params.get('d') ?? '');
+  controls.d.value = at >= Model.earliest && at <= Model.cutoff ? Model.iso(at) : defaults.d;
+  for (const [key, entries] of Object.entries(options)) {
     const value = params.get(key);
-    control.value = options[key].some(item => item.id === value) ? value : defaults[key];
+    controls[key].value = entries.some(item => item.id === value) ? value : defaults[key];
   }
   const route = location.hash.slice(1);
   activeTab = Object.hasOwn(panels, route) ? route : 'overview';
 }
 function syncURL(push) {
   const params = new URLSearchParams();
-  for (const [key, control] of Object.entries(controls)) {
-    if (control.value !== defaults[key]) params.set(key, control.value);
+  for (const [key, input] of Object.entries(controls)) {
+    if (input.value !== defaults[key]) params.set(key, input.value);
   }
   const url = new URL(location.href);
   url.search = params.toString();
   url.hash = activeTab;
   if (url.href !== location.href) history[push ? 'pushState' : 'replaceState']({}, '', url);
 }
-function changeTab(tab, focus = false) {
-  if (activeTab === tab) {
-    return;
-  }
+function changeTab(tab) {
+  if (activeTab === tab) return;
   activeTab = tab;
   syncURL(true);
   render();
-  if (focus) {
-    $('#page-title').focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  }
+  $('#page-title').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 function filterUpdate(message) {
+  if (!controls.d.validity.valid) {
+    controls.d.reportValidity();
+    return;
+  }
   syncURL(false);
   render();
   $('#update-status').textContent = message;
 }
-function metric(label, value, unit, delta, formatter, preference, primary = false, compared = 'к началу') {
-  const meaningful = delta !== null && Math.abs(delta) >= .0499;
-  const mood = meaningful && preference ? (delta * preference > 0 ? 'good' : 'bad') : '';
-  const caption = delta === null ? 'Нет базы сравнения' : meaningful ? signed(delta, formatter) + ' ' + compared : 'Без изменений';
-  return `<article class="metric${primary ? ' primary' : ''}"><h3>${label}</h3>
-    <strong class="metric-value">${value}${value !== '—' ? `<span class="unit">${unit}</span>` : ''}</strong>
-    <span class="metric-note ${mood}">${caption}</span></article>`;
-}
-const subtract = (a, b, scale = 1) => a === null || b === null ? null : (a - b) * scale;
-const header = (title, description = '', side = '') => `<header class="panel-head"><div><h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>${side}</header>`;
-const mini = (label, value, note = '') => `<article class="mini"><h2>${label}</h2><strong>${value}</strong>${note ? `<p>${note}</p>` : ''}</article>`;
+const heading = (title, description = '', side = '') => `<header class="panel-head"><div><h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>${side}</header>`;
 const detailsLink = (tab, text) => `<a class="panel-link" href="#${tab}" data-tab="${tab}">${text}</a>`;
+const mini = (label, value, note = '') => `<article class="mini"><h2>${label}</h2><strong>${value}</strong>${note ? `<p>${note}</p>` : ''}</article>`;
 const empty = text => `<div class="panel empty">${text}</div>`;
-
-function statusPanel(snapshot) {
-  return `<article class="panel">
-    ${header('Структура просрочки по светофору', 'Остаток просрочки по статусу работы')}
-    <div class="status-bar" aria-hidden="true">${Model.statuses.map((item, i) =>
-      `<span style="background:${item.color};width:${100 * snapshot.risk[i] / (snapshot.overdue || 1)}%"></span>`).join('')}</div>
+const region = (title, table) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${title}">${table}</div>`;
+const entry = (value, weight = null, include = value !== 0 || (weight !== null && weight !== 0)) =>
+  include ? { value, weight } : null;
+const dueDuring = (invoice, { start, end }) => invoice.due >= start && invoice.due <= end;
+const lateBalance = (invoice, { end }) => invoice.due < end ? Model.balance(invoice, end) : 0;
+const criticalBalance = (invoice, { end }) => Model.status(invoice, end) === 2 ? Model.balance(invoice, end) : 0;
+const metrics = {
+  total: ['Общая ДЗ', 'Остаток неоплаченных счетов на конец даты среза.', exact, false,
+    (i, p) => entry(Model.balance(i, p.end))],
+  overdue: ['Просроченная ДЗ', 'Остаток счетов, у которых договорный срок истёк до даты среза.', exact, false,
+    (i, p) => entry(lateBalance(i, p))],
+  share: ['Доля просрочки', 'Просроченная ДЗ ÷ общая ДЗ на дату среза.', percent, true,
+    (i, p) => entry(lateBalance(i, p), Model.balance(i, p.end))],
+  critical: ['Критическая ДЗ', 'Остаток просрочки критической категории на дату среза.', exact, false,
+    (i, p) => entry(criticalBalance(i, p))],
+  delay: ['Фактическая просрочка оплат', 'Среднее число дней после договорного срока для просроченных поступлений периода. Вес — сумма платежа.', days, true,
+    (i, p) => entry(Model.delayedDays(i, p.start, p.end), Model.lateReceived(i, p.start, p.end))],
+  actualTerms: ['Фактический срок оплаты', 'Среднее число дней от выставления счёта до поступления платежа. Вес — сумма фактически полученного платежа за период.', days, true,
+    (i, p) => entry(Model.elapsedDays(i, p.start, p.end), Model.received(i, p.start, p.end))],
+  age: ['Возраст открытой просрочки', 'Среднее число дней после договорного срока. Вес — открытый просроченный остаток.', days, true,
+    (i, p) => { const late = lateBalance(i, p); return entry(late * (p.end - i.due), late); }],
+  status: ['Светофор просрочки', 'Просроченный остаток в выбранной категории на дату среза.', exact, false,
+    (i, p) => entry(Model.status(i, p.end) === p.index ? lateBalance(i, p) : 0)],
+  bucket: ['Давность просрочки', 'Просроченный остаток в выбранном интервале давности.', exact, false,
+    (i, p) => entry(Model.band(i, p.end) === p.index ? lateBalance(i, p) : 0)],
+  concentration: ['Доля двух крупнейших агентств', 'Критическая ДЗ выбранных двух агентств ÷ вся критическая ДЗ в срезе.', percent, true,
+    (i, p) => { const risk = criticalBalance(i, p); return entry(p.top.includes(i.agency) ? risk : 0, risk); }],
+  issues: ['Выставлено счетов', 'Полная сумма выставленных за период счетов.', exact, false,
+    (i, p) => entry(i.issued >= p.start && i.issued <= p.end ? i.amount : 0)],
+  newlate: ['Новая просрочка', 'Неоплаченный остаток счета на договорную дату, если он перешёл в просрочку в периоде.', exact, false,
+    (i, p) => entry(Model.newLateAt(i, p.start, p.end))],
+  oldpaid: ['Оплата старой просрочки', 'Сумма поступлений по счетам, просроченным на начало периода.', exact, false,
+    (i, p) => entry(lateBalance(i, { end: p.start - 1 }) ? Model.received(i, p.start, p.end) : 0)],
+  newpaid: ['Оплата новой просрочки', 'Оплаты после договорного срока по счетам, которые впервые просрочились в периоде.', exact, false,
+    (i, p) => entry(Model.newLateAt(i, p.start, p.end) ? Model.lateReceived(i, p.start, p.end) : 0)],
+  cash: ['Факт поступлений', 'Все платежи, поступившие в выбранный период.', exact, false,
+    (i, p) => entry(Model.received(i, p.start, p.end))],
+  planned: ['Договорный план', 'Номинальная сумма счетов с договорной датой оплаты в периоде.', exact, false,
+    (i, p) => entry(dueDuring(i, p) ? i.amount : 0)],
+  gap: ['Отклонение от плана', 'Фактические поступления минус договорный план. Факт может включать досрочные и просроченные платежи по другим счетам.', exact, false,
+    (i, p) => { const cash = Model.received(i, p.start, p.end); const planned = dueDuring(i, p) ? i.amount : 0;
+      return entry(cash - planned, null, cash > 0 || planned > 0); }],
+  ontime: ['Оплачено в срок', 'Доля суммы счетов, оплаченная к договорному сроку. В расчёт входят счета со сроком оплаты в периоде.', percent, true,
+    (i, p) => dueDuring(i, p) ? entry(Model.paid(i, i.due), i.amount) : null],
+  terms: ['Договорная отсрочка', 'Средняя договорная отсрочка по счетам со сроком оплаты в периоде, взвешенная по их номиналу.', days, true,
+    (i, p) => dueDuring(i, p) ? entry(i.terms * i.amount, i.amount) : null],
+  duecount: ['Счета к оплате', 'Число счетов с договорной датой оплаты в выбранном интервале.', count, false,
+    (i, p) => entry(dueDuring(i, p) ? 1 : 0)],
+  opencount: ['Открытые счета', 'Число счетов с неоплаченным остатком на дату среза.', count, false,
+    (i, p) => entry(Model.balance(i, p.end) ? 1 : 0)],
+  cohort: ['Погашение к контрольному сроку', 'Сумма оплат до договорного срока плюс выбранное число дней ÷ номинал счетов когорты.', percent, true,
+    (i, p) => dueDuring(i, p) ? entry(Model.paid(i, i.due + p.offset), i.amount) : null],
+  move: ['Переходы по светофору', 'Остаток на конец по счетам указанной группы или оплата их просроченного остатка.', exact, false,
+    (i, p) => {
+      if (p.from === null) {
+        if (!Model.newLateAt(i, p.start, p.end)) return null;
+        if (p.to === null) return entry(Model.lateReceived(i, p.start, p.end));
+      } else {
+        if (Model.status(i, p.start - 1) !== p.from) return null;
+        if (p.to === null) return entry(Model.received(i, p.start, p.end));
+      }
+      return entry(Model.status(i, p.end) === p.to ? Model.balance(i, p.end) : 0);
+    }],
+  reason: ['Причина просрочки', 'Открытый остаток просрочки по счетам с указанной причиной.', exact, false,
+    (i, p) => entry(i.reason === p.reason ? lateBalance(i, p) : 0)],
+  task: ['Действия вовремя', 'Выполненные в срок ÷ запланированные на период задачи выбранного типа.', percent, true,
+    (i, p) => {
+      const tasks = i.tasks.filter(task => task.task === p.task && task.scheduled >= p.start && task.scheduled <= p.end);
+      return entry(tasks.filter(task => task.action !== null && task.action <= task.scheduled).length, tasks.length);
+    }]
+};
+function specification(key, settings = {}) {
+  const [name, formula, format, ratio, read] = metrics[key];
+  return { ...period, invoices: scope, key, label: name, formula, format, ratio, read, ...settings };
+}
+function tip(key) { return metrics[key][1]; }
+function priorWindow() { return { start: period.previousStart, end: period.previousEnd }; }
+function register(key, settings) {
+  const item = specification(key, settings);
+  specs.push(item);
+  return specs.length - 1;
+}
+function drill(key, data, settings = {}, classes = '') {
+  if (data === '—') return data;
+  const id = register(key, settings);
+  return `<button type="button" class="value-link ${classes}" data-drill="${id}" title="${specs[id].formula}" aria-label="${specs[id].label}, ${data}. Открыть счета">${data}</button>`;
+}
+const minus = (value, baseline) => value === null || baseline === null ? null : value - baseline;
+function kpi(key, value, prev, kind, preferred, primary = false) {
+  const id = register(key, { baseline: priorWindow() });
+  const amount = kind === 'money';
+  const unit = amount ? 'млн ₽' : kind === 'percent' ? '%' : 'дн.';
+  const shown = value === null ? '—' : decimal.format(amount ? value / 1e6 : kind === 'percent' ? value * 100 : value);
+  let diff = minus(value, prev);
+  let caption = 'Нет базы сравнения';
+  let mood = '';
+  if (diff !== null && (!amount || prev > 0 || key === 'critical')) {
+    if (amount && key !== 'critical') diff = diff / prev;
+    const scaling = amount && key === 'critical' ? diff / 1e6 : kind === 'days' ? diff : diff * 100;
+    mood = !preferred || Math.abs(scaling) < .05 ? '' : scaling * preferred > 0 ? 'good' : 'bad';
+    const deltaFormat = digits => decimal.format(digits) + (kind === 'percent' ? ' п. п.' : kind === 'days'
+      ? ' дн.' : key === 'critical' ? ' млн ₽' : '%');
+    const suffix = ({ month: 'за месяц', quarter: 'за 3 месяца', year: 'год к году' })[period.compare.id];
+    caption = Math.abs(scaling) < .05 ? 'Без изменений' : sign(scaling, deltaFormat) + ' ' + suffix;
+  }
+  return `<button type="button" class="metric${primary ? ' primary' : ''}" data-drill="${id}" title="${tip(key)}">
+    <h3>${metrics[key][0]}</h3><span class="metric-value">${shown}${value !== null ? `<span class="unit">${unit}</span>` : ''}</span>
+    <span class="metric-note ${mood}">${caption}</span></button>`;
+}
+function linkBar(label, display, key, settings, barWidth, color) {
+  return `<div class="movement-row">
+    <div class="movement-label"><span>${label}</span>${drill(key, display, settings)}</div>
+    <div class="track" aria-hidden="true"><span style="width:${barWidth}%;--bar:${color}"></span></div></div>`;
+}
+function statusBlock(snapshot) {
+  return `<div class="status-bar" aria-hidden="true">${Model.statuses.map((item, index) =>
+    `<span style="background:${item.color};width:${100 * snapshot.risk[index] / (snapshot.overdue || 1)}%"></span>`).join('')}</div>
     <ul class="risk-list">${Model.statuses.map((item, i) => `<li><span class="risk-label">${dot(item.color)}${item.name}</span>
-      <b title="${exact(snapshot.risk[i])}">${amountM(snapshot.risk[i])}</b></li>`).join('')}</ul>
-    </article>`;
+      ${drill('status', amountM(snapshot.risk[i]), { label: item.name, index: i })}</li>`).join('')}</ul>`;
 }
-function agePanel(movement) {
-  const values = Model.buckets.slice(1).map((item, i) => [item.name, movement.last.aging[i + 1], item.color, false]);
-  return `<article class="panel">${header('Давность открытой просрочки', 'Остаток по числу дней после срока оплаты')}
-    ${lateRows(movement, values)}
-    <div class="age-foot"><span>Средняя задержка просроченных оплат за период</span><strong>${days(movement.paidDelay)}</strong></div>
-    </article>`;
+function ageBlock(snapshot) {
+  const max = Math.max(1, ...snapshot.aging.slice(1));
+  return `<div class="movement-rows">${Model.buckets.slice(1).map((item, position) => {
+    const value = snapshot.aging[position + 1];
+    return linkBar(item.name, amountM(value), 'bucket', { label: 'Давность · ' + item.name, index: position + 1 },
+      100 * value / max, item.color);
+  }).join('')}</div>`;
 }
-function lateRows(movement, rows = [
-  ['Новая просрочка', movement.newLate, '#c27754', true],
-  ['Оплата старой просрочки', -movement.oldPaid, '#8a74e2', true],
-  ['Оплата новой просрочки', -movement.newPaid, '#b5a5ed', true],
-  ['Изменение просрочки', movement.last.overdue - movement.first.overdue, '#6250cc', true]
-]) {
-  const max = Math.max(1, ...rows.map(row => Math.abs(row[1])));
-  return `<div class="movement-rows">${rows.map(([label, amount, color, showSign]) => `<div class="movement-row">
-    <div class="movement-label"><span>${label}</span><b title="${exact(amount)}">${showSign ? signed(amount, amountM) : amountM(amount)}</b></div>
-    <div class="track" aria-hidden="true"><span style="width:${100 * Math.abs(amount) / max}%;--bar:${color}"></span></div>
-  </div>`).join('')}</div>`;
+
+function cohortRange(row, asOf) {
+  return { start: row.month, end: Math.min(Model.monthEnd(row.month), asOf), detailDate: asOf };
+}
+function commonCohorts(data) {
+  return data.cohorts.map((row, i) => ({ row, prior: data.priorYear[i] }))
+    .filter(({ row, prior }) => row.checkpoints[1] && prior?.checkpoints[1]);
 }
 function insights(data) {
-  const { movement, agencies, cohorts } = data;
-  const { first, last, newLate, oldPaid, newPaid } = movement;
-  const difference = last.overdue - first.overdue;
-  const matured = cohorts.filter(row => row.checkpoints[1]);
-  const recent = matured.at(-1);
-  const previous = matured.at(-2);
-  const top = agencies[0];
-  const cohortText = recent && previous
-    ? `${monthLabel(previous.month)} · ${percentage(previous.checkpoints[1].ratio)} → ${monthLabel(recent.month).toLowerCase()} · ${percentage(recent.checkpoints[1].ratio)}.`
-    : recent ? `${monthLabel(recent.month)} · ${percentage(recent.checkpoints[1].ratio)} от суммы счетов.`
-      : 'В выбранном периоде пока нет зрелых когорт D+30.';
-  const summary = (icon, name, description, warning = false) => `<article class="insight">
-    <span class="insight-icon${warning ? ' warn' : ''}" aria-hidden="true">${icon}</span><div><h3>${name}</h3><p>${description}</p></div></article>`;
-  return `<section class="insights"><h2>Что важно</h2>
-    ${summary(difference > 0 ? '↗' : difference < 0 ? '↘' : '≈',
-      difference ? `Просрочка ${difference > 0 ? 'выросла' : 'снизилась'} на ${amountM(Math.abs(difference))}` : 'Просрочка не изменилась',
-      `Возникло ${amountM(newLate)}, погашено ${amountM(oldPaid + newPaid)}.`, difference > 0)}
-    ${summary('◷', 'Погашение к D+30', cohortText)}
-    ${summary('!', `Критическая ДЗ · ${amountM(last.critical)}`,
-      top ? `Больше всего открытой просрочки у «${top.name}» · ${amountM(top.snapshot.overdue)}.` : 'Открытых просроченных счетов нет.', last.critical > 0)}
-    </section>`;
+  const last = data.movement.last;
+  const before = data.compare;
+  const delta = last.overdue - before.overdue;
+  const changeAge = minus(last.age, before.age);
+  const concentration = data.agencies.filter(item => item.snapshot.critical > 0)
+    .sort((a, b) => b.snapshot.critical - a.snapshot.critical).slice(0, 2);
+  const concentrationShare = last.critical ? total(concentration, item => item.snapshot.critical) / last.critical : null;
+  const match = commonCohorts(data).at(-1);
+  const statusText = delta === 0 ? 'Объём просрочки не изменился' : `Просрочка ${delta < 0 ? 'снизилась' : 'выросла'} на ${amountM(Math.abs(delta))}`;
+  function note(icon, title, caption, isRisk = false) {
+    return `<article class="insight"><span class="insight-icon${isRisk ? ' warn' : ''}" aria-hidden="true">${icon}</span><div><h3>${title}</h3><p>${caption}</p></div></article>`;
+  }
+  return `<section class="insights"><h2>Что требует внимания</h2>
+    ${note(delta > 0 ? '↗' : delta < 0 ? '↘' : '≈', statusText, changeAge === null ? 'Недостаточно данных для сравнения возраста долга.'
+      : Math.abs(changeAge) < .05 ? 'Средний возраст открытой просрочки без изменений.'
+      : `Средний возраст оставшихся долгов ${changeAge > 0 ? 'вырос' : 'снизился'} на ${days(Math.abs(changeAge))}`, delta > 0 || changeAge > 0)}
+    ${note('!', concentrationShare === null ? 'Критической просрочки нет' : `${percent(concentrationShare)} критической ДЗ у ${concentration.length === 2 ? 'двух агентств' : 'одного агентства'}`,
+      concentration.length ? `${concentration.map(item => '«' + item.name + '»').join(', ')}. ${drill('concentration', 'Открыть счета', { top: concentration.map(item => item.id) }, 'minor')}` : 'На выбранную дату среза.', concentrationShare !== null)}
+    ${note('◷', 'Погашение к D+30 год к году', match
+      ? `${monthName(match.row.month)} · ${percent(match.prior.checkpoints[1].ratio)} → ${percent(match.row.checkpoints[1].ratio)}. ${detailsLink('discipline', 'Когорты')}`
+      : 'Нет зрелых когорт для сопоставления.')}</section>`;
 }
 function overview(data) {
-  const { first, last } = data.movement;
-  const million = value => decimal.format(value / 1e6);
-  const currencyDelta = value => decimal.format(value) + ' млн';
-  const pointDelta = value => decimal.format(value) + ' п. п.';
-  const ageDelta = value => decimal.format(value) + ' дн.';
-  return `<section aria-labelledby="kpis"><div class="section-head"><h2 id="kpis">Ключевые показатели</h2><span>${whole.format(last.open)} открытых счетов</span></div>
-    <div class="metrics">
-      ${metric('Общая ДЗ', million(last.total), 'млн ₽', (last.total - first.total) / 1e6, currencyDelta, 0, true)}
-      ${metric('Просроченная ДЗ', million(last.overdue), 'млн ₽', (last.overdue - first.overdue) / 1e6, currencyDelta, -1)}
-      ${metric('Доля просрочки', last.share === null ? '—' : decimal.format(last.share * 100), '%', subtract(last.share, first.share, 100), pointDelta, -1)}
-      ${metric('Критическая ДЗ', million(last.critical), 'млн ₽', (last.critical - first.critical) / 1e6, currencyDelta, -1)}
-      ${metric('Оплачено в срок', data.onTime.onTime === null ? '—' : decimal.format(data.onTime.onTime * 100), '%', subtract(data.onTime.onTime, data.previousOnTime.onTime, 100), pointDelta, 1, false, 'к пред. периоду')}
-      ${metric('Возраст просрочки', last.age === null ? '—' : decimal.format(last.age), 'дн.', subtract(last.age, first.age), ageDelta, -1)}
+  const { last } = data.movement;
+  const prev = data.compare;
+  const head = `<div class="section-head"><h2>Ключевые показатели</h2><span>${drill('opencount', invoiceCount(last.open, true))}</span></div>`;
+  return `<section>${head}<div class="metrics">
+    ${kpi('total', last.total, prev.total, 'money', 0, true)}
+    ${kpi('overdue', last.overdue, prev.overdue, 'money', -1)}
+    ${kpi('share', last.share, prev.share, 'percent', -1)}
+    ${kpi('critical', last.critical, prev.critical, 'money', -1)}
+    ${kpi('delay', data.settlement.delay, data.previousSettlement.delay, 'days', -1)}
+    ${kpi('age', last.age, prev.age, 'days', -1)}
     </div></section>
     ${insights(data)}
     <div class="overview-grid">
-      <article class="panel">${header('Динамика задолженности', 'В млн ₽ · остаток на конец месяца')}
-      <div class="legend"><span>${dot('#6c51db')}Общая ДЗ</span><span>${dot('#d45b76')}Просроченная ДЗ</span></div>
-      <div class="chart"><canvas aria-hidden="true"></canvas>
-        <div class="plot-controls" role="group" aria-label="Значения графика по датам"></div>
-        <div class="chart-tooltip" hidden aria-hidden="true"></div>
-      </div></article>
-      ${statusPanel(last)}
-    </div>
-    <div class="split lower-split">
-      ${agePanel(data.movement)}
-      <article class="panel">${header('Агентства с просрочкой', 'На дату среза · по сумме просрочки')}
-      ${data.agencies.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Агентства с открытой просрочкой"><table class="agency-table">
-        <thead><tr><th scope="col">Агентство</th><th scope="col" class="number">Вся ДЗ</th><th scope="col" class="number">Просрочка</th><th scope="col" class="number">Критическая</th></tr></thead><tbody>
-        ${data.agencies.slice(0, 4).map(agency => `<tr><td><button class="risk-button" type="button" data-agency="${agency.id}">${agency.name}</button></td>
-          ${['total', 'overdue', 'critical'].map(key => `<td class="number${key === 'critical' ? ' danger-value' : ''}" title="${exact(agency.snapshot[key])}">${amountM(agency.snapshot[key])}</td>`).join('')}</tr>`).join('')}
-        </tbody></table></div>` : '<p class="subtle">Открытой просрочки нет.</p>'}</article>
-    </div>
-    <article class="panel trend-foot">${header('Движение просрочки', 'Возникновение и погашение за период', detailsLink('movement', 'К движению ДЗ'))}
-      ${lateRows(data.movement)}</article>`;
+      <article class="panel">${heading('Динамика общей и просроченной ДЗ', 'Остатки в млн ₽ за 6 месяцев до среза')}
+        ${chartShell('trend', [['Общая ДЗ', '#6651cd'], ['Просрочка', '#cf5972']])}</article>
+      <article class="panel risk-overview">${heading('Светофор просрочки', '', detailsLink('risk', 'К рискам'))}
+        ${statusBlock(last)}<hr class="risk-divider"><h3>Давность просрочки</h3>${ageBlock(last)}</article>
+    </div>`;
 }
-function plotTrend(points) {
-  const chart = $('.chart');
-  const canvas = $('canvas');
-  const controls = $('.plot-controls');
-  const tooltip = $('.chart-tooltip');
+
+function chartShell(id, series) {
+  return `<div class="legend">${series.map(([name, color]) => `<span>${dot(color)}${name}</span>`).join('')}</div>
+    <div class="chart" data-chart="${id}"><canvas aria-hidden="true"></canvas>
+      <div class="plot-controls" role="group" aria-label="Точки графика. Нажмите для детализации"></div>
+      <div class="chart-tooltip" hidden aria-hidden="true"></div>
+    </div><div class="chart-selection" data-chart-selection="${id}" hidden></div>`;
+}
+function chartPlot(id, points, series, percentAxis = false) {
+  const chart = $('[data-chart="' + id + '"]');
+  if (!chart) return;
+  const canvas = chart.querySelector('canvas');
+  const controls = chart.querySelector('.plot-controls');
+  const tooltip = chart.querySelector('.chart-tooltip');
+  const selection = $('[data-chart-selection="' + id + '"]');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const colors = ['#6c51db', '#d45b76'];
-  const series = ['total', 'overdue'];
-  const labels = ['Общая ДЗ', 'Просрочка'];
-  const max = Math.max(1, ...points.map(point => point.total / 1e6));
-  const order = Math.pow(10, Math.floor(Math.log10(max / 4)));
-  const rounded = [1, 2, 2.5, 5, 10].find(value => value >= max / 4 / order);
-  const step = (rounded || 10) * order;
+  const scale = percentAxis ? 100 : 1e-6;
+  const maximum = Math.max(1, ...points.flatMap(point => point.values.filter(value => value !== null).map(value => value * scale)));
+  const magnitude = 10 ** Math.floor(Math.log10(maximum / 4));
+  const step = percentAxis ? 25 : ([1, 2, 2.5, 5, 10].find(value => value >= maximum / 4 / magnitude) || 10) * magnitude;
+  const format = percentAxis ? percent : amountM;
   let active = null;
   let pinned = null;
-
   controls.style.setProperty('--points', points.length);
   controls.innerHTML = points.map((point, index) => {
-    const label = `${dateStyle.format(date(point.date))}. ${labels.map((title, i) => title + ' ' + amountM(point[series[i]])).join('. ')}`;
-    return `<button type="button" data-point="${index}" aria-label="${label}" aria-pressed="false"></button>`;
+    const label = `${point.label}. ${series.map(([name], i) => name + ' ' + format(point.values[i])).join('. ')}. Открыть детализацию`;
+    return `<button type="button" aria-label="${label}" aria-pressed="false" data-point="${index}"></button>`;
   }).join('');
-
   function show(index) {
     active = index;
     tooltip.hidden = index === null;
     if (index !== null) {
       const point = points[index];
-      tooltip.innerHTML = `<b>${briefStyle.format(date(point.date))}</b>${labels.map((label, i) =>
-        `<div>${label} · ${amountM(point[series[i]])}</div>`).join('')}`;
+      tooltip.innerHTML = `<b>${point.label}</b>${series.map(([name], i) => `<div>${name} · ${format(point.values[i])}</div>`).join('')}`;
     }
     draw();
   }
+  function select(index) {
+    pinned = index;
+    controls.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === pinned)));
+    selection.hidden = index === null;
+    if (index !== null) {
+      const point = points[index];
+      selection.innerHTML = `<span>${point.label}</span>${point.details().join(' ')}`;
+    }
+    show(index);
+  }
   function draw() {
-    const bounds = chart.getBoundingClientRect();
-    const width = bounds.width, height = bounds.height;
+    const { width, height } = chart.getBoundingClientRect();
     if (!width || !height) return;
     const dpr = devicePixelRatio || 1;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.scale(dpr, dpr);
-    const left = 38, right = width - 12, top = 13, bottom = height - 31;
+    const left = 40, right = width - 12, top = 14, bottom = height - 31;
     const spacing = (right - left) / points.length;
     const x = index => left + spacing * (index + .5);
-    const y = amount => bottom - (bottom - top) * amount / (step * 4e6);
-    const trace = key => points.forEach((point, i) => ctx[i ? 'lineTo' : 'moveTo'](x(i), y(point[key])));
+    const y = value => bottom - (bottom - top) * value * scale / (step * 4);
     ctx.font = '12px system-ui, sans-serif';
-    ctx.fillStyle = '#636781';
+    ctx.fillStyle = '#626a84';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     for (let mark = 0; mark <= 4; mark++) {
-      const markY = y(mark * step * 1e6);
+      const markY = y(mark * step / scale);
       ctx.beginPath();
       ctx.setLineDash(mark ? [3, 4] : []);
       ctx.moveTo(left, markY);
       ctx.lineTo(right, markY);
-      ctx.strokeStyle = '#e5e6f0';
+      ctx.strokeStyle = '#e6e8f2';
       ctx.stroke();
-      ctx.fillText(whole.format(mark * step), left - 7, markY);
+      ctx.fillText(whole.format(mark * step) + (percentAxis ? '%' : ''), left - 6, markY);
     }
     ctx.setLineDash([]);
-    const gradient = ctx.createLinearGradient(0, top, 0, bottom);
-    gradient.addColorStop(0, '#9a7df744');
-    gradient.addColorStop(1, '#a08ef808');
-    ctx.beginPath();
-    trace('total');
-    ctx.lineTo(x(points.length - 1), bottom);
-    ctx.lineTo(x(0), bottom);
-    ctx.closePath();
-    ctx.fillStyle = gradient;
-    ctx.fill();
+    if (!percentAxis) {
+      const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+      gradient.addColorStop(0, '#9d84fa38');
+      gradient.addColorStop(1, '#a08ef804');
+      ctx.beginPath();
+      points.forEach((point, i) => ctx[i ? 'lineTo' : 'moveTo'](x(i), y(point.values[0])));
+      ctx.lineTo(x(points.length - 1), bottom);
+      ctx.lineTo(x(0), bottom);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+    }
     if (active !== null) {
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = '#a8a0d4';
+      ctx.strokeStyle = '#a9a0d4';
       ctx.beginPath();
       ctx.moveTo(x(active), top);
       ctx.lineTo(x(active), bottom);
@@ -809,30 +1161,35 @@ function plotTrend(points) {
       ctx.setLineDash([]);
       tooltip.style.left = Math.max(1, Math.min(width - tooltip.offsetWidth - 1, x(active) + 10)) + 'px';
     }
-    ctx.lineWidth = 2.5;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    series.forEach((key, index) => {
+    series.forEach(([, color], index) => {
       ctx.beginPath();
-      trace(key);
-      ctx.strokeStyle = colors[index];
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = color;
+      let open = false;
+      points.forEach((point, i) => {
+        if (point.values[index] === null) { open = false; return; }
+        ctx[open ? 'lineTo' : 'moveTo'](x(i), y(point.values[index]));
+        open = true;
+      });
       ctx.stroke();
       points.forEach((point, i) => {
+        if (point.values[index] === null) return;
         ctx.beginPath();
-        ctx.arc(x(i), y(point[key]), active === i ? 5 : 3.2, 0, 2 * Math.PI);
+        ctx.arc(x(i), y(point.values[index]), active === i ? 4.8 : 3.2, 0, 2 * Math.PI);
         ctx.fillStyle = '#fff';
         ctx.fill();
         ctx.lineWidth = 1.8;
         ctx.stroke();
-        ctx.lineWidth = 2.5;
       });
     });
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#636781';
+    ctx.fillStyle = '#626a84';
     ctx.font = `${width < 400 ? 10 : 12}px system-ui, sans-serif`;
-    points.forEach((point, index) => {
-      const label = shortStyle.format(date(point.date)).replace('.', '');
-      ctx.fillText(label, x(index), bottom + 16);
+    const stride = points.length > 7 && width < 500 ? 2 : 1;
+    points.forEach((point, i) => {
+      if (i % stride === 0 || (i === points.length - 1 && stride === 1)) ctx.fillText(point.short, x(i), bottom + 15);
     });
   }
   controls.querySelectorAll('button').forEach(button => {
@@ -840,62 +1197,82 @@ function plotTrend(points) {
     button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') show(index); });
     button.addEventListener('focus', () => show(index));
     button.addEventListener('blur', () => show(pinned));
-    button.addEventListener('click', () => {
-      pinned = pinned === index ? null : index;
-      controls.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === pinned)));
-      show(pinned);
-    });
+    button.addEventListener('click', () => select(pinned === index ? null : index));
   });
   controls.addEventListener('pointerleave', () => show(pinned));
-  controls.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      pinned = null;
-      controls.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', 'false'));
-      show(null);
-    }
-  });
-  chartObserver = new ResizeObserver(draw);
-  chartObserver.observe(chart);
+  controls.addEventListener('keydown', event => { if (event.key === 'Escape') select(null); });
+  const observer = new ResizeObserver(draw);
+  observer.observe(chart);
+  drains.push(observer);
   draw();
 }
-
-function cohortsView(data) {
-  const rows = data.cohorts;
-  const mature = rows.filter(row => row.checkpoints[1]);
-  const complete = rows.filter(row => row.checkpoints[3]);
-  const latest = mature.at(-1);
-  const labels = ['D0', 'D+30', 'D+60', 'D+90'];
-  const heat = ratio => ratio >= .95 ? '#cdc3fa' : ratio >= .85 ? '#ded5ff' : ratio >= .70 ? '#ebe5ff' : '#f3efff';
-  return `<div class="mini-grid">
-      ${mini('Сумма счетов в когортах', amountM(data.onTime.volume), `${whole.format(data.onTime.count)} счетов по договорному сроку`)}
-      ${mini('Последний зрелый D+30', percentage(latest?.checkpoints[1].ratio ?? null), latest ? monthLabel(latest.month) : 'Все когорты ещё незрелые для D+30')}
-      ${mini('Зрелые к D+90', `${complete.length} из ${rows.filter(row => row.count).length}`, 'Когорты с выставленными счетами')}
-    </div><article class="panel">
-      ${header('Погашение по когортам', 'Доля от суммы счетов · когорты по месяцу договорной оплаты')}
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица погашения по когортам"><table class="cohort-table">
-        <thead><tr><th scope="col">Месяц по договору</th><th scope="col" class="number">Счетов</th><th scope="col" class="number">Сумма</th>
-        ${labels.map(label => `<th scope="col" class="cohort-head">${label}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map((row, i) => `<tr><th scope="row">${monthLabel(row.month)}</th><td class="number">${row.count}</td>
-        <td class="number" title="${exact(row.volume)}">${amountM(row.volume)}</td>${row.checkpoints.map((check, j) => {
-          const label = `${monthLabel(row.month)}, ${labels[j]}`;
-          return `<td class="heat${check || !row.count ? '' : ' immature'}" ${check ? `style="background:${heat(check.ratio)}"` : ''}>
-          <button type="button" class="checkpoint" data-cohort="${i}" data-offset="${j}" aria-label="${label}, ${check ? percentage(check.ratio) : row.count ? 'ещё не созрела' : 'нет счетов'}" aria-pressed="false">${check ? percentage(check.ratio) : '—'}</button></td>`;
-        }).join('')}</tr>`).join('')}</tbody></table></div>
-      <div class="legend"><span><i class="dot" style="--dot:#d5c9fa"></i>Выше доля оплаты</span><span><i class="dot" style="--dot:#f3efff"></i>Ниже доля оплаты</span><span><i class="dot immature"></i>Штриховка — период наблюдения ещё не завершён</span></div>
-      <div class="cohort-detail" role="status"></div>
-    </article>`;
+const shortMonth = at => monthShortStyle.format(jsDate(at)).replace('.', '');
+function overviewChart(data) {
+  chartPlot('trend', data.trend.map(point => ({
+    label: briefDate(point.date), short: shortMonth(point.date), values: [point.total, point.overdue],
+    details: () => [drill('total', 'Общая ДЗ · ' + amountM(point.total), { end: point.date, start: point.date }),
+      drill('overdue', 'Просрочка · ' + amountM(point.overdue), { end: point.date, start: point.date })]
+  })), [['Общая ДЗ', '#6651cd'], ['Просрочка', '#cf5972']]);
 }
-function showCohort(button) {
-  const row = current.cohorts[Number(button.dataset.cohort)];
-  const index = Number(button.dataset.offset);
-  const offset = Model.offsets[index];
-  const check = row.checkpoints[index];
-  const label = offset ? 'D+' + offset : 'D0';
-  const chosenPeriod = Model.periods.find(item => item.id === controls.p.value);
-  view.querySelectorAll('.checkpoint').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  $('.cohort-detail').innerHTML = `<strong>${monthLabel(row.month)} · ${label}</strong> · ${!row.count ? 'Нет счетов с договорной датой оплаты в этом месяце.' : check
-    ? `Оплачено ${exact(check.collected)} из ${exact(row.volume)} по ${whole.format(row.count)} счетам (${percentage(check.ratio)}).`
-    : `На ${dateStyle.format(date(chosenPeriod.end))} часть счетов ещё не достигла контрольной даты.`}`;
+function yearSeries() {
+  const year = jsDate(period.end).getUTCFullYear();
+  return [[String(year - 1), '#9e86d2'], [String(year), '#5141b7']];
+}
+function disciplineChart(data) {
+  chartPlot('annual', data.cohorts.map((row, i) => {
+    const prior = data.priorYear[i];
+    const end = Model.monthShift(period.end, -12, true);
+    return { label: monthName(row.month), short: shortMonth(row.month),
+      values: [prior?.checkpoints[1]?.ratio ?? null, row.checkpoints[1]?.ratio ?? null],
+      details: () => [prior?.checkpoints[1] ? drill('cohort', yearSeries()[0][0] + ' · ' + percent(prior.checkpoints[1].ratio),
+        { ...cohortRange(prior, end), offset: 30, label: monthName(prior.month) + ' · D+30' }) : '',
+      row.checkpoints[1] ? drill('cohort', yearSeries()[1][0] + ' · ' + percent(row.checkpoints[1].ratio),
+        { ...cohortRange(row, period.end), offset: 30, label: monthName(row.month) + ' · D+30' }) : '']
+    };
+  }), yearSeries(), true);
+}
+function cohortTable(data) {
+  const labels = ['D0', 'D+30', 'D+60', 'D+90'];
+  const heat = ratio => ratio >= .95 ? '#d4cafa' : ratio >= .85 ? '#e1d8fd' : ratio >= .70 ? '#ebe5fa' : '#f3effa';
+  return `<article class="panel">${heading('Погашение по когортам', 'Группировка по месяцу договорной оплаты. Нажмите на ячейку, чтобы открыть счета.')}
+    ${region('Таблица погашения по когортам', `<table class="cohort-table">
+      <thead><tr><th scope="col">Месяц по договору</th><th scope="col" class="number">Счетов</th><th scope="col" class="number">По договору</th>
+      ${labels.map(label => `<th scope="col" class="cohort-center">${label}</th>`).join('')}</tr></thead>
+      <tbody>${data.cohorts.map((row, i) => {
+        const dates = cohortRange(row, period.end);
+        return `<tr><th scope="row">${monthName(row.month)}</th><td class="number">${drill('duecount', count(row.count), dates)}</td>
+          <td class="number">${drill('planned', amountM(row.volume), dates)}</td>${row.checkpoints.map((check, j) => {
+            const label = `${monthName(row.month)} · ${labels[j]}`;
+            if (!check) return `<td class="heat${row.count ? ' immature' : ''}"><button type="button" class="checkpoint" data-immature="${i}" title="${row.count ? 'Недостаточно времени после срока оплаты' : 'В когорте нет счетов'}" aria-label="${label}, ${row.count ? 'когорта ещё не созрела' : 'нет счетов'}">—</button></td>`;
+            const id = register('cohort', { ...dates, offset: Model.offsets[j], label });
+            return `<td class="heat" style="background:${heat(check.ratio)}"><button type="button" class="checkpoint" data-drill="${id}" title="${tip('cohort')}" aria-label="${label}, ${percent(check.ratio)}. Открыть счета">${percent(check.ratio)}</button></td>`;
+          }).join('')}</tr>`;
+      }).join('')}</tbody></table>`)}
+      <div class="cohort-toolbar legend"><span><i class="dot" style="--dot:#d5c9fa"></i>Выше доля оплаты</span><span><i class="dot immature"></i>Штриховка — горизонт наблюдения ещё не завершён</span></div>
+      <p class="cohort-detail" role="status"></p></article>`;
+}
+function discipline(data) {
+  const match = commonCohorts(data).at(-1);
+  const old = data.compare;
+  const stockChange = data.movement.last.overdue - old.overdue;
+  const shareChange = minus(data.movement.last.share, old.share);
+  const yoy = match ? 100 * (match.row.checkpoints[1].ratio - match.prior.checkpoints[1].ratio) : null;
+  return `<div class="mini-grid four">
+    ${mini('Договорная отсрочка', drill('terms', days(data.settlement.terms)))}
+    ${mini('Фактический срок оплаты', drill('actualTerms', days(data.settlement.actualTerms)))}
+    ${mini('Фактическая просрочка оплат', drill('delay', days(data.settlement.delay)))}
+    ${mini('Оплачено в срок', drill('ontime', percent(data.settlement.onTime)))}
+    </div><div class="stack">
+    <article class="panel">${heading('Качество погашения год к году', 'D+30 по месяцам договорной оплаты · только зрелые точки')}
+      ${chartShell('annual', yearSeries())}
+      <div class="profile-grid">
+        <div class="profile-card"><p>Абсолютное изменение просрочки</p><strong>${drill('overdue', sign(stockChange, amountM), { label: 'Изменение просроченной ДЗ', baseline: priorWindow() })}</strong><p>К ${briefDate(old.date)}</p></div>
+        <div class="profile-card"><p>Изменение доли просрочки</p><strong>${drill('share', shareChange === null ? '—' : sign(shareChange * 100, p => decimal.format(p) + ' п. п.'), { label: 'Изменение доли просрочки', baseline: priorWindow() })}</strong><p>К ${briefDate(old.date)}</p></div>
+        <div class="profile-card"><p>Изменение D+30 год к году</p><strong>${match ? drill('cohort', sign(yoy, p => decimal.format(p) + ' п. п.'), { ...cohortRange(match.row, period.end), offset: 30, label: 'D+30 · ' + monthName(match.row.month), baseline: cohortRange(match.prior, Model.monthShift(period.end, -12, true)) }) : '—'}</strong><p>${match ? monthName(match.row.month) + ' · ' + percent(match.prior.checkpoints[1].ratio) + ' → ' + percent(match.row.checkpoints[1].ratio) : 'Мало сопоставимых данных'}</p></div>
+      </div>
+    </article>
+    ${cohortTable(data)}
+    </div>`;
 }
 
 function waterfall(title, description, steps, check) {
@@ -905,134 +1282,431 @@ function waterfall(title, description, steps, check) {
     running = total ? value : running + value;
     return { floor: Math.min(before, running), span: Math.abs(running - before), end: running };
   });
-  const max = Math.max(1, ...positions.map(item => item.floor + item.span));
-  const ceiling = Math.ceil(max / 1e6) * 1e6;
+  const maximum = Math.max(1, ...positions.map(item => item.floor + item.span));
+  const ceiling = Math.ceil(maximum / 1e6) * 1e6;
   const ratio = value => (100 * value / ceiling).toFixed(4) + '%';
-  return `<article class="panel">
-    ${header(title, description)}
+  return `<article class="panel">${heading(title, description)}
     <div class="wf-wrap" tabindex="0" role="region" aria-label="${title}">
       <div class="wf-axis" aria-hidden="true"><span>0–${whole.format(ceiling / 1e6)} млн ₽</span></div>
-      <div class="wf" style="--steps:${steps.length}">
-        ${steps.map((step, index) => {
-          const point = positions[index];
-          return `<div class="wf-col">
-            <div class="wf-cell${index < steps.length - 1 ? ' connected' : ''}" aria-hidden="true" style="--next:${ratio(point.end)}">
-              <div class="wf-bar" style="--bottom:${ratio(point.floor)};--height:${ratio(point.span)};--bar:${step.color}"></div></div>
-            <span>${step.label}</span><strong>${step.total ? exact(step.value) : signed(step.value, exact)}</strong></div>`;
-        }).join('')}
-      </div>
-    </div>
-    <p class="recon${check ? ' fail' : ''}"><strong>${check ? 'Расхождение' : 'Сверено'}</strong> · разница расчётного и фактического остатков ${exact(check)}.</p>
-    </article>`;
+      <div class="wf" style="--steps:${steps.length}">${steps.map((step, index) => {
+        const point = positions[index];
+        return `<div class="wf-col">
+          <div class="wf-cell${index < steps.length - 1 ? ' connected' : ''}" aria-hidden="true" style="--next:${ratio(point.end)}">
+            <div class="wf-bar" style="--bottom:${ratio(point.floor)};--height:${ratio(point.span)};--bar:${step.color}"></div></div>
+          <span>${step.label}</span><strong>${drill(step.key, step.total ? exact(step.value) : sign(step.value, exact), { label: step.label, ...step.settings })}</strong></div>`;
+      }).join('')}</div>
+    </div><p class="recon${check ? ' fail' : ''}"><strong>${check ? 'Расхождение' : 'Сверено'}</strong> · разница расчётного и фактического остатков ${exact(check)}.</p></article>`;
 }
-function movementView(data) {
+function cashPlan(data) {
+  const planned = total(data.plans, item => item.planned);
+  const actual = total(data.plans, item => item.actual);
+  const max = Math.max(1, ...data.plans.flatMap(item => [item.planned, item.actual]));
+  return `<article class="panel">${heading('План-факт поступлений', 'План по договорным срокам. Факт по всем поступлениям, включая досрочные и просроченные.')}
+    ${region('Таблица плана и факта', `<table class="cash-table"><thead><tr><th scope="col">Интервал</th><th scope="col" class="number">План</th><th scope="col" class="number">Факт</th><th scope="col" class="number">Факт − план</th><th scope="col">В млн ₽</th></tr></thead>
+    <tbody>${data.plans.map(row => {
+      const dates = { start: row.first, end: row.last };
+      return `<tr><th scope="row">${briefDate(row.first)} — ${briefDate(row.last)}</th>
+        <td class="number">${drill('planned', amountM(row.planned), dates)}</td>
+        <td class="number">${drill('cash', amountM(row.actual), dates)}</td>
+        <td class="number ${row.actual < row.planned ? 'status-bad' : 'status-ok'}">${drill('gap', sign(row.actual - row.planned, amountM), dates)}</td>
+        <td aria-hidden="true"><div class="cash-bar"><i style="width:${100 * row.planned / max}%"></i><i style="width:${100 * row.actual / max}%"></i></div></td></tr>`;
+    }).join('')}</tbody><tfoot><tr><th scope="row">За период</th><th class="number">${drill('planned', amountM(planned))}</th>
+      <th class="number">${drill('cash', amountM(actual))}</th><th class="number">${drill('gap', sign(actual - planned, amountM))}</th><td></td></tr></tfoot></table>`)}
+  </article>`;
+}
+function movement(data) {
   const value = data.movement;
-  const purple = '#7760dc', orange = '#d68a63', green = '#54a891';
-  const total = (label, value) => ({ label, value, total: true, color: purple });
-  const inflow = (label, value) => ({ label, value, color: orange });
-  const outflow = (label, value) => ({ label, value: -value, color: green });
-  const bands = Model.statuses;
+  const purple = '#6e57cb', orange = '#d38c65', green = '#52a28c';
+  const base = (label, value, key, initial = false) => ({ label, value, key, total: true, color: purple,
+    settings: initial ? { start: period.start - 1, end: period.start - 1 } : {} });
+  const inflow = (label, value, key) => ({ label, value, key, color: orange });
+  const outflow = (label, value, key) => ({ label, value: -value, key, color: green });
   return `<div class="mini-grid">
-    ${mini('Изменение общей ДЗ', signed(value.last.total - value.first.total, amountM))}
-    ${mini('Изменение просрочки', signed(value.last.overdue - value.first.overdue, amountM))}
-    ${mini('Погашено старой просрочки', amountM(value.oldPaid), value.first.overdue ? percentage(value.oldPaid / value.first.overdue) + ' от остатка на начало' : 'На начало просрочки не было')}
+    ${mini('Новая просрочка', drill('newlate', amountM(value.newLate)))}
+    ${mini('Погашено старой просрочки', drill('oldpaid', amountM(value.oldPaid)), value.first.overdue ? percent(value.oldPaid / value.first.overdue) + ' от остатка на начало' : '')}
+    ${mini('Погашено новой просрочки', drill('newpaid', amountM(value.newPaid)))}
     </div><div class="stack">
     ${waterfall('Сверка общей задолженности', 'Остаток на начало + выставленные счета − поступления = остаток на конец.', [
-      total('ДЗ на начало', value.first.total), inflow('Выставлено счетов', value.issued),
-      outflow('Поступило оплат', value.received), total('ДЗ на конец', value.last.total)
+      base('ДЗ на начало', value.first.total, 'total', true), inflow('Выставлено счетов', value.issued, 'issues'),
+      outflow('Поступило оплат', value.cash, 'cash'), base('ДЗ на конец', value.last.total, 'total')
     ], value.totalCheck)}
     ${waterfall('Сверка просроченной задолженности', 'Новая просрочка и оплаты после договорного срока по двум группам счетов.', [
-      total('Просрочка на начало', value.first.overdue), inflow('Новая просрочка', value.newLate),
-      outflow('Оплата старой просрочки', value.oldPaid), outflow('Оплата новой просрочки', value.newPaid),
-      total('Просрочка на конец', value.last.overdue)
+      base('Просрочка на начало', value.first.overdue, 'overdue', true), inflow('Новая просрочка', value.newLate, 'newlate'),
+      outflow('Оплата старой просрочки', value.oldPaid, 'oldpaid'), outflow('Оплата новой просрочки', value.newPaid, 'newpaid'),
+      base('Просрочка на конец', value.last.overdue, 'overdue')
     ], value.lateCheck)}
-    <article class="panel">${header('Переходы по светофору', 'Конечный статус и сумма погашения по счетам, просроченным уже на начало периода · млн ₽')}
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Переходы по светофору просрочки"><table class="transition-table">
-      <thead><tr><th scope="col">На начало / на конец</th>${bands.map(band => `<th scope="col" class="number">${band.name}</th>`).join('')}<th scope="col" class="number">Погашено</th></tr></thead>
-      <tbody>${value.transition.map((row, i) => `<tr><th scope="row">${dot(bands[i].color)}&nbsp; ${bands[i].name}</th>
-      ${[...row, value.transitionPaid[i]].map(amount => `<td class="number" title="${exact(amount)}">${amount ? decimal.format(amount / 1e6) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>
+    ${cashPlan(data)}</div>`;
+}
+
+function transitions(data) {
+  const value = data.movement;
+  const statuses = Model.statuses;
+  const rows = [...value.transition.map((row, i) => ({
+    name: statuses[i].name, status: i, cells: [...row, value.transitionPaid[i]]
+  })), { name: 'Новая просрочка', status: null, cells: [...value.newRisk, value.newPaid] }];
+  return `<article class="panel">${heading('Переходы по светофору', 'Куда перешёл просроченный остаток и сколько погасили · млн ₽')}
+    ${region('Переходы по светофору', `<table class="transition-table"><thead><tr><th scope="col">На начало / на конец</th>
+      ${statuses.map(item => `<th class="number" scope="col">${item.name}</th>`).join('')}<th scope="col" class="number">Погашено</th></tr></thead>
+      <tbody>${rows.map(row => `<tr><th scope="row">${row.status === null ? '' : dot(statuses[row.status].color) + '&nbsp; '}${row.name}</th>
+        ${row.cells.map((amount, j) => `<td class="number">${amount ? drill('move', decimal.format(amount / 1e6), {
+          from: row.status, to: j < statuses.length ? j : null, label: row.name + ' → ' + (statuses[j]?.name ?? 'Погашено') }) : '—'}</td>`).join('')}</tr>`).join('')}
+      </tbody><tfoot><tr><th scope="row">На конец</th>${value.last.risk.map((amount, index) => `<th class="number">${drill('status', decimal.format(amount / 1e6),
+        { label: statuses[index].name, index })}</th>`).join('')}<td></td></tr></tfoot></table>`)}</article>`;
+}
+function risk(data) {
+  const { last } = data.movement;
+  const ordered = [...data.agencies].filter(item => item.snapshot.overdue).sort((a, b) => b.snapshot.critical - a.snapshot.critical);
+  return `<div class="stack">
+      <div class="split no-top"><article class="panel">${heading('Светофор просрочки')}${statusBlock(last)}</article>
+      <article class="panel">${heading('Давность просрочки')}${ageBlock(last)}</article></div>
+      <article class="panel">${heading('Где сосредоточен риск', 'Доля агентства в критической ДЗ выбранного портфеля', detailsLink('agencies', 'К агентствам'))}
+        ${ordered.length ? region('Концентрация риска', `<table class="risk-table"><thead><tr><th scope="col">Агентство</th><th scope="col" class="number">Просрочка</th><th scope="col" class="number">Критическая ДЗ</th><th scope="col" class="number">Доля критической</th></tr></thead>
+        <tbody>${ordered.map(item => `<tr><th scope="row"><button type="button" class="risk-button" data-entity="a" data-target-tab="agencies" data-value="${item.id}">${item.name}</button></th>
+          <td class="number">${drill('overdue', amountM(item.snapshot.overdue), { invoices: item.portfolio })}</td>
+          <td class="number">${drill('critical', amountM(item.snapshot.critical), { invoices: item.portfolio })}</td>
+          <td class="number">${last.critical ? drill('concentration', percent(item.snapshot.critical / last.critical), { top: [item.id], label: 'Доля агентства «' + item.name + '»', formula: 'Критическая ДЗ этого агентства ÷ вся критическая ДЗ в срезе.' }) : '—'}</td></tr>`).join('')}</tbody></table>`) : '<p class="subtle">Просроченной задолженности нет.</p>'}
+      </article>
+      ${transitions(data)}
+    </div>`;
+}
+
+function qualifiers(key, set, currentValue) {
+  const name = key === 'a' ? 'Все агентства' : 'Все сейлзы';
+  return `<div class="compacts" role="group" aria-label="Быстрый выбор">
+    <button class="button" type="button" data-entity="${key}" data-value="" aria-pressed="${!currentValue}">${name}</button>
+    ${set.map(item => `<button class="button" type="button" data-entity="${key}" data-value="${item.id}" aria-pressed="${currentValue === item.id}">${item.name}</button>`).join('')}
   </div>`;
 }
+function agencyRow(item) {
+  const s = item.snapshot;
+  const settings = { invoices: item.portfolio };
+  return `<tr><th scope="row"><button type="button" class="risk-button" data-entity="a" data-value="${item.id}">${item.name}</button></th>
+    <td class="number">${drill('total', amountM(s.total), settings)}</td>
+    <td class="number">${drill('overdue', amountM(s.overdue), settings)}</td>
+    <td class="number">${drill('share', percent(s.share), settings)}</td>
+    <td class="number">${drill('critical', amountM(s.critical), settings)}</td>
+    <td class="number">${drill('ontime', percent(item.context.onTime), settings)}</td>
+    <td class="number">${drill('terms', days(item.context.terms), settings)}</td>
+    <td class="number">${drill('delay', days(item.context.delay), settings)}</td></tr>`;
+}
+function reasonBars(reasons) {
+  const max = reasons[0]?.amount || 1;
+  return reasons.length ? `<div class="movement-rows">${reasons.map(item => linkBar(item.reason, amountM(item.amount), 'reason',
+    { label: item.reason, reason: item.reason }, 100 * item.amount / max, '#947ee3')).join('')}</div>` : '<p class="subtle">Открытой просрочки нет.</p>';
+}
+function agencyView(data) {
+  const filter = controls.a.value;
+  const chosen = data.agencies.find(item => item.id === filter);
+  const selector = qualifiers('a', Model.agencies, filter);
+  if (!data.agencies.length) return selector + empty('По этому сочетанию фильтров нет счетов в портфеле на срезе или к оплате в периоде.');
+  const table = `<article class="panel">${heading(chosen ? chosen.name : 'Портфель по агентствам', 'Нажмите на агентство для профиля или на показатель для списка счетов.')}
+    ${region('Показатели по агентствам', `<table class="compact-table">
+      <thead><tr><th scope="col">Агентство</th><th scope="col" class="number">Вся ДЗ</th><th scope="col" class="number">Просрочка</th>
+      <th scope="col" class="number">Доля просрочки</th><th scope="col" class="number">Критическая ДЗ</th><th scope="col" class="number">В срок</th><th scope="col" class="number">Отсрочка</th><th scope="col" class="number">Задержка оплат</th></tr></thead>
+      <tbody>${data.agencies.map(agencyRow).join('')}</tbody></table>`)}
+    </article>`;
+  if (!chosen) return selector + table;
+  const samePortfolio = { invoices: chosen.portfolio };
+  return selector + `<div class="mini-grid">
+      ${mini('Открытые счета', drill('opencount', count(chosen.snapshot.open), samePortfolio))}
+      ${mini('Оплаты за период', drill('cash', amountM(chosen.cash), samePortfolio))}
+      ${mini('Сумма к оплате по договору', drill('planned', amountM(chosen.context.volume), samePortfolio))}
+    </div><div class="stack">${table}
+    <div class="split no-top"><article class="panel">${heading('Причины открытой просрочки')}${reasonBars(chosen.reasons)}</article>
+      <article class="panel">${heading('Светофор просрочки')}${statusBlock(chosen.snapshot)}</article></div></div>`;
+}
 function personName(person) {
-  return `<span class="person-name"><span class="avatar ${person.color}" aria-hidden="true">${person.initials}</span>${person.name}</span>`;
+  return `<button class="risk-button person-name" type="button" data-entity="m" data-value="${person.id}"><span class="avatar ${person.color}" aria-hidden="true">${person.initials}</span>${person.name}</button>`;
 }
 function personTable(title, description, columns, rows, rowCells) {
-  return `<article class="panel">${header(title, description)}
-    <div class="table-wrap" tabindex="0" role="region" aria-label="${title}"><table class="people-table">
-      <thead><tr><th scope="col">Ответственный</th>${columns.map(item => `<th class="number" scope="col">${item}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(person => `<tr><th scope="row">${personName(person)}</th>${rowCells(person).map(cell => `<td class="number">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div></article>`;
+  return `<article class="panel">${heading(title, description)}
+    ${region(title, `<table class="people-table"><thead><tr><th scope="col">Сейлз</th>
+      ${columns.map(item => `<th class="number" scope="col">${item}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(person => `<tr><th scope="row">${personName(person)}</th>
+        ${rowCells(person, { invoices: person.portfolio }).map(cell => `<td class="number">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>`)}</article>`;
 }
-function taskMetric(task) {
-  return task.planned ? `<span class="data-pair"><strong>${percentage(task.ratio)}</strong><small>${task.timely} из ${task.planned} вовремя · ${task.done} выполнено к срезу</small></span>` : '—';
+function taskMetric(task, type, settings) {
+  return task.planned ? `<span class="data-pair">${drill('task', percent(task.ratio), { ...settings, task: type, label: taskNames[type] + ' вовремя' })}
+    <small>${task.timely} из ${task.planned} вовремя · ${task.done} выполнено к срезу</small></span>` : '—';
 }
 function peopleView(data) {
   const rows = data.people.filter(person => person.hasData);
-  const filter = controls.m.value;
-  const selectors = `<div class="person-tabs" role="group" aria-label="Отфильтровать по ответственному">
-    <button type="button" data-owner="" aria-pressed="${!filter}">Все ответственные</button>
-    ${Model.people.map(person => `<button type="button" data-owner="${person.id}" aria-pressed="${filter === person.id}">${person.name.split(' ')[0]}</button>`).join('')}
-  </div>`;
-  if (!rows.length) return selectors + empty('По этому сочетанию фильтров нет счетов за выбранный период.');
-  return selectors + `<div class="stack">
+  const config = qualifiers('m', Model.people, controls.m.value);
+  if (!rows.length) return config + empty('По этому сочетанию фильтров нет счетов за выбранный период.');
+  return config + `<div class="stack">
     ${personTable('Показатели портфеля', 'Остатки на дату среза. Оплата в срок — по счетам со сроком в выбранном периоде.',
       ['Общая ДЗ', 'Просрочка', 'Критическая ДЗ', 'Оплачено в срок'], rows,
-      person => [amountM(person.snapshot.total), amountM(person.snapshot.overdue), amountM(person.snapshot.critical), percentage(person.context.onTime)])}
-    ${personTable('Контролируемые действия', 'Доля выполненных вовремя задач со сроком исполнения в выбранном периоде.',
-      ['Напоминания вовремя', 'Эскалации вовремя'], rows, person => [taskMetric(person.reminders), taskMetric(person.escalations)])}
-    ${personTable('Контекст портфеля', 'Условия оплаты, объём к оплате за период и крупнейшая причина открытой просрочки.',
-      ['Срок постоплаты', 'Счета к оплате', 'Главная причина просрочки'], rows, person => [
-        days(person.context.terms),
-        `<span class="data-pair"><strong>${amountM(person.context.volume)}</strong><small>Счетов · ${person.context.count}</small></span>`,
-        person.reasons[0] ? `<span class="data-pair">${person.reasons[0].reason}<small>${amountM(person.reasons[0].amount)}</small></span>` : '—'
+      (person, settings) => [drill('total', amountM(person.snapshot.total), settings), drill('overdue', amountM(person.snapshot.overdue), settings),
+        drill('critical', amountM(person.snapshot.critical), settings), drill('ontime', percent(person.context.onTime), settings)])}
+    ${personTable('Контролируемые действия', 'Напоминания и эскалации по задачам со сроком в периоде.',
+      ['Напоминания вовремя', 'Эскалации вовремя'], rows, (person, settings) => [
+        taskMetric(person.reminders, 'reminder', settings), taskMetric(person.escalations, 'escalation', settings)])}
+    ${personTable('Контекст портфеля', 'Условия оплаты, объём к оплате и самая крупная причина открытой просрочки.',
+      ['Договорная отсрочка', 'Сумма к оплате', 'Главная причина просрочки'], rows, (person, settings) => [
+        drill('terms', days(person.context.terms), settings),
+        `<span class="data-pair">${drill('planned', amountM(person.context.volume), settings)}<small>${drill('duecount', invoiceCount(person.context.count), settings)}</small></span>`,
+        person.reasons[0] ? `<span class="data-pair">${person.reasons[0].reason}<small>${drill('reason', amountM(person.reasons[0].amount),
+          { ...settings, reason: person.reasons[0].reason, label: person.reasons[0].reason })}</small></span>` : '—'
       ])}
     </div>`;
 }
 
+function contributions(spec, overrides = {}) {
+  const config = { ...spec, ...overrides };
+  return config.invoices.flatMap(invoice => {
+    const item = config.read(invoice, config);
+    return item ? [{ invoice, ...item }] : [];
+  });
+}
+function aggregate(spec, rows) {
+  const value = total(rows, row => row.value);
+  const weight = total(rows, row => row.weight || 0);
+  return spec.ratio ? (weight ? value / weight : null) : value;
+}
+function drillStart(id) {
+  const spec = specs[id];
+  if (!spec) return;
+  drillState = { spec, employee: '', agency: '', invoiceId: null, baseline: false, page: 0 };
+  $('#drill-title').textContent = spec.label;
+  $('#drill').showModal();
+  drillRender();
+  $('#drill-title').focus();
+}
+function companyRows() {
+  const { spec, baseline } = drillState;
+  return contributions(spec, baseline ? spec.baseline : {});
+}
+function groupRows(rows) {
+  const { employee, agency } = drillState;
+  return rows.filter(row => (!employee || row.invoice.owner === employee) && (!agency || row.invoice.agency === agency));
+}
+function periodOfDrill() {
+  const { spec, baseline } = drillState;
+  return baseline ? { ...spec, ...spec.baseline } : spec;
+}
+function invoiceName(invoice) { return 'ДЗ-' + String(invoice.id).padStart(4, '0'); }
+function entityName(collection, id) { return collection.find(item => item.id === id)?.name ?? ''; }
+function pathPart(label, level) {
+  return `<button type="button" class="button" data-level="${level}">${label}</button>`;
+}
+function groupsForDrill(rows) {
+  const { employee, agency } = drillState;
+  if (agency) return '';
+  const pick = employee ? Model.agencies : Model.people;
+  const key = employee ? 'agency' : 'owner';
+  const actions = pick.map(item => {
+    const selected = rows.filter(row => row.invoice[key] === item.id);
+    return selected.length ? `<button type="button" class="button" data-group="${item.id}">${item.name}<small>${count(selected.length)}</small></button>` : '';
+  }).join('');
+  return actions ? `<div class="drill-groups" role="group" aria-label="${employee ? 'Агентства' : 'Сейлзы'}">${actions}</div>` : '';
+}
+function invoiceDetail(row, asOf) {
+  const { invoice } = row;
+  const { amount, status, age } = Model.detailAt(invoice, asOf);
+  const payments = invoice.payments.filter(item => item.date <= asOf);
+  const promises = invoice.promises.filter(item => item.recorded <= asOf);
+  const tasks = invoice.tasks.filter(task => task.scheduled <= asOf || (task.action !== null && task.action <= asOf));
+  const explanatory = (title, items) => `<div><h4>${title}</h4>${items.length ? `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>` : '<p class="subtle">Записей нет</p>'}</div>`;
+  return `<article class="invoice-card" id="invoice-detail">
+    <header><div><h3 tabindex="-1">${invoiceName(invoice)} · ${entityName(Model.agencies, invoice.agency)}</h3><span class="subtle">${entityName(Model.people, invoice.owner)}</span></div>
+      <button type="button" class="button" data-close-invoice>Скрыть</button></header>
+    <div class="data">
+      <span>Выставлен<b>${fullDate(invoice.issued)}</b></span><span>Договорный срок<b>${fullDate(invoice.due)}</b></span><span>Договорная отсрочка<b>${invoice.terms} дн.</b></span>
+      <span>Сумма счета<b>${exact(invoice.amount)}</b></span><span>Остаток к срезу<b>${exact(amount)}</b></span><span>Давность открытой просрочки<b>${age === null ? '—' : age + ' дн.'}</b></span>
+      <span>Статус<b>${status === null ? (amount ? 'Срок не наступил' : 'Закрыт') : Model.statuses[status].name}</b></span>
+      <span>Причина просрочки<b>${promises.length && invoice.due < asOf ? invoice.reason : '—'}</b></span>
+    </div><div class="events">
+      ${explanatory('Оплаты', payments.map(item => `${briefDate(item.date)} · ${exact(item.amount)}`))}
+      ${explanatory('Договорённости и переносы', promises.map(item => `${briefDate(item.recorded)} · оплата к ${briefDate(item.planned)}`))}
+      ${explanatory('История отработки', tasks.map(item => {
+        const acted = item.action !== null && item.action <= asOf;
+        return `${taskNames[item.task]} · срок ${briefDate(item.scheduled)} · ${acted ? 'выполнено ' + briefDate(item.action) : 'без отметки о выполнении'}`;
+      }))}
+    </div></article>`;
+}
+function rowMetric(spec, row) {
+  return spec.format(spec.ratio ? (row.weight ? row.value / row.weight : null) : row.value);
+}
+function drillRender() {
+  const { spec, employee, agency, invoiceId, baseline, page } = drillState;
+  const used = periodOfDrill();
+  const asOf = used.detailDate ?? used.end;
+  const rows = groupRows(companyRows());
+  const aggregateValue = aggregate(spec, rows);
+  const compareControls = spec.baseline ? `<div class="compacts" role="group" aria-label="Период детализации">
+    <button type="button" class="button" data-basis="live" aria-pressed="${!baseline}">Текущий срез</button>
+    <button type="button" class="button" data-basis="prior" aria-pressed="${baseline}">База сравнения</button></div>` : '';
+  const comparable = spec.baseline ? (() => {
+    const live = aggregate(spec, groupRows(contributions(spec)));
+    const prior = aggregate(spec, groupRows(contributions(spec, spec.baseline)));
+    return `<p>Текущий срез · ${spec.format(live)}. База сравнения · ${spec.format(prior)}.</p>`;
+  })() : '';
+  const sorted = [...rows].sort((a, b) => (Math.abs(b.weight ?? b.value) - Math.abs(a.weight ?? a.value)) || a.invoice.id - b.invoice.id);
+  const perPage = 30;
+  const pages = Math.ceil(sorted.length / perPage);
+  const sample = sorted.slice(page * perPage, (page + 1) * perPage);
+  const selected = rows.find(row => row.invoice.id === invoiceId);
+  $('#drill-body').innerHTML = `${compareControls}
+    <div class="drill-summary"><strong>${spec.format(aggregateValue)}</strong><p>${dateRange(used.start, used.end)} · ${invoiceCount(rows.length)}. ${spec.formula}</p>${comparable}</div>
+    <div class="drill-tools"><div class="drill-path" aria-label="Путь детализации">
+      ${pathPart('Компания', 'company')}${employee ? ' / ' + pathPart(entityName(Model.people, employee), 'employee') : ''}${agency ? ' / ' + pathPart(entityName(Model.agencies, agency), 'agency') : ''}
+    </div><button type="button" class="button filled" id="export" ${rows.length ? '' : 'disabled'}>Скачать CSV</button></div>
+    ${groupsForDrill(rows)}
+    ${selected ? invoiceDetail(selected, asOf) : ''}
+    ${sample.length ? `<article class="panel drill-list-panel">${heading('Счета', 'Нажмите на номер для оплат, переносов и истории работы.')}
+      ${region('Счета, формирующие показатель', `<table class="invoice-list">
+      <thead><tr><th scope="col">Счет</th><th scope="col">Агентство</th><th scope="col">Сейлз</th><th scope="col">Срок</th>
+      <th scope="col" class="number">Сумма</th><th scope="col" class="number">Остаток</th><th scope="col" class="number">По показателю</th></tr></thead>
+      <tbody>${sample.map(row => {
+        const invoice = row.invoice;
+        return `<tr><th scope="row"><button class="value-link" type="button" data-invoice="${invoice.id}">${invoiceName(invoice)}</button></th>
+        <td>${entityName(Model.agencies, invoice.agency)}</td><td>${entityName(Model.people, invoice.owner)}</td><td>${briefDate(invoice.due)}</td>
+        <td class="number">${exact(invoice.amount)}</td><td class="number">${exact(Model.balance(invoice, asOf))}</td><td class="number">${rowMetric(spec, row)}</td></tr>`;
+      }).join('')}</tbody></table>`)}
+      ${pages > 1 ? `<div class="pager"><button class="button" type="button" data-page="${page - 1}" ${page === 0 ? 'disabled' : ''}>Назад</button>
+        <span class="subtle">${page + 1} из ${pages}</span>
+        <button class="button" type="button" data-page="${page + 1}" ${page + 1 === pages ? 'disabled' : ''}>Далее</button></div>` : ''}
+      </article>` : empty('Для этого показателя в выбранном срезе нет счетов.')}`;
+}
+function exportRows() {
+  const { spec } = drillState;
+  const config = periodOfDrill();
+  const asOf = config.detailDate ?? config.end;
+  const rows = groupRows(companyRows());
+  const flatDates = (items, format) => items.map(format).join(' | ');
+  const header = ['Счет', 'Агентство', 'Сейлз', 'Дата выставления', 'Договорный срок', 'Отсрочка, дн.', 'Сумма, ₽',
+    'Остаток, ₽', 'Возраст просрочки, дн.', 'Категория риска', 'Причина просрочки', 'Платежи до среза', 'Переносы до среза',
+    'Действия до среза', 'Показатель', 'Интервал с', 'Интервал по', 'Вклад в числитель', 'Вклад в знаменатель'];
+  const content = rows.map(row => {
+    const i = row.invoice;
+    const info = Model.detailAt(i, asOf);
+    const promises = i.promises.filter(item => item.recorded <= asOf);
+    return [invoiceName(i), entityName(Model.agencies, i.agency), entityName(Model.people, i.owner), Model.iso(i.issued), Model.iso(i.due),
+      i.terms, i.amount, info.amount, info.age, Model.statuses[info.status]?.name, promises.length && i.due < asOf ? i.reason : '',
+      flatDates(i.payments.filter(item => item.date <= asOf), item => Model.iso(item.date) + ' ' + item.amount),
+      flatDates(promises, item => Model.iso(item.recorded) + ' → ' + Model.iso(item.planned)),
+      flatDates(i.tasks.filter(item => item.scheduled <= asOf || (item.action !== null && item.action <= asOf)), item =>
+        taskNames[item.task] + ' ' + Model.iso(item.scheduled) + (item.action !== null && item.action <= asOf ? ' выполнено ' + Model.iso(item.action) : '')),
+      spec.label, Model.iso(config.start), Model.iso(config.end), row.value, row.weight];
+  });
+  const csv = [header, ...content].map(line => line.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'scheta-' + Model.iso(asOf) + '.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function render() {
-  chartObserver?.disconnect();
-  const month = Model.periods.find(item => item.id === controls.p.value);
-  const scope = Model.select(controls.a.value, controls.m.value);
-  current = Model.report(scope, month);
-  const [label, heading, description] = panels[activeTab];
+  drains.forEach(observer => observer.disconnect());
+  drains = [];
+  specs = [];
+  const filters = Object.fromEntries(Object.entries(controls).map(([key, control]) => [key, control.value]));
+  period = Model.range(Model.fromISO(filters.d), filters.p, Model.comparisons.find(item => item.id === filters.c));
+  scope = Model.select(filters, period.end);
+  current = Model.report(scope, period);
+  const [label, title, description] = panels[activeTab];
   $('#crumb').textContent = label;
-  $('#page-title').textContent = heading;
+  $('#page-title').textContent = title;
   $('#page-description').textContent = description;
-  $('#report-date').textContent = dateStyle.format(date(month.end));
+  $('#report-date').textContent = dateRange(period.start, period.end);
+  $('#filter-note').hidden = !filters.r;
+  const extraCount = ['a', 'm', 't', 'r', 'c'].filter(key => filters[key] !== defaults[key]).length;
+  $('#extra-toggle').textContent = 'Фильтры и сравнение' + (extraCount ? ' · ' + extraCount : '');
   document.querySelectorAll('.tabs a').forEach(link => {
     if (link.dataset.tab === activeTab) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  const renderers = { overview, cohorts: cohortsView, movement: movementView, people: peopleView };
-  const hasScope = scope.some(invoice => invoice.issued <= month.end);
-  view.innerHTML = hasScope || activeTab === 'people' ? renderers[activeTab](current)
-    : empty('По этому сочетанию фильтров нет счетов. Выберите другое агентство или ответственного.');
-  if (activeTab === 'overview' && hasScope) plotTrend(current.trend);
+  const renderers = { overview, discipline, movement, risk, agencies: agencyView, people: peopleView };
+  const viewsWithNavigation = ['agencies', 'people'];
+  view.innerHTML = scope.length || viewsWithNavigation.includes(activeTab) ? renderers[activeTab](current)
+    : empty('По этому сочетанию фильтров нет счетов. Измените один из фильтров.');
+  if (scope.length && activeTab === 'overview') overviewChart(current);
+  if (scope.length && activeTab === 'discipline') disciplineChart(current);
+}
+function drillChanged(focus) {
+  drillState.page = 0;
+  drillState.invoiceId = null;
+  drillRender();
+  ($('#drill-body ' + focus) ?? $('#drill-title')).focus({ preventScroll: true });
 }
 document.addEventListener('click', event => {
-  const tab = event.target.closest('[data-tab], .brand');
+  const tab = event.target.closest('[data-tab]');
   if (tab && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    changeTab(tab.dataset.tab || 'overview', true);
+    changeTab(tab.dataset.tab);
+    return;
   }
-  const agency = event.target.closest('[data-agency]');
-  if (agency) {
-    controls.a.value = agency.dataset.agency;
-    filterUpdate('Выбрано агентство ' + controls.a.selectedOptions[0].textContent);
-    controls.a.focus();
+  const entity = event.target.closest('[data-entity]');
+  if (entity) {
+    const { entity: key, value, targetTab } = entity.dataset;
+    controls[key].value = value;
+    if (targetTab && targetTab !== activeTab) changeTab(targetTab);
+    else {
+      filterUpdate('Фильтр обновлён');
+      const buttons = [...view.querySelectorAll('[data-entity]')];
+      (buttons.find(button => button.dataset.entity === key && button.dataset.value === value) ?? controls[key])
+        .focus({ preventScroll: true });
+    }
+    return;
   }
-  const owner = event.target.closest('[data-owner]');
-  if (owner) {
-    controls.m.value = owner.dataset.owner;
-    filterUpdate('Фильтр по ответственному обновлён');
-    view.querySelector('[data-owner="' + controls.m.value + '"]')?.focus({ preventScroll: true });
+  const key = event.target.closest('[data-drill]');
+  if (key) {
+    drillStart(Number(key.dataset.drill));
+    return;
   }
-  const cohort = event.target.closest('[data-cohort]');
-  if (cohort) showCohort(cohort);
+  const pending = event.target.closest('[data-immature]');
+  if (pending) {
+    const row = current.cohorts[Number(pending.dataset.immature)];
+    $('.cohort-detail').textContent = row.count
+      ? 'К ' + fullDate(period.end) + ' часть счетов когорты не достигла контрольного срока.'
+      : 'В этом месяце у выбранного портфеля нет счетов с договорной датой оплаты.';
+  }
+});
+$('#drill-body').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { group, level, invoice, page, basis, closeInvoice } = button.dataset;
+  if (group !== undefined) {
+    if (!drillState.employee) drillState.employee = group;
+    else drillState.agency = group;
+    drillChanged(drillState.agency ? '[data-level="agency"]' : '[data-level="employee"]');
+  } else if (level !== undefined) {
+    if (level === 'company') drillState.employee = '';
+    if (level !== 'agency') drillState.agency = '';
+    drillChanged('[data-level="' + level + '"]');
+  } else if (invoice !== undefined) {
+    drillState.invoiceId = Number(invoice);
+    drillRender();
+    $('#invoice-detail h3').focus();
+  } else if (closeInvoice !== undefined) {
+    const id = drillState.invoiceId;
+    drillState.invoiceId = null;
+    drillRender();
+    $('[data-invoice="' + id + '"]')?.focus({ preventScroll: true });
+  } else if (page !== undefined) {
+    drillState.page = Number(page);
+    drillState.invoiceId = null;
+    drillRender();
+    ($('#drill-body [data-page]:not([disabled])') ?? $('#drill-title')).focus({ preventScroll: true });
+  } else if (basis !== undefined) {
+    drillState.baseline = basis === 'prior';
+    drillChanged('[data-basis="' + basis + '"]');
+  } else if (button.id === 'export') exportRows();
 });
 $('.skip').addEventListener('click', event => {
   event.preventDefault();
   $('#content').focus();
+});
+$('#extra-toggle').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const expand = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(expand));
+  $('#extra-filters').classList.toggle('expanded', expand);
 });
 $('#filters').addEventListener('submit', event => event.preventDefault());
 $('#filters').addEventListener('change', () => filterUpdate('Фильтры отчёта обновлены'));
@@ -1044,10 +1718,15 @@ $('#filters').addEventListener('reset', event => {
 $('#method-open').addEventListener('click', () => $('#method').showModal());
 window.addEventListener('popstate', () => { restore(); render(); });
 window.addEventListener('hashchange', () => {
-  if (location.hash === '#content') return;
   const route = location.hash.slice(1);
   if (route !== activeTab && Object.hasOwn(panels, route)) { restore(); render(); }
 });
+$('#methods').innerHTML = `
+  <dt>Срез и сравнение</dt><dd>Остатки берутся на конец выбранной даты. База сравнения — срез на один, три или двенадцать месяцев раньше. Показатели за период сравниваются с тем же окном, сдвинутым на выбранное число месяцев. Для дат конца месяца сохраняется правило конца месяца.</dd>
+  <dt>Светофор</dt><dd>«Согласован срок» — действует первая договорённость. «Переносы» — дата уже менялась или согласованный срок пропущен. «Критическая» — 91+ день после срока по договору, 14+ дней после согласованной даты либо 61+ день по договору с пропущенной договорённостью. Давность считается независимо от статуса. Фильтр по светофору фиксирует состав счетов на дату среза.</dd>
+  <dt>Когорты</dt><dd>Счета сгруппированы по месяцу договорной оплаты. D0 — дата по договору. D+30, D+60 и D+90 — даты через соответствующее число дней. В ячейке — сумма накопленных оплат к контрольным датам ÷ номинал счетов когорты. Если хотя бы один счёт ещё не достиг срока наблюдения, ячейка незрелая. Год к году сопоставлены одинаковые месяцы и горизонты.</dd>
+  <dt>Контролируемые действия</dt><dd>Напоминание запланировано за три дня до срока, если накануне счёт открыт. Эскалация запланирована на 7-й день просрочки, если на 6-й день остался долг. Своевременность оценивается по сроку задачи.</dd>
+  <dt>Формулы показателей</dt>` + Object.values(metrics).map(([label, formula]) => `<dt>${label}</dt><dd>${formula}</dd>`).join('');
 restore();
 render();
 </script>
