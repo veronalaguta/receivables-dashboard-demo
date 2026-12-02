@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Интерактивный демонстрационный дашборд дебиторской задолженности на вымышленных данных.">
+  <link rel="icon" href="data:,">
+  <title>Дебиторская задолженность · Демонстрация</title>
+  <style>
+:root {
+  --bg: #f5f6fa; --panel: #fff; --edge: #e6e8f1; --ink: #191b32; --muted: #656981;
+  --primary: #5b47cf; --tint: #f0edff; --danger: #ac3752; --success: #087354;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink); background: var(--bg); font-size: 16px;
+  font-synthesis: none; -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 290px; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #816fff; outline-offset: 3px; }
+.skip { position: fixed; top: -110px; left: 16px; z-index: 20; padding: 12px; background: white; }
+.skip:focus { top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.workspace { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.main-shell { min-width: 0; }
+.rail { background: #1d1b32; color: #c9c7d9; }
+.rail-inner { display: flex; flex-direction: column; position: sticky; top: 0; min-height: 100vh; padding: 27px 16px 21px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin: 0 7px 53px; width: fit-content; }
+.brand strong { display: block; color: #fff; font-size: 1.13rem; letter-spacing: -.025em; }
+.brand small { display: block; color: #b7b4cb; margin-top: 4px; font-size: .75rem; white-space: nowrap; }
+.brand-icon { width: 35px; height: 35px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 9px; border-radius: 10px; background: #8270ed; box-shadow: inset 0 1px 0 #ae9fff; }
+.brand-icon i { width: 3px; border-radius: 1px; background: #fff; height: 8px; }
+.brand-icon i:nth-child(2) { height: 12px; }
+.brand-icon i:nth-child(3) { height: 17px; }
+.tabs { display: grid; gap: 7px; }
+.tabs a { display: flex; gap: 12px; align-items: center; min-height: 45px; padding: 8px 13px; white-space: nowrap; font-size: .89rem; text-decoration: none; border: 1px solid transparent; border-radius: 9px; }
+.tabs a:hover { background: #2b2843; color: #fff; }
+.tabs a[aria-current="page"] { color: #fff; background: #393159; border-color: #484068; font-weight: 650; }
+.tabs a[aria-current="page"] .nav-icon { color: #c9bcff; }
+.nav-icon { position: relative; flex: 0 0 16px; height: 16px; color: #b8b2d8; }
+.overview-icon { background: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 10px, currentColor 10px 16px); border-radius: 2px; clip-path: polygon(0 0,100% 0,100% 37%,0 37%,0 63%,100% 63%,100% 100%,0 100%); }
+.cohort-icon { border: 1.5px solid currentColor; border-radius: 3px; background: repeating-linear-gradient(to bottom, transparent 0 3px,currentColor 3px 4px); }
+.cohort-icon::after { content: ""; height: 100%; width: 1px; background: currentColor; position: absolute; left: 5px; }
+.movement-icon::before, .movement-icon::after { content: ""; position: absolute; width: 13px; height: 6px; background: currentColor; }
+.movement-icon::before { top: 1px; right: 0; clip-path: polygon(0 37%,68% 37%,68% 0,100% 50%,68% 100%,68% 63%,0 63%); }
+.movement-icon::after { bottom: 1px; left: 0; clip-path: polygon(100% 37%,32% 37%,32% 0,0 50%,32% 100%,32% 63%,100% 63%); }
+.people-icon::before, .people-icon::after { content: ""; position: absolute; border: 1.4px solid currentColor; }
+.people-icon::before { width: 5px; height: 5px; top: 0; left: 4px; border-radius: 50%; }
+.people-icon::after { width: 12px; height: 6px; bottom: 0; left: .5px; border-radius: 6px 6px 3px 3px; }
+.rail-foot { margin: auto 3px 0; padding: 18px 4px 1px; border-top: 1px solid #37344e; display: flex; align-items: center; gap: 7px; font-size: .72rem; white-space: nowrap; color: #c1bdd4; }
+.rail-foot span { width: 6px; height: 6px; border-radius: 50%; background: #ac99fb; }
+.topbar { min-height: 66px; padding: 10px clamp(20px, 2.7vw, 44px); background: #fff; border-bottom: 1px solid var(--edge); display: flex; gap: 14px; align-items: center; justify-content: space-between; }
+.top-label { color: var(--muted); font-size: .84rem; }
+.top-label span { margin: 0 8px; color: #a4a6b8; }
+.top-label b { color: var(--ink); font-weight: 600; }
+.top-actions { display: flex; align-items: center; gap: 14px; }
+.demo { display: inline-flex; gap: 7px; align-items: center; border: 1px solid #f1e3ba; background: #fff7e2; color: #78551b; font-size: .74rem; font-weight: 650; padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+.demo i { width: 6px; height: 6px; border-radius: 50%; background: #c58b29; }
+.method-button, .clear-filters { border: 0; background: transparent; padding: 7px 2px; color: #514495; font-size: .84rem; font-weight: 650; white-space: nowrap; }
+.method-button { display: inline-flex; gap: 6px; align-items: center; color: #42465e; }
+.method-button:hover, .clear-filters:hover { color: var(--primary); text-decoration: underline; }
+.info { width: 14px; height: 14px; line-height: 12px; text-align: center; border: 1px solid currentColor; border-radius: 50%; font-size: 10px; font-weight: 700; }
+.content { max-width: 1660px; margin-inline: auto; padding: 32px clamp(20px, 2.7vw, 44px) 25px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin: 0 0 25px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.08; letter-spacing: -.052em; font-weight: 760; }
+#page-title:focus { outline: none; }
+.page-head p { color: var(--muted); margin-top: 9px; line-height: 1.45; font-size: .94rem; }
+.asof { white-space: nowrap; color: var(--muted); display: flex; align-items: center; gap: 8px; font-size: .83rem; margin-bottom: 2px; }
+.asof strong { color: var(--ink); font-weight: 630; }
+.cal-icon { position: relative; height: 14px; width: 14px; border: 1.5px solid #7a759a; border-radius: 3px; background: linear-gradient(transparent 3px, #7a759a 3px 4px, transparent 4px); }
+.cal-icon::after { content: ""; position: absolute; width: 1.5px; height: 4px; background: #7a759a; top: -3px; left: 2.5px; box-shadow: 5px 0 #7a759a; }
+.filters { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; display: grid; grid-template-columns: 1.05fr 1fr 1fr auto; align-items: end; gap: 13px; padding: 13px 15px; margin-bottom: 25px; }
+.filters label { display: grid; gap: 5px; min-width: 0; color: #555973; font-size: .77rem; font-weight: 650; }
+.filters select { width: 100%; min-width: 0; appearance: none; background: linear-gradient(45deg, transparent 48%, #6f6b8c 50%, #6f6b8c 68%, transparent 70%) calc(100% - 16px) 50% / 5px 7px, linear-gradient(135deg, transparent 47%, #6f6b8c 49%, #6f6b8c 66%, transparent 68%) calc(100% - 11px) 50% / 5px 7px, #fafafe; background-repeat: no-repeat; border: 1px solid #e6e6f0; border-radius: 7px; color: var(--ink); padding: 8px 30px 8px 10px; height: 36px; font-weight: 530; font-size: .875rem; cursor: pointer; text-overflow: ellipsis; }
+.clear-filters { margin-inline: 5px; min-height: 36px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.section-head span { color: var(--muted); font-size: .78rem; }
+h2 { font-size: 1.12rem; font-weight: 740; letter-spacing: -.027em; line-height: 1.25; }
+h3 { font-size: .92rem; font-weight: 710; line-height: 1.3; }
+.metrics { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 11px; }
+.metric, .panel, .insight, .mini { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 2px 3px #201d4710; min-width: 0; }
+.metric { padding: 13px 12px 12px; }
+.metric.primary { background: #eeebfc; border-color: #e0d9fc; }
+.metric h3 { color: #4f536b; font-weight: 630; font-size: .78rem; min-height: 31px; }
+.metric.primary h3 { color: #514478; }
+.metric-value { display: block; white-space: nowrap; font-size: clamp(1.35rem, 2.3vw, 2.13rem); line-height: 1.07; letter-spacing: -.055em; font-weight: 750; font-variant-numeric: tabular-nums; }
+.metric.primary .metric-value { color: #46359e; }
+.unit { color: #626785; margin-left: .22em; font-size: .46em; font-weight: 650; letter-spacing: 0; }
+.metric-note { display: block; margin-top: 8px; color: var(--muted); font-size: .70rem; font-weight: 610; line-height: 1.28; }
+.metric-note.good { color: var(--success); }
+.metric-note.bad { color: var(--danger); }
+.overview-grid, .split { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 15px; margin-top: 16px; }
+.panel { padding: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
+.panel-head p, .subtle { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.panel-head p { margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; font-size: .75rem; color: #555974; }
+.legend > span, .risk-label { display: inline-flex; align-items: center; gap: 6px; }
+.dot { flex: 0 0 8px; height: 8px; width: 8px; border-radius: 50%; background: var(--dot); display: inline-block; }
+.chart { margin-top: 10px; position: relative; height: 214px; }
+.chart canvas { width: 100%; height: 100%; display: block; }
+.plot-controls { position: absolute; top: 10px; bottom: 31px; left: 40px; right: 16px; display: grid; grid-template-columns: repeat(var(--points), 1fr); }
+.plot-controls button { border: 0; padding: 0; background: transparent; min-width: 0; }
+.plot-controls button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.chart-tooltip { position: absolute; top: 8px; z-index: 1; pointer-events: none; padding: 7px 9px; border: 1px solid var(--edge); border-radius: 7px; background: #fff; box-shadow: 0 3px 12px #29214a1c; font-size: .72rem; line-height: 1.5; min-width: 116px; }
+.chart-tooltip b { display: block; }
+.chart-tooltip[hidden] { display: none; }
+.status-bar { display: flex; overflow: hidden; height: 15px; border-radius: 5px; background: #f0eff5; margin: 24px 0 15px; }
+.status-bar span { height: 100%; }
+.lower-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+.age-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; color: var(--muted); font-size: .775rem; margin-top: 12px; padding-top: 10px; border-top: 1px solid #efeff5; }
+.age-foot strong { color: var(--ink); white-space: nowrap; }
+.trend-foot { margin-top: 15px; }
+.agency-table { min-width: 386px; font-size: .79rem; }
+.agency-table :is(td,th) { padding-inline: 5px; }
+.danger-value { color: var(--danger); }
+.risk-list { list-style: none; padding: 0; margin: 0; width: 100%; }
+.risk-list li { display: flex; gap: 6px; align-items: baseline; justify-content: space-between; padding: 7px 0; border-top: 1px solid #f0eff5; font-size: .76rem; }
+.risk-list b { white-space: nowrap; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.risk-list li:first-child { border-top: 0; }
+.insights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin-top: 16px; }
+.insights > h2 { grid-column: 1/-1; margin: 4px 0 -1px; }
+.insight { display: flex; align-items: flex-start; gap: 9px; padding: 12px; }
+.insight-icon { display: grid; flex: 0 0 25px; height: 25px; place-items: center; color: #5944b3; background: #f0ebff; border-radius: 7px; font-weight: 730; font-size: .91rem; }
+.insight-icon.warn { color: #a23c51; background: #fcebf0; }
+.insight p { color: var(--muted); margin-top: 4px; font-size: .78rem; line-height: 1.42; }
+.stack { display: grid; gap: 15px; }
+.movement-rows { display: grid; gap: 12px; }
+.movement-row { display: grid; gap: 5px; }
+.movement-label { display: flex; justify-content: space-between; gap: 9px; color: #51556e; font-size: .83rem; }
+.movement-label b { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track { border-radius: 4px; background: #f0f0f7; height: 7px; }
+.track span { display: block; border-radius: inherit; height: 100%; background: var(--bar, #8b75ea); }
+.panel-link { display: inline-block; width: fit-content; color: #533db9; font-size: .82rem; font-weight: 650; text-decoration: none; }
+.panel-link:hover { text-decoration: underline; }
+.risk-button { border: 0; cursor: pointer; background: none; text-align: left; font: inherit; font-weight: 650; color: #4c399f; padding: 0; }
+.risk-button:hover { text-decoration: underline; }
+.footer { margin-top: 23px; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+.table-wrap { overflow-x: auto; padding: 1px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid #efeff5; }
+th { font-weight: 650; color: #5a5e77; font-size: .76rem; }
+td { white-space: nowrap; }
+tr:last-child td, tbody tr:last-child th { border-bottom-color: transparent; }
+.number { text-align: right; white-space: nowrap; }
+.cohort-table { border-spacing: 4px; min-width: 570px; }
+.cohort-table :is(td,th) { border-bottom: 0; }
+.cohort-table th[scope="row"] { color: var(--ink); font-size: .83rem; white-space: nowrap; }
+.cohort-table .cohort-head { text-align: center; }
+.cohort-table .heat { text-align: center; padding: 0; border-radius: 7px; }
+.checkpoint { border: 0; background: transparent; color: inherit; width: 100%; padding: 12px 7px; border-radius: inherit; font-size: .86rem; font-weight: 730; font-variant-numeric: tabular-nums; }
+.checkpoint[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #6951d8; }
+.immature { background: repeating-linear-gradient(135deg, #f8f8fb 0 5px, #efeff6 5px 6px); color: #636783; }
+.cohort-detail { margin-top: 12px; padding: 11px 12px; color: #403372; background: #f3efff; border-radius: 7px; font-size: .83rem; line-height: 1.5; }
+.cohort-detail:empty { display: none; }
+.mini-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+.mini { padding: 13px 14px; }
+.mini h2 { font-size: .81rem; color: #5a5f78; margin-bottom: 7px; }
+.mini strong { font-size: 1.42rem; letter-spacing: -.035em; }
+.mini p { margin-top: 4px; font-size: .77rem; color: var(--muted); line-height: 1.35; }
+.wf-wrap { overflow-x: auto; padding: 2px 1px; }
+.wf { min-width: 565px; display: grid; grid-template-columns: repeat(var(--steps), minmax(0,1fr)); gap: 12px; margin: 4px 0 7px; }
+.wf-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; margin-bottom: 1px; }
+.wf-col { display: grid; grid-template-rows: 164px minmax(36px,auto) auto; gap: 5px; text-align: center; min-width: 0; }
+.wf-cell { position: relative; background: repeating-linear-gradient(to top, #eaeaf2 0 1px, transparent 1px 25%); }
+.wf-bar { position: absolute; width: 61%; left: 19.5%; bottom: var(--bottom); height: var(--height); min-height: 1px; background: var(--bar); border-radius: 5px 5px 2px 2px; }
+.wf-cell.connected::after { content: ""; position: absolute; bottom: var(--next); left: 80.5%; width: calc(39% + 12px); border-bottom: 1px dashed #a5a2bd; }
+.wf-col span, .wf-col strong { font-size: .76rem; line-height: 1.28; }
+.wf-col span { color: #565a73; }
+.wf-col strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recon { margin-top: 14px; border-radius: 7px; padding: 9px 10px; background: #e9f7f0; color: #0c614b; font-size: .79rem; line-height: 1.45; }
+.recon.fail { background: #fcebf0; color: var(--danger); }
+.transition-table { min-width: 750px; }
+.person-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+.person-tabs button { font-size: .83rem; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 7px; background: white; color: #484b64; }
+.person-tabs button[aria-pressed="true"] { color: #5138b2; background: #eee9ff; border-color: #d7cdf8; font-weight: 710; }
+.person-tabs button:hover { border-color: #9785e5; }
+.person-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #eee9ff; color: #533db9; font-size: .67rem; }
+.avatar.blue { background: #e7f2fc; color: #266190; }
+.avatar.rose { background: #fcecf3; color: #9c3a69; }
+.avatar.green { background: #e8f5ed; color: #256d52; }
+.data-pair { display: grid; gap: 3px; }
+.data-pair small, .soft { color: var(--muted); font-size: .76rem; font-weight: 450; }
+.people-table { min-width: 580px; }
+.empty { padding: 18px; color: var(--muted); line-height: 1.5; font-size: .9rem; }
+dialog { width: min(585px, calc(100% - 25px)); color: var(--ink); border: 1px solid var(--edge); border-radius: 13px; padding: 0; max-height: 88vh; box-shadow: 0 15px 64px #201d4755; }
+dialog::backdrop { background: #1c1a34a0; }
+.dialog-body { padding: 18px 22px 22px; }
+.dialog-body header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.close-button { background: #f0edf8; color: var(--ink); border: 0; border-radius: 7px; font-size: 1.4rem; width: 31px; height: 31px; line-height: 1; }
+dl { margin-bottom: 0; }
+dt { font-weight: 720; font-size: .91rem; margin: 14px 0 4px; }
+dd { color: var(--muted); margin: 0; font-size: .84rem; line-height: 1.55; }
+@media (max-width: 1210px) {
+  .workspace { grid-template-columns: 186px minmax(0,1fr); }
+  .metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .metric h3 { min-height: 22px; }
+}
+@media (max-width: 910px) {
+  .workspace { grid-template-columns: 160px minmax(0,1fr); }
+  .rail-inner { padding-inline: 10px; }
+  .brand { gap: 8px; margin-inline: 4px; }
+  .brand small { font-size: .68rem; }
+  .rail-foot { font-size: .62rem; }
+  .overview-grid, .split { grid-template-columns: 1fr; }
+  .insights { grid-template-columns: 1fr; }
+  .panel { padding: 15px; }
+}
+@media (max-width: 690px) {
+  .workspace { display: block; }
+  .rail-inner { min-height: auto; padding: 10px 12px 6px; }
+  .brand { margin: 0 0 7px 3px; gap: 8px; }
+  .brand small { display: none; }
+  .brand strong { font-size: .92rem; }
+  .brand-icon { width: 24px; height: 24px; padding-bottom: 5px; border-radius: 6px; gap: 2px; }
+  .brand-icon i { width: 2px; height: 6px; }
+  .brand-icon i:nth-child(2) { height: 9px; }
+  .brand-icon i:nth-child(3) { height: 13px; }
+  .tabs { display: flex; justify-content: space-between; gap: 3px; }
+  .tabs a { flex: 1; justify-content: center; min-height: 36px; padding: 4px; gap: 5px; font-size: .75rem; }
+  .nav-icon, .rail-foot, .top-label { display: none; }
+  .topbar { justify-content: flex-end; min-height: 46px; padding: 5px 12px; }
+  .top-actions { width: 100%; justify-content: space-between; }
+  .content { padding: 20px 12px 17px; }
+  .page-head { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .page-head p { font-size: .86rem; margin-top: 7px; }
+  .filters { grid-template-columns: 1fr 1fr; padding: 10px; gap: 9px; margin-bottom: 17px; }
+  .filters label:first-child { grid-column: 1/-1; }
+  .clear-filters { grid-column: 1/-1; justify-self: end; min-height: 27px; padding: 3px 2px; }
+  .metrics, .insights { gap: 7px; }
+  .metric { padding: 10px 7px; }
+  .metric h3 { min-height: 29px; font-size: .71rem; }
+  .metric-value { font-size: clamp(1.15rem, 5vw, 1.8rem); }
+  .metric-note { font-size: .63rem; }
+  .panel-head { margin-bottom: 11px; }
+  .mini-grid { grid-template-columns: 1fr; gap: 7px; }
+  .mini { padding: 9px 11px; }
+  .mini h2 { margin-bottom: 4px; }
+}
+@media (max-width: 352px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tabs a { font-size: .68rem; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к отчёту</a>
+  <div class="workspace">
+    <aside class="rail" aria-label="Разделы отчёта">
+      <div class="rail-inner">
+        <a class="brand" href="#overview" aria-label="Финансовая аналитика, обзор">
+          <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>Финансы</strong><small>Панель аналитики</small></span>
+        </a>
+        <nav class="tabs" aria-label="Разделы">
+          <a href="#overview" data-tab="overview"><span class="nav-icon overview-icon" aria-hidden="true"></span>Обзор</a>
+          <a href="#cohorts" data-tab="cohorts"><span class="nav-icon cohort-icon" aria-hidden="true"></span>Когорты</a>
+          <a href="#movement" data-tab="movement"><span class="nav-icon movement-icon" aria-hidden="true"></span>Движение ДЗ</a>
+          <a href="#people" data-tab="people"><span class="nav-icon people-icon" aria-hidden="true"></span>Сотрудники</a>
+        </nav>
+        <div class="rail-foot"><span aria-hidden="true"></span>Демонстрационный режим</div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="top-label">Управленческая отчётность <span aria-hidden="true">/</span> <b id="crumb">Обзор</b></div>
+        <div class="top-actions">
+          <span class="demo"><i aria-hidden="true"></i>Демонстрационные данные</span>
+          <button type="button" class="method-button" id="method-open"><span class="info" aria-hidden="true">i</span>Методика</button>
+        </div>
+      </header>
+      <main class="content" id="content" tabindex="-1">
+        <header class="page-head">
+          <div>
+            <h1 id="page-title" tabindex="-1"></h1>
+            <p id="page-description"></p>
+          </div>
+          <div class="asof"><span class="cal-icon" aria-hidden="true"></span><span>Срез на <strong id="report-date"></strong></span></div>
+        </header>
+        <form class="filters" id="filters" aria-label="Фильтры отчёта">
+          <label for="period">Период <select id="period" name="p"></select></label>
+          <label for="agency">Агентство <select id="agency" name="a"></select></label>
+          <label for="owner">Ответственный <select id="owner" name="m"></select></label>
+          <button type="reset" class="clear-filters">Сбросить</button>
+        </form>
+        <span id="update-status" class="sr-only" role="status"></span>
+        <div id="view"></div>
+        <noscript><p class="panel empty">Включите JavaScript в браузере, чтобы открыть отчёт.</p></noscript>
+        <footer class="footer">Демонстрационные данные · Все агентства, сотрудники, даты и суммы вымышлены.</footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="method" aria-labelledby="method-title">
+    <div class="dialog-body">
+      <header><h2 id="method-title">Методика расчёта</h2><form method="dialog"><button class="close-button" aria-label="Закрыть методику" autofocus>×</button></form></header>
+      <dl>
+        <dt>Остатки и просрочка</dt>
+        <dd>ДЗ — неоплаченный остаток выставленных счетов на конец дня. Просрочка начинается на следующий день после договорной даты оплаты. Давность открытой просрочки разбита на интервалы 1–30, 31–60, 61–90 и 91+ день. Средний возраст взвешен по открытому остатку. Задержка оплат взвешена по поступлениям после договорного срока за выбранный период.</dd>
+        <dt>Светофор по статусу</dt>
+        <dd>Критическая ДЗ — остаток с 91-го дня просрочки или с 61-го дня без действующей даты оплаты. Для остальных счетов приоритет имеют два и более переноса даты, затем действующая договорённость. Остаток без действующей договорённости требует контакта. Оценка учитывает только договорённости, зафиксированные к дате среза.</dd>
+        <dt>Сравнение периодов</dt>
+        <dd>Изменения остатков рассчитаны от начала выбранного периода к концу. Для «Оплачено в срок» сравниваются счета со сроком оплаты в выбранном и предыдущем окнах одинаковой длины в месяцах.</dd>
+        <dt>Когорты</dt>
+        <dd>Счета сгруппированы по месяцу договорной оплаты. D0 — дата оплаты по договору, D+30/60/90 — дни после неё. В ячейке — сумма накопленных оплат к контрольной дате каждого счёта, делённая на полную сумму когорты. Если хотя бы один счёт ещё не достиг контрольной даты, ячейка незрелая.</dd>
+        <dt>Движение</dt>
+        <dd>Остаток ДЗ на начало плюс выставленные счета минус поступления равен остатку на конец. Новая просрочка входит в расчёт по неоплаченному остатку на дату оплаты. Поступления после этой даты разделены между старой и новой просрочкой.</dd>
+        <dt>Работа сотрудников</dt>
+        <dd>Напоминание запланировано за три дня до срока, если накануне счёт открыт. Эскалация запланирована на 7-й день просрочки, если на 6-й день есть остаток. Доля действий вовремя считается от задач со сроком исполнения в выбранном периоде. В контексте портфеля срок постоплаты взвешен по сумме счетов.</dd>
+      </dl>
+    </div>
+  </dialog>
+  <script>
+const Model = (() => {
+  const MS = 86_400_000;
+  const day = (year, month, date = 1) => Date.UTC(year, month - 1, date) / MS;
+  const asDate = value => new Date(value * MS);
+  const monthShift = (value, delta) => day(asDate(value).getUTCFullYear(), asDate(value).getUTCMonth() + 1 + delta);
+  const monthEnd = value => monthShift(value, 1) - 1;
+  const cutoff = day(2026, 11, 30);
+  const range = (id, name, first, last) => ({
+    id, name, start: day(2026, first), end: monthEnd(day(2026, last)), months: last - first + 1
+  });
+  const periods = [
+    range('jun-nov', 'Июнь — ноябрь 2026', 6, 11),
+    range('sep-nov', 'Сентябрь — ноябрь 2026', 9, 11),
+    range('nov', 'Ноябрь 2026', 11, 11),
+    range('oct', 'Октябрь 2026', 10, 10),
+    range('sep', 'Сентябрь 2026', 9, 9),
+    range('jun-aug', 'Июнь — август 2026', 6, 8)
+  ];
+  const people = [
+    { id: 'm1', name: 'Лина Ветрова', initials: 'ЛВ', color: 'violet' },
+    { id: 'm2', name: 'Арсений Рябов', initials: 'АР', color: 'blue' },
+    { id: 'm3', name: 'Мира Лунёва', initials: 'МЛ', color: 'rose' },
+    { id: 'm4', name: 'Данил Вершинин', initials: 'ДВ', color: 'green' }
+  ];
+  const agencies = [
+    { id: 'a1', name: 'Североформа', terms: 30, bias: .01, team: ['m1', 'm2'] },
+    { id: 'a2', name: 'Медный Парус', terms: 45, bias: .14, team: ['m2', 'm3'] },
+    { id: 'a3', name: 'Орбита Мха', terms: 20, bias: -.17, team: ['m3', 'm4'] },
+    { id: 'a4', name: 'Надир Бюро', terms: 60, bias: .20, team: ['m4', 'm1'] },
+    { id: 'a5', name: 'Тихий Пиксель', terms: 30, bias: -.10, team: ['m1', 'm3'] },
+    { id: 'a6', name: 'Линия Зенита', terms: 35, bias: -.02, team: ['m2', 'm4'] }
+  ];
+  const buckets = [
+    { name: 'Срок не наступил', short: 'В сроке', color: '#b7acf8' },
+    { name: '1–30 дней', short: '1–30 дн.', color: '#f1bb63' },
+    { name: '31–60 дней', short: '31–60 дн.', color: '#ee8d65' },
+    { name: '61–90 дней', color: '#ed9172' },
+    { name: '91 день и более', color: '#d95773' }
+  ];
+  const statuses = [
+    { name: 'Согласована дата оплаты', color: '#57a78e' },
+    { name: 'Повторные переносы', color: '#e5ad56' },
+    { name: 'Критическая ДЗ', color: '#d95f77' },
+    { name: 'Требует контакта', color: '#a69ad9' }
+  ];
+  const reasons = ['Оплата по графику агентства', 'Согласование документов', 'Кассовый разрыв', 'Причина уточняется'];
+  const offsets = [0, 30, 60, 90];
+
+  let seed = 724163;
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const pick = (min, max) => min + Math.floor(rand() * (max - min + 1));
+  const invoices = [];
+  for (let month = 8; month <= 23; month++) {
+    const season = [.90, 1.08, .96, 1.10, 1.10, .87, .97, .98, 1.04, 1.14, 1.10, 1.28][(month - 1) % 12];
+    const shock = ({ 17: -.04, 18: .03, 19: .19, 20: .09, 21: .13, 22: .05, 23: -.09 })[month] ?? .02;
+    for (const agency of agencies) {
+      const count = Math.round(pick(7, 11) * season);
+      for (let number = 0; number < count; number++) {
+        const issued = day(2025, month, pick(1, 27));
+        const owner = agency.team[rand() < .72 ? 0 : 1];
+        const terms = agency.terms + (rand() < .22 ? 10 : 0);
+        const due = issued + terms;
+        const amount = pick(100, 1450) * 1000;
+        const score = rand() + agency.bias + shock;
+        const delay = score <= .63 ? pick(-15, 0)
+          : score < .88 ? pick(4, 25) : score < 1.02 ? pick(33, 54)
+          : score < 1.16 ? pick(65, 98) : pick(107, 151);
+        const finalPay = due + delay;
+        const payments = [];
+        if (delay > 8 && rand() < .56) {
+          payments.push({ date: due + pick(-5, 6), amount: Math.round(amount * pick(22, 65) / 100) });
+        }
+        payments.push({ date: finalPay, amount: amount - (payments[0]?.amount ?? 0) });
+        const invoice = { id: invoices.length + 1, agency: agency.id, owner, issued, due, terms, amount,
+          payments: payments.filter(payment => payment.date <= cutoff), tasks: [], promises: [],
+          reason: reasons[delay > 65 ? pick(1, 3) : pick(0, 3)] };
+        const decision = (invoice.id * 73 + 29) % 17;
+        if (decision < 13) {
+          const first = { recorded: due + 4 + decision % 7, planned: due + 22 + 2 * decision };
+          const next = { recorded: first.planned - 2, planned: first.planned + 15 };
+          const last = { recorded: next.planned - 2, planned: next.planned + 22 };
+          const timeline = decision < 6 ? [first, next, last] : decision < 9 ? [first, next] : [first];
+          invoice.promises = timeline.filter(event => event.recorded <= cutoff && balance(invoice, event.recorded) > 0);
+        }
+        const habit = { m1: .87, m2: .71, m3: .93, m4: .79 }[owner];
+        const addTask = (task, scheduled, probability) => {
+          const roll = rand();
+          const action = roll < probability ? scheduled - pick(0, 1)
+            : roll < probability + .17 ? scheduled + pick(1, 5) : null;
+          invoice.tasks.push({ task, scheduled, action: action !== null && action <= cutoff ? action : null });
+        };
+        if (balance(invoice, due - 4) > 0) addTask('reminder', due - 3, habit);
+        if (balance(invoice, due + 6) > 0) addTask('escalation', due + 7, habit - .12);
+        invoices.push(invoice);
+      }
+    }
+  }
+
+  function sum(items, measure) {
+    return items.reduce((total, item) => total + measure(item), 0);
+  }
+  function paid(invoice, date) {
+    return sum(invoice.payments, payment => payment.date <= date ? payment.amount : 0);
+  }
+  function balance(invoice, date) {
+    return invoice.issued <= date ? invoice.amount - paid(invoice, date) : 0;
+  }
+  function band(invoice, date) {
+    const age = date - invoice.due;
+    return age <= 0 ? 0 : age <= 30 ? 1 : age <= 60 ? 2 : age <= 90 ? 3 : 4;
+  }
+  function status(invoice, date) {
+    const known = invoice.promises.filter(promise => promise.recorded <= date);
+    const agreement = known.at(-1);
+    const current = Boolean(agreement && agreement.planned >= date);
+    const age = date - invoice.due;
+    if (age >= 91 || (age >= 61 && !current)) return 2;
+    if (known.length >= 3) return 1;
+    return current ? 0 : 3;
+  }
+  function snapshot(scope, date) {
+    const aging = buckets.map(() => 0);
+    const risk = statuses.map(() => 0);
+    let ageWeighted = 0;
+    let open = 0;
+    for (const invoice of scope) {
+      const amount = balance(invoice, date);
+      if (!amount) continue;
+      open++;
+      const bucket = band(invoice, date);
+      aging[bucket] += amount;
+      if (bucket) {
+        ageWeighted += amount * (date - invoice.due);
+        risk[status(invoice, date)] += amount;
+      }
+    }
+    const total = sum(aging, value => value);
+    const overdue = total - aging[0];
+    return { date, aging, risk, open, total, overdue, critical: risk[2],
+      share: total ? overdue / total : null, age: overdue ? ageWeighted / overdue : null };
+  }
+  function dueIn(scope, start, end) {
+    return scope.filter(invoice => invoice.due >= start && invoice.due <= end);
+  }
+  function settlement(scope, start, end) {
+    const due = dueIn(scope, start, end);
+    const volume = sum(due, invoice => invoice.amount);
+    return { volume, count: due.length,
+      terms: volume ? sum(due, invoice => invoice.amount * invoice.terms) / volume : null,
+      onTime: volume ? sum(due, invoice => paid(invoice, invoice.due)) / volume : null };
+  }
+  function flow(scope, start, end) {
+    const first = snapshot(scope, start - 1);
+    const last = snapshot(scope, end);
+    let issued = 0, received = 0, newLate = 0, newPaid = 0, oldPaid = 0, delayedDays = 0;
+    const transition = statuses.map(() => statuses.map(() => 0));
+    for (const invoice of scope) {
+      if (invoice.issued >= start && invoice.issued <= end) issued += invoice.amount;
+      received += paid(invoice, end) - paid(invoice, start - 1);
+      delayedDays += sum(invoice.payments, payment => payment.date >= start && payment.date <= end && payment.date > invoice.due
+        ? (payment.date - invoice.due) * payment.amount : 0);
+      if (invoice.due < start - 1) {
+        const collected = paid(invoice, end) - paid(invoice, start - 1);
+        oldPaid += collected;
+        const closing = balance(invoice, end);
+        if (closing) transition[status(invoice, start - 1)][status(invoice, end)] += closing;
+      } else if (invoice.due < end) {
+        const atDue = balance(invoice, invoice.due);
+        newLate += atDue;
+        newPaid += paid(invoice, end) - paid(invoice, invoice.due);
+      }
+    }
+    return { first, last, issued, received, newLate, newPaid, oldPaid, transition,
+      paidDelay: oldPaid + newPaid ? delayedDays / (oldPaid + newPaid) : null,
+      totalCheck: first.total + issued - received - last.total,
+      lateCheck: first.overdue + newLate - oldPaid - newPaid - last.overdue };
+  }
+  function cohorts(scope, start, end) {
+    const grouped = [];
+    for (let month = start; month <= end; month = monthShift(month, 1)) {
+      const due = dueIn(scope, month, Math.min(monthEnd(month), end));
+      const volume = sum(due, invoice => invoice.amount);
+      const lastDue = due.length ? Math.max(...due.map(invoice => invoice.due)) : null;
+      const checkpoints = offsets.map(offset => {
+        if (!volume || lastDue + offset > end) return null;
+        const collected = sum(due, invoice => paid(invoice, invoice.due + offset));
+        return { collected, ratio: collected / volume };
+      });
+      grouped.push({ month, volume, count: due.length, checkpoints });
+    }
+    return grouped;
+  }
+  function work(scope, start, end, taskType) {
+    const tasks = scope.flatMap(invoice => invoice.tasks).filter(item =>
+      item.task === taskType && item.scheduled >= start && item.scheduled <= end);
+    const timely = tasks.filter(item => item.action !== null && item.action <= item.scheduled).length;
+    const done = tasks.filter(item => item.action !== null && item.action <= end).length;
+    return { planned: tasks.length, timely, done, ratio: tasks.length ? timely / tasks.length : null };
+  }
+  function reasonBreakdown(scope, date) {
+    return reasons.map(reason => ({ reason, amount: sum(scope, invoice =>
+      invoice.due < date && invoice.reason === reason ? balance(invoice, date) : 0) }))
+      .filter(item => item.amount > 0).sort((a, b) => b.amount - a.amount);
+  }
+  function report(scope, period) {
+    const { start, end, months } = period;
+    const movement = flow(scope, start, end);
+    const trend = [movement.first];
+    for (let month = start; month <= end; month = monthShift(month, 1)) trend.push(snapshot(scope, monthEnd(month)));
+    return {
+      movement, trend, cohorts: cohorts(scope, start, end),
+      onTime: settlement(scope, start, end),
+      previousOnTime: settlement(scope, monthShift(start, -months), start - 1),
+      agencies: agencies.map(agency => ({
+        ...agency, snapshot: snapshot(scope.filter(invoice => invoice.agency === agency.id), end)
+      })).filter(agency => agency.snapshot.overdue > 0).sort((a, b) => b.snapshot.overdue - a.snapshot.overdue),
+      people: people.map(person => {
+        const portfolio = scope.filter(invoice => invoice.owner === person.id);
+        return { ...person, hasData: portfolio.some(invoice => balance(invoice, start - 1) > 0 ||
+          (invoice.issued >= start && invoice.issued <= end)),
+          snapshot: snapshot(portfolio, end), context: settlement(portfolio, start, end),
+          reminders: work(portfolio, start, end, 'reminder'), escalations: work(portfolio, start, end, 'escalation'),
+          reasons: reasonBreakdown(portfolio, end) };
+      })
+    };
+  }
+  function select(agency, owner) {
+    return invoices.filter(invoice => (!agency || agency === invoice.agency) && (!owner || owner === invoice.owner));
+  }
+  return { cutoff, periods, people, agencies, buckets, statuses, offsets, select, report, paid, balance, band, monthEnd };
+})();
+</script>
+  <script>
+const $ = selector => document.querySelector(selector);
+const view = $('#view');
+const dateStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthStyle = new Intl.DateTimeFormat('ru-RU', { month: 'long', timeZone: 'UTC' });
+const shortStyle = new Intl.DateTimeFormat('ru-RU', { month: 'short', timeZone: 'UTC' });
+const briefStyle = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const whole = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+const decimal = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const exact = amount => whole.format(amount) + ' ₽';
+const amountM = amount => decimal.format(amount / 1e6) + ' млн ₽';
+const percentage = value => value === null ? '—' : decimal.format(100 * value) + '%';
+const days = value => value === null ? '—' : decimal.format(value) + ' дн.';
+const date = value => new Date(value * 86_400_000);
+const capitalize = text => text[0].toUpperCase() + text.slice(1);
+const monthLabel = value => capitalize(monthStyle.format(date(value)));
+const signed = (value, format) => (value < 0 ? '−' : value > 0 ? '+' : '') + format(Math.abs(value));
+const dot = color => `<i class="dot" style="--dot:${color}" aria-hidden="true"></i>`;
+const panels = {
+  overview: ['Обзор', 'Дебиторская задолженность', 'Остатки, платёжная дисциплина и риски по портфелю.'],
+  cohorts: ['Когорты', 'Когортный анализ', 'Сколько оплачено к одинаковому сроку после договорной даты.'],
+  movement: ['Движение ДЗ', 'Движение задолженности', 'Что изменило остатки ДЗ и просрочки за выбранный период.'],
+  people: ['Сотрудники', 'Работа с задолженностью', 'Состояние портфеля, работа по задачам и условия оплаты.']
+};
+const controls = { p: $('#period'), a: $('#agency'), m: $('#owner') };
+const options = { p: Model.periods, a: Model.agencies, m: Model.people };
+const defaults = { p: Model.periods[0].id, a: '', m: '' };
+let activeTab = 'overview';
+let current;
+let chartObserver;
+
+for (const [key, items] of Object.entries(options)) {
+  const allLabel = key === 'a' ? 'Все агентства' : 'Все сотрудники';
+  if (key !== 'p') controls[key].add(new Option(allLabel, ''));
+  for (const item of items) controls[key].add(new Option(item.name, item.id));
+}
+function restore() {
+  const params = new URLSearchParams(location.search);
+  for (const [key, control] of Object.entries(controls)) {
+    const value = params.get(key);
+    control.value = options[key].some(item => item.id === value) ? value : defaults[key];
+  }
+  const route = location.hash.slice(1);
+  activeTab = Object.hasOwn(panels, route) ? route : 'overview';
+}
+function syncURL(push) {
+  const params = new URLSearchParams();
+  for (const [key, control] of Object.entries(controls)) {
+    if (control.value !== defaults[key]) params.set(key, control.value);
+  }
+  const url = new URL(location.href);
+  url.search = params.toString();
+  url.hash = activeTab;
+  if (url.href !== location.href) history[push ? 'pushState' : 'replaceState']({}, '', url);
+}
+function changeTab(tab, focus = false) {
+  if (activeTab === tab) {
+    return;
+  }
+  activeTab = tab;
+  syncURL(true);
+  render();
+  if (focus) {
+    $('#page-title').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+function filterUpdate(message) {
+  syncURL(false);
+  render();
+  $('#update-status').textContent = message;
+}
+function metric(label, value, unit, delta, formatter, preference, primary = false, compared = 'к началу') {
+  const meaningful = delta !== null && Math.abs(delta) >= .0499;
+  const mood = meaningful && preference ? (delta * preference > 0 ? 'good' : 'bad') : '';
+  const caption = delta === null ? 'Нет базы сравнения' : meaningful ? signed(delta, formatter) + ' ' + compared : 'Без изменений';
+  return `<article class="metric${primary ? ' primary' : ''}"><h3>${label}</h3>
+    <strong class="metric-value">${value}${value !== '—' ? `<span class="unit">${unit}</span>` : ''}</strong>
+    <span class="metric-note ${mood}">${caption}</span></article>`;
+}
+const subtract = (a, b, scale = 1) => a === null || b === null ? null : (a - b) * scale;
+const header = (title, description = '', side = '') => `<header class="panel-head"><div><h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>${side}</header>`;
+const mini = (label, value, note = '') => `<article class="mini"><h2>${label}</h2><strong>${value}</strong>${note ? `<p>${note}</p>` : ''}</article>`;
+const detailsLink = (tab, text) => `<a class="panel-link" href="#${tab}" data-tab="${tab}">${text}</a>`;
+const empty = text => `<div class="panel empty">${text}</div>`;
+
+function statusPanel(snapshot) {
+  return `<article class="panel">
+    ${header('Структура просрочки по светофору', 'Остаток просрочки по статусу работы')}
+    <div class="status-bar" aria-hidden="true">${Model.statuses.map((item, i) =>
+      `<span style="background:${item.color};width:${100 * snapshot.risk[i] / (snapshot.overdue || 1)}%"></span>`).join('')}</div>
+    <ul class="risk-list">${Model.statuses.map((item, i) => `<li><span class="risk-label">${dot(item.color)}${item.name}</span>
+      <b title="${exact(snapshot.risk[i])}">${amountM(snapshot.risk[i])}</b></li>`).join('')}</ul>
+    </article>`;
+}
+function agePanel(movement) {
+  const values = Model.buckets.slice(1).map((item, i) => [item.name, movement.last.aging[i + 1], item.color, false]);
+  return `<article class="panel">${header('Давность открытой просрочки', 'Остаток по числу дней после срока оплаты')}
+    ${lateRows(movement, values)}
+    <div class="age-foot"><span>Средняя задержка просроченных оплат за период</span><strong>${days(movement.paidDelay)}</strong></div>
+    </article>`;
+}
+function lateRows(movement, rows = [
+  ['Новая просрочка', movement.newLate, '#c27754', true],
+  ['Оплата старой просрочки', -movement.oldPaid, '#8a74e2', true],
+  ['Оплата новой просрочки', -movement.newPaid, '#b5a5ed', true],
+  ['Изменение просрочки', movement.last.overdue - movement.first.overdue, '#6250cc', true]
+]) {
+  const max = Math.max(1, ...rows.map(row => Math.abs(row[1])));
+  return `<div class="movement-rows">${rows.map(([label, amount, color, showSign]) => `<div class="movement-row">
+    <div class="movement-label"><span>${label}</span><b title="${exact(amount)}">${showSign ? signed(amount, amountM) : amountM(amount)}</b></div>
+    <div class="track" aria-hidden="true"><span style="width:${100 * Math.abs(amount) / max}%;--bar:${color}"></span></div>
+  </div>`).join('')}</div>`;
+}
+function insights(data) {
+  const { movement, agencies, cohorts } = data;
+  const { first, last, newLate, oldPaid, newPaid } = movement;
+  const difference = last.overdue - first.overdue;
+  const matured = cohorts.filter(row => row.checkpoints[1]);
+  const recent = matured.at(-1);
+  const previous = matured.at(-2);
+  const top = agencies[0];
+  const cohortText = recent && previous
+    ? `${monthLabel(previous.month)} · ${percentage(previous.checkpoints[1].ratio)} → ${monthLabel(recent.month).toLowerCase()} · ${percentage(recent.checkpoints[1].ratio)}.`
+    : recent ? `${monthLabel(recent.month)} · ${percentage(recent.checkpoints[1].ratio)} от суммы счетов.`
+      : 'В выбранном периоде пока нет зрелых когорт D+30.';
+  const summary = (icon, name, description, warning = false) => `<article class="insight">
+    <span class="insight-icon${warning ? ' warn' : ''}" aria-hidden="true">${icon}</span><div><h3>${name}</h3><p>${description}</p></div></article>`;
+  return `<section class="insights"><h2>Что важно</h2>
+    ${summary(difference > 0 ? '↗' : difference < 0 ? '↘' : '≈',
+      difference ? `Просрочка ${difference > 0 ? 'выросла' : 'снизилась'} на ${amountM(Math.abs(difference))}` : 'Просрочка не изменилась',
+      `Возникло ${amountM(newLate)}, погашено ${amountM(oldPaid + newPaid)}.`, difference > 0)}
+    ${summary('◷', 'Погашение к D+30', cohortText)}
+    ${summary('!', `Критическая ДЗ · ${amountM(last.critical)}`,
+      top ? `Больше всего открытой просрочки у «${top.name}» · ${amountM(top.snapshot.overdue)}.` : 'Открытых просроченных счетов нет.', last.critical > 0)}
+    </section>`;
+}
+function overview(data) {
+  const { first, last } = data.movement;
+  const million = value => decimal.format(value / 1e6);
+  const currencyDelta = value => decimal.format(value) + ' млн';
+  const pointDelta = value => decimal.format(value) + ' п. п.';
+  const ageDelta = value => decimal.format(value) + ' дн.';
+  return `<section aria-labelledby="kpis"><div class="section-head"><h2 id="kpis">Ключевые показатели</h2><span>${whole.format(last.open)} открытых счетов</span></div>
+    <div class="metrics">
+      ${metric('Общая ДЗ', million(last.total), 'млн ₽', (last.total - first.total) / 1e6, currencyDelta, 0, true)}
+      ${metric('Просроченная ДЗ', million(last.overdue), 'млн ₽', (last.overdue - first.overdue) / 1e6, currencyDelta, -1)}
+      ${metric('Доля просрочки', last.share === null ? '—' : decimal.format(last.share * 100), '%', subtract(last.share, first.share, 100), pointDelta, -1)}
+      ${metric('Критическая ДЗ', million(last.critical), 'млн ₽', (last.critical - first.critical) / 1e6, currencyDelta, -1)}
+      ${metric('Оплачено в срок', data.onTime.onTime === null ? '—' : decimal.format(data.onTime.onTime * 100), '%', subtract(data.onTime.onTime, data.previousOnTime.onTime, 100), pointDelta, 1, false, 'к пред. периоду')}
+      ${metric('Возраст просрочки', last.age === null ? '—' : decimal.format(last.age), 'дн.', subtract(last.age, first.age), ageDelta, -1)}
+    </div></section>
+    ${insights(data)}
+    <div class="overview-grid">
+      <article class="panel">${header('Динамика задолженности', 'В млн ₽ · остаток на конец месяца')}
+      <div class="legend"><span>${dot('#6c51db')}Общая ДЗ</span><span>${dot('#d45b76')}Просроченная ДЗ</span></div>
+      <div class="chart"><canvas aria-hidden="true"></canvas>
+        <div class="plot-controls" role="group" aria-label="Значения графика по датам"></div>
+        <div class="chart-tooltip" hidden aria-hidden="true"></div>
+      </div></article>
+      ${statusPanel(last)}
+    </div>
+    <div class="split lower-split">
+      ${agePanel(data.movement)}
+      <article class="panel">${header('Агентства с просрочкой', 'На дату среза · по сумме просрочки')}
+      ${data.agencies.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Агентства с открытой просрочкой"><table class="agency-table">
+        <thead><tr><th scope="col">Агентство</th><th scope="col" class="number">Вся ДЗ</th><th scope="col" class="number">Просрочка</th><th scope="col" class="number">Критическая</th></tr></thead><tbody>
+        ${data.agencies.slice(0, 4).map(agency => `<tr><td><button class="risk-button" type="button" data-agency="${agency.id}">${agency.name}</button></td>
+          ${['total', 'overdue', 'critical'].map(key => `<td class="number${key === 'critical' ? ' danger-value' : ''}" title="${exact(agency.snapshot[key])}">${amountM(agency.snapshot[key])}</td>`).join('')}</tr>`).join('')}
+        </tbody></table></div>` : '<p class="subtle">Открытой просрочки нет.</p>'}</article>
+    </div>
+    <article class="panel trend-foot">${header('Движение просрочки', 'Возникновение и погашение за период', detailsLink('movement', 'К движению ДЗ'))}
+      ${lateRows(data.movement)}</article>`;
+}
+function plotTrend(points) {
+  const chart = $('.chart');
+  const canvas = $('canvas');
+  const controls = $('.plot-controls');
+  const tooltip = $('.chart-tooltip');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const colors = ['#6c51db', '#d45b76'];
+  const series = ['total', 'overdue'];
+  const labels = ['Общая ДЗ', 'Просрочка'];
+  const max = Math.max(1, ...points.map(point => point.total / 1e6));
+  const order = Math.pow(10, Math.floor(Math.log10(max / 4)));
+  const rounded = [1, 2, 2.5, 5, 10].find(value => value >= max / 4 / order);
+  const step = (rounded || 10) * order;
+  let active = null;
+  let pinned = null;
+
+  controls.style.setProperty('--points', points.length);
+  controls.innerHTML = points.map((point, index) => {
+    const label = `${dateStyle.format(date(point.date))}. ${labels.map((title, i) => title + ' ' + amountM(point[series[i]])).join('. ')}`;
+    return `<button type="button" data-point="${index}" aria-label="${label}" aria-pressed="false"></button>`;
+  }).join('');
+
+  function show(index) {
+    active = index;
+    tooltip.hidden = index === null;
+    if (index !== null) {
+      const point = points[index];
+      tooltip.innerHTML = `<b>${briefStyle.format(date(point.date))}</b>${labels.map((label, i) =>
+        `<div>${label} · ${amountM(point[series[i]])}</div>`).join('')}`;
+    }
+    draw();
+  }
+  function draw() {
+    const bounds = chart.getBoundingClientRect();
+    const width = bounds.width, height = bounds.height;
+    if (!width || !height) return;
+    const dpr = devicePixelRatio || 1;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.scale(dpr, dpr);
+    const left = 38, right = width - 12, top = 13, bottom = height - 31;
+    const spacing = (right - left) / points.length;
+    const x = index => left + spacing * (index + .5);
+    const y = amount => bottom - (bottom - top) * amount / (step * 4e6);
+    const trace = key => points.forEach((point, i) => ctx[i ? 'lineTo' : 'moveTo'](x(i), y(point[key])));
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.fillStyle = '#636781';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    for (let mark = 0; mark <= 4; mark++) {
+      const markY = y(mark * step * 1e6);
+      ctx.beginPath();
+      ctx.setLineDash(mark ? [3, 4] : []);
+      ctx.moveTo(left, markY);
+      ctx.lineTo(right, markY);
+      ctx.strokeStyle = '#e5e6f0';
+      ctx.stroke();
+      ctx.fillText(whole.format(mark * step), left - 7, markY);
+    }
+    ctx.setLineDash([]);
+    const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+    gradient.addColorStop(0, '#9a7df744');
+    gradient.addColorStop(1, '#a08ef808');
+    ctx.beginPath();
+    trace('total');
+    ctx.lineTo(x(points.length - 1), bottom);
+    ctx.lineTo(x(0), bottom);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    if (active !== null) {
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = '#a8a0d4';
+      ctx.beginPath();
+      ctx.moveTo(x(active), top);
+      ctx.lineTo(x(active), bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      tooltip.style.left = Math.max(1, Math.min(width - tooltip.offsetWidth - 1, x(active) + 10)) + 'px';
+    }
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    series.forEach((key, index) => {
+      ctx.beginPath();
+      trace(key);
+      ctx.strokeStyle = colors[index];
+      ctx.stroke();
+      points.forEach((point, i) => {
+        ctx.beginPath();
+        ctx.arc(x(i), y(point[key]), active === i ? 5 : 3.2, 0, 2 * Math.PI);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.lineWidth = 2.5;
+      });
+    });
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#636781';
+    ctx.font = `${width < 400 ? 10 : 12}px system-ui, sans-serif`;
+    points.forEach((point, index) => {
+      const label = shortStyle.format(date(point.date)).replace('.', '');
+      ctx.fillText(label, x(index), bottom + 16);
+    });
+  }
+  controls.querySelectorAll('button').forEach(button => {
+    const index = Number(button.dataset.point);
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') show(index); });
+    button.addEventListener('focus', () => show(index));
+    button.addEventListener('blur', () => show(pinned));
+    button.addEventListener('click', () => {
+      pinned = pinned === index ? null : index;
+      controls.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === pinned)));
+      show(pinned);
+    });
+  });
+  controls.addEventListener('pointerleave', () => show(pinned));
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      pinned = null;
+      controls.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', 'false'));
+      show(null);
+    }
+  });
+  chartObserver = new ResizeObserver(draw);
+  chartObserver.observe(chart);
+  draw();
+}
+
+function cohortsView(data) {
+  const rows = data.cohorts;
+  const mature = rows.filter(row => row.checkpoints[1]);
+  const complete = rows.filter(row => row.checkpoints[3]);
+  const latest = mature.at(-1);
+  const labels = ['D0', 'D+30', 'D+60', 'D+90'];
+  const heat = ratio => ratio >= .95 ? '#cdc3fa' : ratio >= .85 ? '#ded5ff' : ratio >= .70 ? '#ebe5ff' : '#f3efff';
+  return `<div class="mini-grid">
+      ${mini('Сумма счетов в когортах', amountM(data.onTime.volume), `${whole.format(data.onTime.count)} счетов по договорному сроку`)}
+      ${mini('Последний зрелый D+30', percentage(latest?.checkpoints[1].ratio ?? null), latest ? monthLabel(latest.month) : 'Все когорты ещё незрелые для D+30')}
+      ${mini('Зрелые к D+90', `${complete.length} из ${rows.filter(row => row.count).length}`, 'Когорты с выставленными счетами')}
+    </div><article class="panel">
+      ${header('Погашение по когортам', 'Доля от суммы счетов · когорты по месяцу договорной оплаты')}
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица погашения по когортам"><table class="cohort-table">
+        <thead><tr><th scope="col">Месяц по договору</th><th scope="col" class="number">Счетов</th><th scope="col" class="number">Сумма</th>
+        ${labels.map(label => `<th scope="col" class="cohort-head">${label}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map((row, i) => `<tr><th scope="row">${monthLabel(row.month)}</th><td class="number">${row.count}</td>
+        <td class="number" title="${exact(row.volume)}">${amountM(row.volume)}</td>${row.checkpoints.map((check, j) => {
+          const label = `${monthLabel(row.month)}, ${labels[j]}`;
+          return `<td class="heat${check || !row.count ? '' : ' immature'}" ${check ? `style="background:${heat(check.ratio)}"` : ''}>
+          <button type="button" class="checkpoint" data-cohort="${i}" data-offset="${j}" aria-label="${label}, ${check ? percentage(check.ratio) : row.count ? 'ещё не созрела' : 'нет счетов'}" aria-pressed="false">${check ? percentage(check.ratio) : '—'}</button></td>`;
+        }).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="legend"><span><i class="dot" style="--dot:#d5c9fa"></i>Выше доля оплаты</span><span><i class="dot" style="--dot:#f3efff"></i>Ниже доля оплаты</span><span><i class="dot immature"></i>Штриховка — период наблюдения ещё не завершён</span></div>
+      <div class="cohort-detail" role="status"></div>
+    </article>`;
+}
+function showCohort(button) {
+  const row = current.cohorts[Number(button.dataset.cohort)];
+  const index = Number(button.dataset.offset);
+  const offset = Model.offsets[index];
+  const check = row.checkpoints[index];
+  const label = offset ? 'D+' + offset : 'D0';
+  const chosenPeriod = Model.periods.find(item => item.id === controls.p.value);
+  view.querySelectorAll('.checkpoint').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  $('.cohort-detail').innerHTML = `<strong>${monthLabel(row.month)} · ${label}</strong> · ${!row.count ? 'Нет счетов с договорной датой оплаты в этом месяце.' : check
+    ? `Оплачено ${exact(check.collected)} из ${exact(row.volume)} по ${whole.format(row.count)} счетам (${percentage(check.ratio)}).`
+    : `На ${dateStyle.format(date(chosenPeriod.end))} часть счетов ещё не достигла контрольной даты.`}`;
+}
+
+function waterfall(title, description, steps, check) {
+  let running = 0;
+  const positions = steps.map(({ value, total }) => {
+    const before = total ? 0 : running;
+    running = total ? value : running + value;
+    return { floor: Math.min(before, running), span: Math.abs(running - before), end: running };
+  });
+  const max = Math.max(1, ...positions.map(item => item.floor + item.span));
+  const ceiling = Math.ceil(max / 1e6) * 1e6;
+  const ratio = value => (100 * value / ceiling).toFixed(4) + '%';
+  return `<article class="panel">
+    ${header(title, description)}
+    <div class="wf-wrap" tabindex="0" role="region" aria-label="${title}">
+      <div class="wf-axis" aria-hidden="true"><span>0–${whole.format(ceiling / 1e6)} млн ₽</span></div>
+      <div class="wf" style="--steps:${steps.length}">
+        ${steps.map((step, index) => {
+          const point = positions[index];
+          return `<div class="wf-col">
+            <div class="wf-cell${index < steps.length - 1 ? ' connected' : ''}" aria-hidden="true" style="--next:${ratio(point.end)}">
+              <div class="wf-bar" style="--bottom:${ratio(point.floor)};--height:${ratio(point.span)};--bar:${step.color}"></div></div>
+            <span>${step.label}</span><strong>${step.total ? exact(step.value) : signed(step.value, exact)}</strong></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <p class="recon${check ? ' fail' : ''}"><strong>${check ? 'Расхождение' : 'Сверено'}</strong> · разница расчётного и фактического остатков ${exact(check)}.</p>
+    </article>`;
+}
+function movementView(data) {
+  const value = data.movement;
+  const purple = '#7760dc', orange = '#d68a63', green = '#54a891';
+  const total = (label, value) => ({ label, value, total: true, color: purple });
+  const inflow = (label, value) => ({ label, value, color: orange });
+  const outflow = (label, value) => ({ label, value: -value, color: green });
+  const bands = Model.statuses;
+  return `<div class="mini-grid">
+    ${mini('Изменение общей ДЗ', signed(value.last.total - value.first.total, amountM))}
+    ${mini('Изменение просрочки', signed(value.last.overdue - value.first.overdue, amountM))}
+    ${mini('Погашено старой просрочки', amountM(value.oldPaid), value.first.overdue ? percentage(value.oldPaid / value.first.overdue) + ' от остатка на начало' : 'На начало просрочки не было')}
+    </div><div class="stack">
+    ${waterfall('Сверка общей задолженности', 'Остаток на начало + выставленные счета − поступления = остаток на конец.', [
+      total('ДЗ на начало', value.first.total), inflow('Выставлено счетов', value.issued),
+      outflow('Поступило оплат', value.received), total('ДЗ на конец', value.last.total)
+    ], value.totalCheck)}
+    ${waterfall('Сверка просроченной задолженности', 'Новая просрочка и оплаты после договорного срока по двум группам счетов.', [
+      total('Просрочка на начало', value.first.overdue), inflow('Новая просрочка', value.newLate),
+      outflow('Оплата старой просрочки', value.oldPaid), outflow('Оплата новой просрочки', value.newPaid),
+      total('Просрочка на конец', value.last.overdue)
+    ], value.lateCheck)}
+    <article class="panel">${header('Переходы по светофору', 'Остаток на конец по счетам, просроченным уже на начало периода · млн ₽')}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Переходы по светофору просрочки"><table class="transition-table">
+      <thead><tr><th scope="col">На начало / на конец</th>${bands.map(band => `<th scope="col" class="number">${band.name}</th>`).join('')}</tr></thead>
+      <tbody>${value.transition.map((row, i) => `<tr><th scope="row">${dot(bands[i].color)}&nbsp; ${bands[i].name}</th>
+      ${row.map(amount => `<td class="number" title="${exact(amount)}">${amount ? decimal.format(amount / 1e6) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>
+  </div>`;
+}
+function personName(person) {
+  return `<span class="person-name"><span class="avatar ${person.color}" aria-hidden="true">${person.initials}</span>${person.name}</span>`;
+}
+function personTable(title, description, columns, rows, rowCells) {
+  return `<article class="panel">${header(title, description)}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="${title}"><table class="people-table">
+      <thead><tr><th scope="col">Ответственный</th>${columns.map(item => `<th class="number" scope="col">${item}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(person => `<tr><th scope="row">${personName(person)}</th>${rowCells(person).map(cell => `<td class="number">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div></article>`;
+}
+function taskMetric(task) {
+  return task.planned ? `<span class="data-pair"><strong>${percentage(task.ratio)}</strong><small>${task.timely} из ${task.planned} вовремя · ${task.done} выполнено к срезу</small></span>` : '—';
+}
+function peopleView(data) {
+  const rows = data.people.filter(person => person.hasData);
+  const filter = controls.m.value;
+  const selectors = `<div class="person-tabs" role="group" aria-label="Отфильтровать по ответственному">
+    <button type="button" data-owner="" aria-pressed="${!filter}">Все ответственные</button>
+    ${Model.people.map(person => `<button type="button" data-owner="${person.id}" aria-pressed="${filter === person.id}">${person.name.split(' ')[0]}</button>`).join('')}
+  </div>`;
+  if (!rows.length) return selectors + empty('По этому сочетанию фильтров нет счетов за выбранный период.');
+  return selectors + `<div class="stack">
+    ${personTable('Показатели портфеля', 'Остатки на дату среза. Оплата в срок — по счетам со сроком в выбранном периоде.',
+      ['Общая ДЗ', 'Просрочка', 'Критическая ДЗ', 'Оплачено в срок'], rows,
+      person => [amountM(person.snapshot.total), amountM(person.snapshot.overdue), amountM(person.snapshot.critical), percentage(person.context.onTime)])}
+    ${personTable('Контролируемые действия', 'Доля выполненных вовремя задач со сроком исполнения в выбранном периоде.',
+      ['Напоминания вовремя', 'Эскалации вовремя'], rows, person => [taskMetric(person.reminders), taskMetric(person.escalations)])}
+    ${personTable('Контекст портфеля', 'Условия оплаты, объём к оплате за период и крупнейшая причина открытой просрочки.',
+      ['Срок постоплаты', 'Счета к оплате', 'Главная причина просрочки'], rows, person => [
+        days(person.context.terms),
+        `<span class="data-pair"><strong>${amountM(person.context.volume)}</strong><small>Счетов · ${person.context.count}</small></span>`,
+        person.reasons[0] ? `<span class="data-pair">${person.reasons[0].reason}<small>${amountM(person.reasons[0].amount)}</small></span>` : '—'
+      ])}
+    </div>`;
+}
+
+function render() {
+  chartObserver?.disconnect();
+  const month = Model.periods.find(item => item.id === controls.p.value);
+  const scope = Model.select(controls.a.value, controls.m.value);
+  current = Model.report(scope, month);
+  const [label, heading, description] = panels[activeTab];
+  $('#crumb').textContent = label;
+  $('#page-title').textContent = heading;
+  $('#page-description').textContent = description;
+  $('#report-date').textContent = dateStyle.format(date(month.end));
+  document.querySelectorAll('.tabs a').forEach(link => {
+    if (link.dataset.tab === activeTab) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const renderers = { overview, cohorts: cohortsView, movement: movementView, people: peopleView };
+  const hasScope = scope.some(invoice => invoice.issued <= month.end);
+  view.innerHTML = hasScope || activeTab === 'people' ? renderers[activeTab](current)
+    : empty('По этому сочетанию фильтров нет счетов. Выберите другое агентство или ответственного.');
+  if (activeTab === 'overview' && hasScope) plotTrend(current.trend);
+}
+document.addEventListener('click', event => {
+  const tab = event.target.closest('[data-tab], .brand');
+  if (tab && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    changeTab(tab.dataset.tab || 'overview', true);
+  }
+  const agency = event.target.closest('[data-agency]');
+  if (agency) {
+    controls.a.value = agency.dataset.agency;
+    filterUpdate('Выбрано агентство ' + controls.a.selectedOptions[0].textContent);
+    controls.a.focus();
+  }
+  const owner = event.target.closest('[data-owner]');
+  if (owner) {
+    controls.m.value = owner.dataset.owner;
+    filterUpdate('Фильтр по ответственному обновлён');
+    view.querySelector('[data-owner="' + controls.m.value + '"]')?.focus({ preventScroll: true });
+  }
+  const cohort = event.target.closest('[data-cohort]');
+  if (cohort) showCohort(cohort);
+});
+$('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  $('#content').focus();
+});
+$('#filters').addEventListener('submit', event => event.preventDefault());
+$('#filters').addEventListener('change', () => filterUpdate('Фильтры отчёта обновлены'));
+$('#filters').addEventListener('reset', event => {
+  event.preventDefault();
+  for (const [key, control] of Object.entries(controls)) control.value = defaults[key];
+  filterUpdate('Фильтры сброшены');
+});
+$('#method-open').addEventListener('click', () => $('#method').showModal());
+window.addEventListener('popstate', () => { restore(); render(); });
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#content') return;
+  const route = location.hash.slice(1);
+  if (route !== activeTab && Object.hasOwn(panels, route)) { restore(); render(); }
+});
+restore();
+render();
+</script>
+</body>
+</html>
