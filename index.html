@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="Интерактивный демонстрационный дашборд дебиторской задолженности. Все данные вымышлены.">
   <link rel="icon" href="data:,">
   <title>Дебиторская задолженность · Демонстрация</title>
@@ -78,12 +78,6 @@ h3 { font-size: .92rem; font-weight: 710; line-height: 1.3; }
 .risk-list li { display: flex; gap: 6px; align-items: baseline; justify-content: space-between; padding: 7px 0; border-top: 1px solid #f0eff5; font-size: .76rem; }
 .risk-list b { white-space: nowrap; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .risk-list li:first-child { border-top: 0; }
-.insights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin-top: 16px; }
-.insights > h2 { grid-column: 1/-1; margin: 4px 0 -1px; }
-.insight { display: flex; align-items: flex-start; gap: 9px; padding: 12px; }
-.insight-icon { display: grid; flex: 0 0 25px; height: 25px; place-items: center; color: #5944b3; background: #f0ebff; border-radius: 7px; font-weight: 730; font-size: .91rem; }
-.insight-icon.warn { color: #a23c51; background: #fcebf0; }
-.insight p { color: var(--muted); margin-top: 4px; font-size: .78rem; line-height: 1.42; }
 .stack { display: grid; gap: 15px; }
 .movement-rows { display: grid; gap: 12px; }
 .movement-row { display: grid; gap: 5px; }
@@ -159,7 +153,6 @@ dd { color: var(--muted); margin: 0; font-size: .84rem; line-height: 1.55; }
 @media (max-width: 910px) {
   .workspace { grid-template-columns: 160px minmax(0,1fr); }
   .overview-grid, .split { grid-template-columns: 1fr; }
-  .insights { grid-template-columns: 1fr; }
   .panel { padding: 15px; }
 }
 @media (max-width: 690px) {
@@ -214,12 +207,6 @@ h1 { font-size:clamp(1.8rem, 3.2vw, 2.45rem); letter-spacing:-.043em; }
 .chart { margin-top:6px; height:197px; }
 .status-bar { height:13px; margin:9px 0 6px; }
 .risk-list li { padding:5px 0; }
-.insights { margin-top:13px; }
-.insight { box-shadow:none; padding:10px; }
-.insights h2 { font-size:1rem; }
-.insight h3 { font-size:.83rem; }
-.insight p { margin-top:3px; font-size:.77rem; }
-.insight .value-link { margin-top:4px; }
 .risk-divider { margin:8px 0 0; border:0; border-top:1px solid #eaebf3; }
 .value-link { display:inline; color:#4e3ba6; padding:0; border:0; background:none; text-decoration:underline; text-underline-offset:2px; text-decoration-color:#c3b9eb; font:inherit; font-weight:650; white-space:nowrap; }
 .value-link:hover { color:#351f96; text-decoration-color:currentColor; }
@@ -328,80 +315,80 @@ tfoot th { border-top:1px solid var(--edge); border-bottom:0; color:var(--ink); 
 @media (max-width:980px) { .mini-grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 :root {
-  color-scheme: dark;
-  --bg: #191a1d;
-  --panel: #2b2c30;
-  --edge: #42444a;
-  --ink: #f3f3f4;
-  --muted: #bbbcc3;
-  --primary: #dedfe4;
-  --tint: #34373d;
-  --danger: #f19994;
-  --success: #8ed1a9;
+  color-scheme: light;
+  --bg: #f0f3f8;
+  --panel: #fff;
+  --edge: #d9e2ed;
+  --ink: #17263c;
+  --muted: #526176;
+  --primary: #285485;
+  --tint: #eaf1fa;
+  --danger: #a02f3c;
+  --success: #166a4c;
 }
-body { padding: 18px 16px 24px; }
+body { padding: 12px 14px 20px; }
 .workspace {
   display:block;
   min-height:0;
-  max-width:1100px;
+  max-width:1370px;
   margin-inline:auto;
-  border:1px solid #3c3e43;
+  border:1px solid #dae3ee;
   border-radius:17px;
-  background:#26272a;
+  background:#f8fafd;
 }
-.content { max-width:none; padding:16px 20px 15px; }
+.content { max-width:none; padding:12px 17px 16px; }
 .page-head { align-items:center; flex-direction:row; min-height:36px; margin:0 0 7px; }
 .page-head h1 { font-size:clamp(1.31rem, 3.2vw, 1.65rem); letter-spacing:-.03em; font-weight:690; }
 .asof { margin:0; color:var(--muted); font-size:.86rem; gap:9px; }
 .asof strong { color:inherit; font-weight:530; }
-.demo { color:#ded8cd; background:#393630; border-color:#4d483e; font-size:.72rem; padding:3px 6px; border-radius:5px; }
+.demo { color:#526580; background:#edf2f8; border-color:#dce4ef; font-size:.72rem; padding:3px 6px; border-radius:5px; }
 .navigation { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 10px; min-width:0; }
 .tabs { display:flex; flex-wrap:wrap; gap:3px 6px; min-width:0; }
-.tabs a { min-height:30px; padding:4px 8px; line-height:1.2; color:#bfbfc5; white-space:nowrap; border-radius:5px; }
-.tabs a:hover, .tabs a[aria-current="page"] { color:#fff; background:#35363a; border-color:#4b4d53; }
-.method-button, .clear-filters { color:#d5d5da; }
+.tabs a { min-height:30px; padding:4px 8px; line-height:1.2; color:#526177; white-space:nowrap; border-radius:5px; }
+.tabs a:hover, .tabs a[aria-current="page"] { color:#244d80; background:#e9f1fb; border-color:#d7e5f6; }
+.method-button, .clear-filters { color:#36587d; }
 .filters {
   grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;
   gap:5px 14px;
   align-items:center;
   padding:6px 9px;
-  border:1px solid #36383e;
+  border:1px solid #dce5ef;
   border-radius:8px;
-  background:#1b1c1f;
+  background:#eef3f8;
   margin-bottom:11px;
 }
-.filters > label { display:flex; align-items:center; gap:4px; color:#b8bac2; font-size:.79rem; white-space:nowrap; }
+.filters > label { display:flex; align-items:center; gap:4px; color:#4c617a; font-size:.79rem; white-space:nowrap; }
 .filters select {
   color:var(--ink);
   height:31px;
   padding:4px 19px 4px 5px;
   border:1px solid transparent;
-  background:linear-gradient(45deg, transparent 48%, #b1b2b9 50%, #b1b2b9 68%, transparent 70%) calc(100% - 9px) 53% / 5px 7px,
-    linear-gradient(135deg, transparent 47%, #b1b2b9 49%, #b1b2b9 66%, transparent 68%) calc(100% - 5px) 53% / 5px 7px;
+  background:linear-gradient(45deg, transparent 48%, #677b95 50%, #677b95 68%, transparent 70%) calc(100% - 9px) 53% / 5px 7px,
+    linear-gradient(135deg, transparent 47%, #677b95 49%, #677b95 66%, transparent 68%) calc(100% - 5px) 53% / 5px 7px;
   background-repeat:no-repeat;
 }
-.filters select:hover { background-color:#303136; }
-.filters select option { background:#27282c; color:var(--ink); }
+.filters select:hover { background-color:#e5edf7; }
+.filters select option { background:#fdfdff; color:var(--ink); }
 .extra-toggle { display:inline-flex; justify-self:end; grid-column:auto; min-height:30px; }
-.extra-toggle[aria-expanded="true"] { border-color:#767982; }
+.extra-toggle[aria-expanded="true"] { border-color:#8ba4c3; }
 .extra-filters {
   display:grid;
   grid-column:1/-1;
   gap:7px;
   grid-template-columns:repeat(4,minmax(0,1fr)) auto;
   align-items:end;
-  border-top:1px solid #3d3f44;
+  border-top:1px solid #d3deec;
   margin-top:3px;
   padding-top:7px;
 }
 .extra-filters[hidden] { display:none; }
-.extra-filters label { color:#cbcbd1; }
-.filters .extra-filters :is(select,input) { background-color:#292a2e; border-color:#494b50; }
+.extra-filters label { color:#465b76; }
+.filters .extra-filters :is(select,input) { background-color:#fff; border-color:#cbd8e8; }
 .filter-note { margin:0 0 9px; color:var(--muted); }
 .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
 .metric { border-radius:8px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px 12px; }
-.metric:hover, .metric:focus-visible { background:#34363a; border-color:#757780; }
-.metric-name { min-height:1.3em; font-size:.88rem; font-weight:530; color:#c0c1c7; }
+.metric:hover, .metric:focus-visible { background:#eff5fd; border-color:#98b2d1; }
+.metric-name { min-height:1.3em; font-size:.88rem; font-weight:530; color:#4f627d; }
 .metric-value { font-size:clamp(1.42rem, 3vw, 1.95rem); font-weight:690; letter-spacing:-.035em; }
 .unit { color:var(--ink); font-size:.66em; font-weight:610; margin-left:.18em; }
 .metric-note { min-height:1.25em; font-weight:590; margin-top:2px; }
@@ -411,7 +398,6 @@ body { padding: 18px 16px 24px; }
 .overview-grid h2 { font-size:1rem; letter-spacing:-.015em; font-weight:650; }
 .overview-grid .panel-link { flex:0 0 auto; font-size:.72rem; }
 .panel-unit { font-size:.74rem; color:var(--muted); white-space:nowrap; }
-.table-unit { margin-top:7px; }
 .chart { height:203px; }
 .trend-panel .chart { margin:3px -3px 0; height:198px; }
 .legend, .chart-foot { color:var(--muted); }
@@ -429,71 +415,53 @@ body { padding: 18px 16px 24px; }
   min-width:0;
   text-align:center;
 }
-.flow-plot { display:block; height:167px; margin-top:8px; position:relative; border-bottom:1px solid #56585d; }
+.flow-plot { display:block; height:167px; margin-top:8px; position:relative; border-bottom:1px solid #b9c9dc; }
 .flow-plot.connected::after {
   content:"";
   position:absolute;
   bottom:var(--level);
   left:83%;
   width:calc(34% + 3px);
-  border-top:1px dashed #73757e;
+  border-top:1px dashed #a5b6cd;
 }
 .flow-bar { position:absolute; inset:auto 17% var(--base); height:var(--bar-size); min-height:1px; border-radius:5px 5px 3px 3px; background:var(--fill); }
 .flow-plot strong { position:absolute; bottom:calc(var(--peak) + 4px); left:0; width:100%; font-size:.96rem; font-variant-numeric:tabular-nums; }
 .flow-step:hover .flow-bar { filter:brightness(1.19); }
-.flow-caption { font-size:.72rem; padding-top:8px; min-height:28px; color:#dbdbe0; }
-.overview-aging .movement-rows { gap:9px; margin-top:5px; }
-.age-line { grid-template-columns:7.25em minmax(0,1fr) 4ch; align-items:center; gap:8px; font-size:.78rem; }
-.age-line .track { height:13px; }
-.age-line .value-link { justify-self:end; }
-.track { background:#37383d; }
+.flow-caption { font-size:.72rem; padding-top:8px; min-height:28px; color:#3e536f; }
+.track { background:#e9eff6; }
 .age-foot { border-color:var(--edge); }
-.status-bar { background:#37383d; height:16px; }
+.status-bar { background:#e9eff6; height:16px; }
 .overview-grid .status-bar { height:25px; margin-top:5px; margin-bottom:4px; }
-.status-bar span { display:flex; align-items:center; justify-content:center; overflow:hidden; font-weight:720; font-size:.75rem; color:#151a18; font-variant-numeric:tabular-nums; }
-.risk-list li { border-color:#3a3b40; font-size:.78rem; }
+.status-bar span { display:flex; align-items:center; justify-content:center; overflow:hidden; font-weight:720; font-size:.75rem; color:#182a3d; font-variant-numeric:tabular-nums; }
+.risk-list li { border-color:#e5ebf3; font-size:.78rem; }
 .risk-list .value-link { color:var(--ink); }
-.overview-table th, .overview-table td { padding:7px 5px; }
-.overview-table th:first-child { padding-left:0; }
-.overview-table td:last-child, .overview-table th:last-child { padding-right:0; }
-.overview-table thead th { font-weight:550; }
-.compact-cohorts { table-layout:fixed; border-spacing:5px 4px; width:calc(100% + 10px); margin-inline:-5px; }
-.compact-cohorts th:not(:first-child) { text-align:center; }
-.compact-cohorts thead th { padding-block:4px; }
-.compact-cohorts .heat { padding:0; text-align:center; border-radius:5px; border:0; }
-.compact-cohorts .checkpoint { padding:5px 1px; font-size:.76rem; font-weight:660; }
-.heat[style] { background:var(--heat); color:#1e2424; }
-.immature { background:repeating-linear-gradient(135deg,#242529 0 5px,#35363b 5px 6px); color:#c2c3ca; }
-.agency-summary tbody th, .agency-summary td { font-size:.8rem; }
-.agency-summary .is-critical .value-link { color:var(--danger); }
-.insights { margin-top:12px; }
-.insight-icon { color:#dedfe6; background:#393b41; }
-.insight-icon.warn { color:#ffc0b7; background:#503b3c; }
+.heat[style] { background:var(--heat); color:#24394d; }
+.immature { background:repeating-linear-gradient(135deg,#f4f7fb 0 5px,#e4eaf3 5px 6px); color:#63738b; }
 .footer { margin-top:15px; }
-:focus-visible { outline-color:#ece3b5; }
+:focus-visible { outline-color:#3b70b0; }
 
 .panel-link, .risk-button, .value-link, .movement-label, .mini h2, th, .wf-col span { color:var(--muted); }
-.risk-button, .value-link { color:#e4e6ec; }
-.value-link { text-decoration-color:#8f929d; }
-.value-link:hover, .panel-link:hover, .risk-button:hover { color:#fff; }
-th, td { border-color:#414247; }
+.risk-button, .value-link { color:#285485; }
+.value-link { text-decoration-color:#8ca8c6; }
+.value-link:hover, .panel-link:hover, .risk-button:hover { color:#13365c; }
+th, td { border-color:#e2eaf3; }
 tfoot th { color:var(--ink); }
-.button, .person-tabs button { background:#313237; border-color:#50525a; color:#e6e7ea; }
-.button:hover, .person-tabs button:hover { border-color:#8a8b94; }
-.compacts button[aria-pressed="true"], .person-tabs button[aria-pressed="true"] { background:#45474e; color:#fff; border-color:#72747e; }
-.button.filled { background:#94c4ad; color:#192722; border-color:#94c4ad; }
-.chart-tooltip, .chart-selection, .cohort-detail, .profile-card { background:#35373c; color:var(--ink); }
-.wf-cell { background:repeating-linear-gradient(to top,#42444b 0 1px,transparent 1px 25%); }
-.recon { background:#2d4239; color:#b0e1c3; }
-.recon.fail { background:#4d3538; color:var(--danger); }
+.button, .person-tabs button { background:#fff; border-color:#d0deee; color:#355884; }
+.button:hover, .person-tabs button:hover { border-color:#87a5c9; }
+.compacts button[aria-pressed="true"], .person-tabs button[aria-pressed="true"] { background:#eaf2fe; color:#244d80; border-color:#adc6e5; }
+.button.filled { background:#3c689d; color:#fff; border-color:#3c689d; }
+.chart-tooltip, .chart-selection, .cohort-detail, .profile-card { background:#edf4fc; color:var(--ink); }
+.wf-cell { background:repeating-linear-gradient(to top,#dfe8f3 0 1px,transparent 1px 25%); }
+.recon { background:#e9f6ef; color:#1f684d; }
+.recon.fail { background:#fbecef; color:var(--danger); }
 .status-ok { color:var(--success); }
 .status-bad { color:var(--danger); }
-dialog, .drawer, .invoice-card, .drawer-top { background:#27282c; }
-.drawer-eyebrow { color:#c6c7d0; }
-.drill-summary { background:#303e38; color:#ddeee4; }
-.close-button { background:#3d3e44; }
-dialog::backdrop { background:#08090bb3; }
-.skip { background:#33353a; color:var(--ink); }
+dialog, .drawer, .invoice-card, .drawer-top { background:#fdfdff; }
+.drawer-eyebrow { color:#506482; }
+.drill-summary { background:#edf4fd; color:#233e60; }
+.close-button { background:#e9f0f9; }
+dialog::backdrop { background:#202b4080; }
+.skip { background:#f2f7fc; color:var(--ink); }
 
 @media (max-width:680px) {
   body { padding:0; }
@@ -514,7 +482,69 @@ dialog::backdrop { background:#08090bb3; }
   .metric-value { font-size:clamp(1.13rem, 5vw, 1.48rem); }
   .metric-note { font-size:.66rem; }
   .overview-grid { grid-template-columns:1fr; }
-  .insights { grid-template-columns:1fr; }
+}
+
+.stock-metric { padding:8px 11px; gap:3px; }
+.stock-metric .metric-value { font-size:clamp(1.35rem, 3.1vw, 1.8rem); }
+.stock-note { display:flex; flex-wrap:wrap; gap:2px 6px; align-items:baseline; color:var(--muted); font-size:.75rem; min-height:1.15em; }
+.stock-note b { font-weight:690; }
+.good { color:var(--success); }
+.bad { color:var(--danger); }
+.section-title { display:flex; align-items:center; justify-content:space-between; gap:8px 12px; margin-bottom:6px; }
+.section-title h2 { font-size:1rem; letter-spacing:-.02em; }
+.attention-panel { margin:11px 0 10px; }
+.rule-link { border:0; background:none; padding:4px 1px; white-space:nowrap; color:#365c8f; }
+.attention-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 235px),1fr)); gap:7px; }
+.attention-item {
+  display:grid; align-content:start; gap:3px; background:#fff; padding:8px 10px;
+  min-width:0; border:1px solid #e6d9cd; border-inline-start:3px solid #c78654; border-radius:7px;
+}
+.attention-item h3 { font-size:.85rem; }
+.attention-measure { display:flex; flex-wrap:wrap; gap:2px 7px; align-items:baseline; font-variant-numeric:tabular-nums; }
+.attention-measure strong { font-size:1.06rem; }
+.attention-measure span, .attention-delta, .attention-attribution { color:var(--muted); font-size:.75rem; line-height:1.25; }
+.attention-attribution .risk-button { color:#31587e; }
+.attention-direction { font-size:.75rem; line-height:1.25; color:#283c56; margin-top:1px; }
+.quiet-alert { color:#53657d; background:#edf3fa; border:1px solid #dfe9f3; font-size:.82rem; padding:8px 10px; border-radius:7px; }
+.performance-panel { padding:9px 11px 8px; }
+.performance-panel .section-title { margin-bottom:3px; }
+.performance-table { font-size:.81rem; }
+.performance-table th, .performance-table td { padding:5px 7px; border-color:#e9eef5; }
+.performance-table thead th { font-size:.75rem; font-weight:640; white-space:normal; }
+.performance-table tbody th { color:#263950; font-size:.81rem; font-weight:580; }
+.performance-table tbody small { color:#566c86; font-size:.69rem; font-weight:620; display:inline-block; min-width:1.1em; text-align:center; background:#edf3fa; border-radius:3px; }
+.performance-table .current-cell .value-link { font-weight:700; color:#244c7d; }
+.panel-note { margin:5px 0 0; color:var(--muted); font-size:.73rem; line-height:1.35; }
+.overview-grid { grid-template-columns:minmax(0,1.28fr) minmax(0,.84fr) minmax(0,1.18fr); }
+.overview-grid .panel { padding:10px 11px; }
+.cohort-overview .chart { height:157px; }
+.horizon-picker { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 7px; }
+.horizon-picker .button { padding:2px 6px; min-height:24px; font-size:.72rem; }
+.horizon-picker .button[aria-pressed="true"] { border-color:#9bb8d7; color:#214e80; background:#dfedfc; }
+.overview-grid .portfolio-status { height:13px; margin:12px 0 6px; }
+.status-number { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:0 6px; white-space:nowrap; }
+.status-number span { color:var(--muted); min-width:5ch; text-align:right; }
+.overview-grid .overview-waterfall .flow-plot { height:136px; margin-top:16px; }
+.overview-grid .overview-waterfall .flow-plot strong { font-size:.83rem; }
+.overview-grid .flow-caption { font-size:.7rem; }
+.rules-form #rule-fields { display:grid; gap:7px; margin-top:10px; }
+.rules-form label { display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; align-items:center; color:#293c55; font-size:.85rem; }
+.rules-form input { width:100%; min-width:0; font:inherit; border:1px solid #c7d5e7; color:inherit; background:#fff; border-radius:5px; padding:5px; }
+.rule-actions { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:14px; }
+
+@media (max-width:1100px) {
+  .overview-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .overview-waterfall { grid-column:1/-1; }
+}
+@media (max-width:680px) {
+  .overview-grid { grid-template-columns:1fr; }
+  .stock-metric { padding:6px; }
+  .stock-metric .metric-value { font-size:clamp(.97rem, 3.8vw, 1.4rem); }
+  .stock-note { font-size:.69rem; }
+  .performance-table { width:100%; }
+  .performance-table th, .performance-table td { padding:5px 3px; }
+  .performance-table tbody th, .performance-table td { font-size:.73rem; }
+  .performance-table th { white-space:normal; }
 }
 </style>
 </head>
@@ -534,13 +564,14 @@ dialog::backdrop { background:#08090bb3; }
             <a href="#risk" data-tab="risk">Риски</a>
             <a href="#agencies" data-tab="agencies">Агентства</a>
             <a href="#people" data-tab="people">Сотрудники</a>
+            <a href="#history" data-tab="history">История</a>
           </nav>
           <button type="button" class="method-button" id="method-open">Методика</button>
         </div>
         <form class="filters" id="filters" aria-label="Фильтры отчёта">
           <label for="period">Период<select id="period" name="p"></select></label>
           <label for="agency">Агентства<select id="agency" name="a"></select></label>
-          <label for="owner">Сейлзы<select id="owner" name="m"></select></label>
+          <label for="owner">Ответственные<select id="owner" name="m"></select></label>
           <button type="button" class="button extra-toggle" id="extra-toggle" aria-expanded="false" aria-controls="extra-filters" title="Дата среза, сравнение, отсрочка и риск">Фильтры</button>
           <div class="extra-filters" id="extra-filters" hidden>
             <label for="cutoff">Дата среза<input type="date" id="cutoff" name="d" required></label>
@@ -557,6 +588,17 @@ dialog::backdrop { background:#08090bb3; }
         <footer class="footer">Все агентства, сотрудники, даты и суммы вымышлены.</footer>
       </main>
   </div>
+  <dialog id="alert-settings" aria-labelledby="rules-title">
+    <form class="dialog-body rules-form" id="rules-form">
+      <header><h2 id="rules-title">Пороги существенности</h2><button type="button" class="close-button" data-rule-close aria-label="Закрыть настройки">×</button></header>
+      <p class="subtle">Стартовые значения заданы для демонстрации. Ваши настройки сохраняются в этом браузере.</p>
+      <div id="rule-fields"></div>
+      <div class="rule-actions">
+        <button type="button" class="button" data-rule-reset>Восстановить демопороги</button>
+        <button type="submit" class="button filled">Применить</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="method" aria-labelledby="method-title">
     <div class="dialog-body">
       <header><h2 id="method-title">Методика расчёта</h2><form method="dialog"><button class="close-button" aria-label="Закрыть методику" autofocus>×</button></form></header>
@@ -856,6 +898,79 @@ const Model = (() => {
       })
     };
   }
+  function oldRecovery(movement) {
+    return movement.first.overdue ? movement.oldPaid / movement.first.overdue : null;
+  }
+
+  function compareCohorts(current, previous) {
+    return offsets.map((offset, index) => {
+      const pairs = current.map((row, i) => [row, previous[i]])
+        .filter(([live, prior]) => live.checkpoints[index] && prior?.checkpoints[index]);
+      const measure = column => {
+        const rows = pairs.map(pair => pair[column]);
+        const volume = sum(rows, row => row.volume);
+        const collected = sum(rows, row => row.checkpoints[index].collected);
+        return { volume, collected, ratio: volume ? collected / volume : null, months: rows.map(row => row.month) };
+      };
+      return { offset, live: measure(0), prior: measure(1), count: pairs.length };
+    });
+  }
+
+  function executive(scope, period, report, rules) {
+    const { start, end, previousStart, previousEnd } = period;
+    const yearEnd = monthShift(end, -12, true);
+    const yearBefore = snapshot(scope, yearEnd);
+    const earlierFlow = flow(scope, previousStart, previousEnd);
+    const balancedCohorts = cohorts(scope, monthShift(end, -5), end);
+    const comparisonCohorts = cohorts(scope, monthShift(previousEnd, -5), previousEnd);
+    const comparisons = compareCohorts(balancedCohorts, comparisonCohorts);
+    const movement = report.movement;
+    const last = movement.last;
+    const recovery = oldRecovery(movement);
+    const recoveryBefore = oldRecovery(earlierFlow);
+    const criticalShare = last.overdue ? last.critical / last.overdue : null;
+    const oldRemainder = movement.first.overdue - movement.oldPaid;
+    const d30 = comparisons[1];
+    const d30Remaining = d30.live.volume - d30.live.collected;
+    const shareRise = last.share !== null && yearBefore.share !== null ? last.share - yearBefore.share : null;
+    const alerts = [];
+    const amountLimit = rules.amount * 1e6;
+    if (last.critical > 0 && last.critical >= amountLimit && criticalShare >= rules.criticalShare / 100) {
+      alerts.push({ kind: 'critical', amount: last.critical, proportion: criticalShare,
+        delta: yearBefore.total ? last.critical - yearBefore.critical : null,
+        read: invoice => status(invoice, end) === 2 ? balance(invoice, end) : 0 });
+    } else if (last.overdue > 0 && last.overdue >= amountLimit && shareRise !== null && shareRise > 0 && shareRise >= rules.overdueRise / 100) {
+      alerts.push({ kind: 'overdue', amount: last.overdue, proportion: last.share, delta: shareRise,
+        read: invoice => invoice.due < end ? balance(invoice, end) : 0 });
+    }
+    if (oldRemainder > 0 && oldRemainder >= amountLimit && recovery !== null && recovery < rules.oldRecovery / 100) {
+      alerts.push({ kind: 'old', amount: oldRemainder, proportion: 1 - recovery,
+        delta: recoveryBefore === null ? null : recovery - recoveryBefore,
+        read: invoice => invoice.due < start - 1 && balance(invoice, start - 1) > 0 ? balance(invoice, end) : 0 });
+    }
+    const drop = d30.prior.ratio - d30.live.ratio;
+    if (d30Remaining > 0 && d30Remaining >= amountLimit && d30.count && drop > 0 && drop >= rules.cohortDrop / 100) {
+      const months = new Set(d30.live.months);
+      alerts.push({ kind: 'cohort', amount: d30Remaining, proportion: 1 - d30.live.ratio, delta: -drop,
+        read: invoice => invoice.due <= end && months.has(monthShift(invoice.due, 0)) ? invoice.amount - paid(invoice, invoice.due + 30) : 0 });
+    }
+    function attribution(read, key, reference) {
+      const totals = new Map();
+      for (const invoice of scope) {
+        const amount = read(invoice);
+        if (amount > 0) totals.set(invoice[key], (totals.get(invoice[key]) ?? 0) + amount);
+      }
+      const top = [...totals].sort((a, b) => b[1] - a[1])[0];
+      if (!top) return null;
+      const entity = reference.find(item => item.id === top[0]);
+      return entity ? { id: entity.id, name: entity.name, amount: top[1] } : null;
+    }
+    return { yearBefore, balancedCohorts, comparisonCohorts, comparisons, recovery, recoveryBefore,
+      alerts: alerts.sort((a, b) => b.amount - a.amount).map(({ read, ...alert }) => ({
+        ...alert, agency: attribution(read, 'agency', agencies), owner: attribution(read, 'owner', people)
+      }))
+    };
+  }
   function select(filters, at) {
     return invoices.filter(invoice => invoice.issued <= at &&
       (!filters.a || filters.a === invoice.agency) && (!filters.m || filters.m === invoice.owner) &&
@@ -863,7 +978,7 @@ const Model = (() => {
       (!filters.r || statuses[status(invoice, at)]?.id === filters.r));
   }
   return { cutoff, earliest, periods, comparisons, people, agencies, buckets, statuses, offsets, terms, day, monthEnd,
-    monthShift, range, iso, fromISO, select, report, paid, received, lateReceived, elapsedDays, delayedDays, newLateAt, balance, band, status, detailAt };
+    monthShift, range, iso, fromISO, select, report, executive, paid, received, lateReceived, elapsedDays, delayedDays, newLateAt, balance, band, status, detailAt };
 })();
 </script>
   <script>
@@ -906,13 +1021,14 @@ const panels = {
   movement: 'Движение задолженности',
   risk: 'Риски задолженности',
   agencies: 'Агентства',
-  people: 'Сотрудники'
+  people: 'Сотрудники',
+  history: 'История задолженности'
 };
 const controls = { d: $('#cutoff'), p: $('#period'), c: $('#comparison'), a: $('#agency'), m: $('#owner'), t: $('#terms'), r: $('#risk') };
 const options = { p: Model.periods, c: Model.comparisons, a: Model.agencies, m: Model.people,
   t: Model.terms.map(value => ({ id: String(value), name: value + ' дней' })), r: Model.statuses };
 const allLabels = { a: 'Все', m: 'Все', t: 'Любая', r: 'Все категории' };
-const defaults = { d: Model.iso(Model.cutoff), p: 'month', c: 'month', a: '', m: '', t: '', r: '' };
+const defaults = { d: Model.iso(Model.cutoff), p: 'month', c: 'year', a: '', m: '', t: '', r: '' };
 controls.d.min = Model.iso(Model.earliest);
 controls.d.max = Model.iso(Model.cutoff);
 for (const [key, items] of Object.entries(options)) {
@@ -973,6 +1089,9 @@ const region = (title, table) => `<div class="table-wrap" tabindex="0" role="reg
 const entry = (value, weight = null, include = value !== 0 || (weight !== null && weight !== 0)) =>
   include ? { value, weight } : null;
 const dueDuring = (invoice, { start, end }) => invoice.due >= start && invoice.due <= end;
+const cohortInvoice = (invoice, settings) => dueDuring(invoice, settings) &&
+  (!settings.months || settings.months.has(Model.monthShift(invoice.due, 0)));
+const initiallyLate = (invoice, { start }) => lateBalance(invoice, { end: start - 1 });
 const lateBalance = (invoice, { end }) => invoice.due < end ? Model.balance(invoice, end) : 0;
 const criticalBalance = (invoice, { end }) => Model.status(invoice, end) === 2 ? Model.balance(invoice, end) : 0;
 const metrics = {
@@ -982,6 +1101,8 @@ const metrics = {
     (i, p) => entry(lateBalance(i, p))],
   share: ['Доля просрочки', 'Просроченная ДЗ ÷ общая ДЗ на дату среза.', percent, true,
     (i, p) => entry(lateBalance(i, p), Model.balance(i, p.end))],
+  notDue: ['Срок не наступил', 'Остаток неоплаченных счетов с договорным сроком на дату среза или позже.', exact, false,
+    (i, p) => entry(i.due >= p.end ? Model.balance(i, p.end) : 0)],
   critical: ['Критическая ДЗ', 'Остаток просрочки критической категории на дату среза.', exact, false,
     (i, p) => entry(criticalBalance(i, p))],
   delay: ['Фактическая просрочка оплат', 'Среднее число дней после договорного срока для просроченных поступлений периода. Вес — сумма платежа.', days, true,
@@ -1002,6 +1123,12 @@ const metrics = {
     (i, p) => entry(Model.newLateAt(i, p.start, p.end))],
   oldpaid: ['Оплата старой просрочки', 'Сумма поступлений по счетам, просроченным на начало периода.', exact, false,
     (i, p) => entry(lateBalance(i, { end: p.start - 1 }) ? Model.received(i, p.start, p.end) : 0)],
+  oldRate: ['Доля погашения старой просрочки', 'Оплаты по счетам, просроченным на начало периода, ÷ их непогашенный остаток на начало.', percent, true,
+    (i, p) => { const opening = initiallyLate(i, p); return opening ? entry(Model.received(i, p.start, p.end), opening) : null; }],
+  oldOpen: ['Непогашенная старая просрочка', 'Остаток на конец периода по счетам, просроченным на его начало.', exact, false,
+    (i, p) => entry(initiallyLate(i, p) ? Model.balance(i, p.end) : 0)],
+  cohortOpen: ['Не погашено к D+30', 'Номинал минус оплаты к D+30 по счетам сопоставимых зрелых когорт.', exact, false,
+    (i, p) => cohortInvoice(i, p) ? entry(i.amount - Model.paid(i, i.due + 30)) : null],
   newpaid: ['Оплата новой просрочки', 'Оплаты после договорного срока по счетам, которые впервые просрочились в периоде.', exact, false,
     (i, p) => entry(Model.newLateAt(i, p.start, p.end) ? Model.lateReceived(i, p.start, p.end) : 0)],
   cash: ['Факт поступлений', 'Все платежи, поступившие в выбранный период.', exact, false,
@@ -1020,7 +1147,7 @@ const metrics = {
   opencount: ['Открытые счета', 'Число счетов с неоплаченным остатком на дату среза.', count, false,
     (i, p) => entry(Model.balance(i, p.end) ? 1 : 0)],
   cohort: ['Погашение к контрольному сроку', 'Сумма оплат до договорного срока плюс выбранное число дней ÷ номинал счетов когорты.', percent, true,
-    (i, p) => dueDuring(i, p) ? entry(Model.paid(i, i.due + p.offset), i.amount) : null],
+    (i, p) => cohortInvoice(i, p) ? entry(Model.paid(i, i.due + p.offset), i.amount) : null],
   move: ['Переходы по светофору', 'Остаток на конец по счетам указанной группы или оплата их просроченного остатка.', exact, false,
     (i, p) => {
       if (p.from === null) {
@@ -1057,52 +1184,26 @@ function drill(key, data, settings = {}, classes = '') {
   return `<button type="button" class="value-link ${classes}" data-drill="${id}" title="${specs[id].formula}" aria-label="${specs[id].label}, ${data}. Открыть счета">${data}</button>`;
 }
 const minus = (value, baseline) => value === null || baseline === null ? null : value - baseline;
-function kpi(key, value, prev, kind, preferred, label = metrics[key][0]) {
-  const id = register(key, { baseline: priorWindow() });
-  const amount = kind === 'money';
-  const unit = amount ? 'млн ₽' : kind === 'percent' ? '%' : 'дн.';
-  const shown = value === null ? '—' : decimal.format(amount ? value / 1e6 : kind === 'percent' ? value * 100 : value);
-  let diff = minus(value, prev);
-  let caption = 'Нет базы сравнения';
-  let mood = '';
-  if (diff !== null && (!amount || prev > 0 || key === 'critical')) {
-    if (amount && key !== 'critical') diff = diff / prev;
-    const scaling = amount && key === 'critical' ? diff / 1e6 : kind === 'days' ? diff : diff * 100;
-    mood = !preferred || Math.abs(scaling) < .05 ? '' : scaling * preferred > 0 ? 'good' : 'bad';
-    const deltaFormat = digits => decimal.format(digits) + (kind === 'percent' ? ' п. п.' : kind === 'days'
-      ? ' дн.' : key === 'critical' ? ' млн ₽' : '%');
-    const suffix = ({ month: 'за месяц', quarter: 'за 3 месяца', year: 'год к году' })[period.compare.id];
-    caption = Math.abs(scaling) < .05 ? 'Без изменений' : sign(scaling, deltaFormat) + ' ' + suffix;
-  }
-  return `<button type="button" class="metric" data-drill="${id}" title="${tip(key)}">
-    <span class="metric-name">${label}</span><span class="metric-value">${shown}${value !== null ? `<span class="unit">${unit}</span>` : ''}</span>
-    <span class="metric-note ${mood}">${caption}</span></button>`;
-}
 function linkBar(label, display, key, settings, barWidth, color) {
   return `<div class="movement-row">
     <div class="movement-label"><span>${label}</span>${drill(key, display, settings)}</div>
     <div class="track" aria-hidden="true"><span style="width:${barWidth}%;--bar:${color}"></span></div></div>`;
 }
-function statusBlock(snapshot, compact = false) {
+function statusBlock(snapshot) {
   const segments = Model.statuses.map((item, index) => {
-    const value = snapshot.risk[index];
-    const share = 100 * value / (snapshot.overdue || 1);
-    return `<span style="background:${item.color};width:${share}%">${compact && share >= 15 ? mln(value) : ''}</span>`;
+    const share = snapshot.overdue ? 100 * snapshot.risk[index] / snapshot.overdue : 0;
+    return `<span style="background:${item.color};width:${share}%"></span>`;
   });
   return `<div class="status-bar" aria-hidden="true">${segments.join('')}</div>
     <ul class="risk-list">${Model.statuses.map((item, i) => `<li><span class="risk-label">${dot(item.color)}${item.name}</span>
       ${drill('status', amountM(snapshot.risk[i]), { label: item.name, index: i })}</li>`).join('')}</ul>`;
 }
-function ageBlock(snapshot, compact = false) {
+function ageBlock(snapshot) {
   const max = Math.max(1, ...snapshot.aging.slice(1));
   return `<div class="movement-rows">${Model.buckets.slice(1).map((item, position) => {
     const value = snapshot.aging[position + 1];
-    const settings = { label: 'Давность · ' + item.name, index: position + 1 };
-    const width = 100 * value / max;
-    if (!compact) return linkBar(item.name, amountM(value), 'bucket', settings, width, item.color);
-    return `<div class="movement-row age-line"><span>${item.name}</span>
-      <div class="track" aria-hidden="true"><span style="width:${width}%;--bar:${position === 3 ? '#cd716e' : '#b0b3bc'}"></span></div>
-      ${drill('bucket', mln(value), settings)}</div>`;
+    return linkBar(item.name, amountM(value), 'bucket', { label: 'Давность · ' + item.name, index: position + 1 },
+      100 * value / max, item.color);
   }).join('')}</div>`;
 }
 
@@ -1113,55 +1214,209 @@ function commonCohorts(data) {
   return data.cohorts.map((row, i) => ({ row, prior: data.priorYear[i] }))
     .filter(({ row, prior }) => row.checkpoints[1] && prior?.checkpoints[1]);
 }
-function insights(data) {
-  const last = data.movement.last;
-  const before = data.compare;
-  const delta = last.overdue - before.overdue;
-  const changeAge = minus(last.age, before.age);
-  const concentration = data.agencies.filter(item => item.snapshot.critical > 0)
-    .sort((a, b) => b.snapshot.critical - a.snapshot.critical).slice(0, 2);
-  const concentrationShare = last.critical ? total(concentration, item => item.snapshot.critical) / last.critical : null;
-  const match = commonCohorts(data).at(-1);
-  const statusText = delta === 0 ? 'Объём просрочки не изменился' : `Просрочка ${delta < 0 ? 'снизилась' : 'выросла'} на ${amountM(Math.abs(delta))}`;
-  function note(icon, title, caption, isRisk = false) {
-    return `<article class="insight"><span class="insight-icon${isRisk ? ' warn' : ''}" aria-hidden="true">${icon}</span><div><h3>${title}</h3><p>${caption}</p></div></article>`;
-  }
-  return `<section class="insights"><h2>Что требует внимания</h2>
-    ${note(delta > 0 ? '↗' : delta < 0 ? '↘' : '≈', statusText, changeAge === null ? 'Недостаточно данных для сравнения возраста долга.'
-      : Math.abs(changeAge) < .05 ? 'Средний возраст открытой просрочки без изменений.'
-      : `Средний возраст оставшихся долгов ${changeAge > 0 ? 'вырос' : 'снизился'} на ${days(Math.abs(changeAge))}`, delta > 0 || changeAge > 0)}
-    ${note('!', concentrationShare === null ? 'Критической просрочки нет' : `${percent(concentrationShare)} критической ДЗ у ${concentration.length === 2 ? 'двух агентств' : 'одного агентства'}`,
-      concentration.length ? `${concentration.map(item => '«' + item.name + '»').join(', ')}. ${drill('concentration', 'Открыть счета', { top: concentration.map(item => item.id) }, 'minor')}` : 'На выбранную дату среза.', concentrationShare !== null)}
-    ${note('◷', 'Погашение к D+30 год к году', match
-      ? `${monthName(match.row.month)} · ${percent(match.prior.checkpoints[1].ratio)} → ${percent(match.row.checkpoints[1].ratio)}. ${detailsLink('discipline', 'Когорты')}`
-      : 'Нет зрелых когорт для сопоставления.')}</section>`;
-}
-const trendSeries = [['Общая ДЗ', '#adb2bb'], ['Просрочка', '#d0716d']];
+const trendSeries = [['Общая ДЗ', '#426b9d'], ['Просрочка', '#a16a38']];
 const mln = value => decimal.format(value / 1e6);
+const ruleFields = {
+  amount: ['Минимальная сумма проблемы, млн ₽', 2, 100000, .1],
+  criticalShare: ['Критическая ДЗ · минимум % просрочки', 25, 100, .1],
+  overdueRise: ['Рост доли просрочки · минимум п. п.', 3, 100, .1],
+  oldRecovery: ['Погашение старой просрочки · ниже %', 65, 100, .1],
+  cohortDrop: ['Снижение D+30 · минимум п. п.', 4, 100, .1]
+};
+const defaultRules = Object.fromEntries(Object.entries(ruleFields).map(([key, [, value]]) => [key, value]));
+const ruleStorage = 'receivables-alert-rules-v1';
+function loadRules() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ruleStorage)) ?? {};
+    return Object.fromEntries(Object.entries(ruleFields).map(([key, [, initial, max]]) => [
+      key, Number.isFinite(saved[key]) && saved[key] >= 0 && saved[key] <= max ? saved[key] : initial
+    ]));
+  } catch {
+    return { ...defaultRules };
+  }
+}
+let rules = loadRules();
+let horizon = 1;
+let executiveData;
+function showRules() {
+  $('#rule-fields').innerHTML = Object.entries(ruleFields).map(([key, [title, , max, step]]) => `<label>${title}
+    <input name="${key}" type="number" min="0" max="${max}" step="${step}" required value="${rules[key]}"></label>`).join('');
+  $('#alert-settings').showModal();
+}
+function comparisonRange() {
+  function rangeLabel(from, to) {
+    return (from === Model.monthShift(to, 0) && to === Model.monthEnd(to))
+      ? monthName(to) + ' ' + jsDate(to).getUTCFullYear()
+      : dateRange(from, to);
+  }
+  return { live: rangeLabel(period.start, period.end), prior: rangeLabel(period.previousStart, period.previousEnd) };
+}
+const pointsFormat = value => decimal.format(value * 100) + ' п. п.';
+function change(value, base, formatter, preference) {
+  if (value === null || base === null) return { text: '—', mood: '' };
+  const diff = value - base;
+  const magnitude = formatter(Math.abs(diff));
+  if (magnitude.startsWith('0,0 ') || magnitude === '0,0%') return { text: magnitude, mood: '' };
+  return { text: (diff < 0 ? '−' : diff > 0 ? '+' : '') + magnitude,
+    mood: !preference || !diff ? '' : diff * preference > 0 ? 'good' : 'bad' };
+}
+function stockMetric(key, value, past, yoy, isShare = false) {
+  const hasPast = yoy.total > 0;
+  const preference = key === 'total' ? 0 : -1;
+  const movement = isShare ? change(value, past, pointsFormat, preference)
+    : past > 0 ? change(value / past, 1, percent, preference)
+    : hasPast ? change(value, past, amountM, preference) : { text: '—', mood: '' };
+  const id = register(key, hasPast ? { baseline: { start: yoy.date, end: yoy.date } } : {});
+  return `<button type="button" class="metric stock-metric" data-drill="${id}" title="${tip(key)}">
+    <span class="metric-name">${metrics[key][0]}</span><span class="metric-value">${isShare ? percent(value) : amountM(value)}</span>
+    <span class="stock-note"><b class="${movement.mood}">${movement.text}</b><span>${hasPast ? 'год к году' : 'год к году · нет базы'}</span></span></button>`;
+}
 
-function overview(data) {
+function cohortSpec(row, end, offset) {
+  return { start: Model.monthShift(end, -5), end, offset, months: new Set(row.months) };
+}
+function performance(data, executive) {
+  const labels = comparisonRange();
+  const lines = [
+    { key: 'delay', label: 'Средневзвешенная фактическая просрочка', now: data.settlement.delay,
+      before: data.previousSettlement.delay, format: days, delta: days, preference: -1 },
+    ...executive.comparisons.map(item => ({
+      key: 'cohort', label: 'Доля погашения к ' + checkpointLabels[Model.offsets.indexOf(item.offset)],
+      now: item.live.ratio, before: item.prior.ratio, format: percent, delta: pointsFormat, preference: 1,
+      live: cohortSpec(item.live, period.end, item.offset), prior: cohortSpec(item.prior, period.previousEnd, item.offset),
+      pairs: item.count
+    })),
+    { key: 'oldRate', label: 'Доля погашения старой просрочки', now: executive.recovery,
+      before: executive.recoveryBefore, format: percent, delta: pointsFormat, preference: 1 }
+  ];
+  return `<section class="panel performance-panel" aria-labelledby="performance-title">
+    <div class="section-title"><h2 id="performance-title">Результативность работы с ДЗ</h2>
+      ${detailsLink('discipline', 'Платёжная дисциплина')}</div>
+    ${region('Показатели результативности', `<table class="performance-table">
+      <thead><tr><th scope="col">Показатель</th><th scope="col" class="number">${labels.prior}</th>
+      <th scope="col" class="number">${labels.live}</th><th scope="col" class="number">Изменение</th></tr></thead>
+      <tbody>${lines.map(line => {
+        const delta = change(line.now, line.before, line.delta, line.preference);
+        const basis = line.prior ?? priorWindow();
+        const label = { label: line.label };
+        return `<tr><th scope="row">${line.label}${line.pairs !== undefined ? ` <small title="Число пар зрелых месячных когорт">${line.pairs || '—'}</small>` : ''}</th>
+          <td class="number prior-cell">${drill(line.key, line.format(line.before), { ...basis, ...label })}</td>
+          <td class="number current-cell">${drill(line.key, line.format(line.now), { ...line.live, ...label, baseline: line.before !== null ? basis : null })}</td>
+          <td class="number ${delta.mood}">${delta.text}</td></tr>`;
+      }).join('')}</tbody></table>`)}
+    <p class="panel-note">Когорты за 6 месяцев до каждого среза. Для каждого горизонта сравниваются только пары, зрелые в обоих периодах.</p>
+  </section>`;
+}
+const alertCopy = {
+  critical: { title: 'Критическая просрочка', share: 'от всей просрочки', direction: 'Уточнить сроки поступлений по критическим счетам.', key: 'critical' },
+  overdue: { title: 'Доля просрочки выросла', share: 'от общей ДЗ', direction: 'Проверить агентства с крупнейшей просрочкой.', key: 'overdue' },
+  old: { title: 'Старая просрочка остаётся открытой', share: 'от старой просрочки на начало', direction: 'Уточнить план погашения старых счетов.', key: 'oldOpen' },
+  cohort: { title: 'Погашение к D+30 замедлилось', share: 'от суммы сопоставимых когорт', direction: 'Проверить причины задержек по этим когортам.', key: 'cohortOpen' }
+};
+function attention(executive, hasData = true) {
+  const renderEntity = (entity, key, tab) => entity
+    ? `<button type="button" class="risk-button" data-entity="${key}" data-target-tab="${tab}" data-value="${entity.id}">${entity.name}</button> <span>(${amountM(entity.amount)})</span>`
+    : '';
+  const count = executive.alerts.length;
+  const alerts = executive.alerts.map(item => {
+    const copy = alertCopy[item.kind];
+    const isStock = item.kind === 'critical' || item.kind === 'overdue';
+    const delta = change(item.delta, 0, item.kind === 'critical' ? amountM : pointsFormat,
+      item.kind === 'critical' || item.kind === 'overdue' ? -1 : 1);
+    const suffix = isStock ? 'год к году' : 'к базе сравнения';
+    const deltaLine = item.delta === null ? 'Нет базы сравнения'
+      : `${item.kind === 'old' ? 'Доля погашения ' : ''}<b class="${delta.mood}">${delta.text}</b> ${suffix}`;
+    const config = item.kind === 'cohort' ? cohortSpec(executive.comparisons[1].live, period.end, 30) : {};
+    const agency = renderEntity(item.agency, 'a', 'agencies');
+    const owner = renderEntity(item.owner, 'm', 'people');
+    return `<article class="attention-item" data-alert="${item.kind}">
+      <h3>${copy.title}</h3>
+      <p class="attention-measure"><strong>${drill(copy.key, amountM(item.amount), { ...config, label: copy.title })}</strong>
+        <span>${percent(item.proportion)} ${copy.share}</span></p>
+      <p class="attention-delta">${deltaLine}</p>
+      ${agency || owner ? `<p class="attention-attribution">${agency ? 'Агентство · ' + agency : ''}
+        ${owner ? '<br>Ответственный по портфелю · ' + owner : ''}</p>` : ''}
+      <p class="attention-direction">${copy.direction}</p>
+    </article>`;
+  }).join('');
+  return `<section class="attention-panel" aria-labelledby="attention-title">
+    <div class="section-title"><h2 id="attention-title">Требует внимания</h2>
+      <button type="button" class="panel-link rule-link" data-rule-open>Настроить пороги</button></div>
+    ${count ? `<div class="attention-grid">${alerts}</div>`
+      : `<p class="quiet-alert">${hasData ? 'По выбранным данным нет сигналов по заданным порогам.' : 'Нет данных для оценки.'}</p>`}
+  </section>`;
+}
+
+function portfolioLights(snapshot) {
+  const categories = [
+    { name: 'Срок не наступил', amount: snapshot.aging[0], color: '#b7c8df', key: 'notDue', settings: {} },
+    ...Model.statuses.map((item, index) => ({
+      name: item.name, amount: snapshot.risk[index], color: ['#78aa9d', '#d2ab5d', '#ce7b63'][index],
+      key: 'status', settings: { index, label: item.name }
+    }))
+  ];
+  return `<div class="status-bar portfolio-status" aria-hidden="true">${categories.map(item =>
+    `<span style="background:${item.color};width:${snapshot.total ? 100 * item.amount / snapshot.total : 0}%"></span>`).join('')}</div>
+    <ul class="risk-list">${categories.map(item => `<li><span class="risk-label">${dot(item.color)}${item.name}</span>
+      <span class="status-number">${drill(item.key, amountM(item.amount), item.settings)} <span>${percent(snapshot.total ? item.amount / snapshot.total : null)}</span></span></li>`).join('')}</ul>`;
+}
+function overview(data, executive) {
   const { last } = data.movement;
-  const prev = data.compare;
+  const yoy = executive.yearBefore;
   return `<section class="metrics" aria-label="Ключевые показатели">
-    ${kpi('total', last.total, prev.total, 'money', 0)}
-    ${kpi('overdue', last.overdue, prev.overdue, 'money', -1, 'Просрочка')}
-    ${kpi('share', last.share, prev.share, 'percent', -1)}
-    ${kpi('critical', last.critical, prev.critical, 'money', -1)}
-    ${kpi('ontime', data.settlement.onTime, data.previousSettlement.onTime, 'percent', 1)}
-    ${kpi('delay', data.settlement.delay, data.previousSettlement.delay, 'days', -1, 'Задержка оплат')}
+    ${stockMetric('total', last.total, yoy.total, yoy)}
+    ${stockMetric('overdue', last.overdue, yoy.overdue, yoy)}
+    ${stockMetric('share', last.share, yoy.share, yoy, true)}
     </section>
+    ${attention(executive, Boolean(last.total || data.movement.first.total || data.settlement.volume || data.movement.cash || executive.comparisons[0].count))}
+    ${performance(data, executive)}
     <div class="overview-grid">
-      <article class="panel trend-panel">${heading('Динамика ДЗ', '', '<span class="panel-unit">млн ₽</span>')}
-        ${chartShell('trend', trendSeries)}</article>
+      <article class="panel cohort-overview">${heading('Погашение по когортам', '', detailsLink('discipline', 'Все когорты'))}
+        <div class="horizon-picker" role="group" aria-label="Горизонт погашения">${checkpointLabels.map((label, index) =>
+          `<button type="button" class="button" data-horizon="${index}" aria-pressed="${index === horizon}">${label}</button>`).join('')}</div>
+        <div id="executive-cohort"></div>
+      </article>
+      <article class="panel">${heading('Задолженность по светофору', '', detailsLink('risk', 'Риски'))}
+        ${portfolioLights(last)}</article>
       ${overviewWaterfall(data.movement)}
-      <article class="panel overview-aging">${heading('Давность просрочки', '', '<span class="panel-unit">млн ₽</span>')}
-        ${ageBlock(last, true)}</article>
-      <article class="panel">${heading('Светофор просрочки', '', detailsLink('risk', 'Риски'))}
-        ${statusBlock(last, true)}</article>
-      ${overviewCohorts(data)}
-      ${overviewAgencies(data)}
-    </div>
-    ${insights(data)}`;
+    </div>`;
+}
+
+function historyView(data) {
+  return `<div class="stack"><article class="panel trend-panel">
+    ${heading('Динамика ДЗ за 6 месяцев', 'Остатки на конец месяца или на выбранную дату среза, млн ₽.')}
+    ${chartShell('trend', trendSeries)}</article>
+    <article class="panel">${heading('Остатки по датам')}
+      ${region('Исторические срезы', `<table><thead><tr><th scope="col">Дата среза</th><th scope="col" class="number">Общая ДЗ</th>
+        <th scope="col" class="number">Просрочка</th><th scope="col" class="number">Доля просрочки</th></tr></thead>
+      <tbody>${data.trend.slice().reverse().map(point => {
+        const settings = { start: point.date, end: point.date };
+        return `<tr><th scope="row">${fullDate(point.date)}</th><td class="number">${drill('total', amountM(point.total), settings)}</td>
+          <td class="number">${drill('overdue', amountM(point.overdue), settings)}</td><td class="number">${drill('share', percent(point.share), settings)}</td></tr>`;
+      }).join('')}</tbody></table>`)}</article></div>`;
+}
+function executiveCohortPlot(executive) {
+  const panel = $('#executive-cohort');
+  const matched = executive.comparisons[horizon];
+  if (!matched.count) {
+    panel.innerHTML = '<p class="quiet-alert">Нет сопоставимых зрелых когорт для этого горизонта.</p>';
+    return;
+  }
+  const series = [['База сравнения', '#8795aa'], ['Текущий срез', '#346ca9']];
+  panel.innerHTML = chartShell('executive', series);
+  const cohortLabel = row => monthName(row.month) + ' ' + jsDate(row.month).getUTCFullYear();
+  chartPlot('executive', executive.balancedCohorts.map((live, index) => {
+    const prior = executive.comparisonCohorts[index];
+    const valid = live.checkpoints[horizon] && prior?.checkpoints[horizon];
+    const offset = Model.offsets[horizon];
+    return { short: shortMonth(live.month), label: valid ? cohortLabel(live) + ' / ' + cohortLabel(prior) : cohortLabel(live), values: valid
+      ? [prior.checkpoints[horizon].ratio, live.checkpoints[horizon].ratio] : [null, null],
+      details: () => valid ? [drill('cohort', cohortLabel(prior) + ' · ' + percent(prior.checkpoints[horizon].ratio),
+        { ...cohortRange(prior, period.previousEnd), offset, label: monthName(prior.month) + ' · ' + checkpointLabels[horizon] }),
+        drill('cohort', cohortLabel(live) + ' · ' + percent(live.checkpoints[horizon].ratio),
+        { ...cohortRange(live, period.end), offset, label: monthName(live.month) + ' · ' + checkpointLabels[horizon] })] : []
+    };
+  }), series, true);
 }
 
 function overdueSteps(value) {
@@ -1201,39 +1456,6 @@ function checkpointCell(row, rowIndex, columnIndex, heat) {
   const id = register('cohort', { ...cohortRange(row, period.end), offset: Model.offsets[columnIndex], label });
   return `<td class="heat" style="--heat:${heat(check.ratio)}"><button type="button" class="checkpoint" data-drill="${id}" title="${tip('cohort')}" aria-label="${label}, ${percent(check.ratio)}. Открыть счета">${percent(check.ratio)}</button></td>`;
 }
-function overviewCohorts(data) {
-  const heat = ratio => ratio >= .90 ? '#b5d5c6' : ratio >= .75 ? '#e5d9bb' : '#dcc5b5';
-  const recent = data.cohorts.slice(-4);
-  const start = data.cohorts.length - recent.length;
-  return `<article class="panel">
-    ${heading('Качество погашения', '', detailsLink('discipline', 'Все когорты'))}
-    <table class="overview-table compact-cohorts" aria-label="Погашение по четырём последним когортам">
-      <thead><tr><th scope="col">Когорта</th>${checkpointLabels.slice(0, 3).map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
-      <tbody>${recent.map((row, i) => `<tr><th scope="row">${monthName(row.month)}</th>
-        ${[0, 1, 2].map(column => checkpointCell(row, start + i, column, heat)).join('')}</tr>`).join('')}</tbody>
-    </table><p class="cohort-detail" role="status"></p></article>`;
-}
-function overviewAgencies(data) {
-  const rows = data.agencies.slice(0, 3).filter(item => item.snapshot.overdue > 0).map(item => ({
-    name: `<button type="button" class="risk-button" data-entity="a" data-target-tab="agencies" data-value="${item.id}">${item.name}</button>`,
-    overdue: item.snapshot.overdue, critical: item.snapshot.critical, invoices: item.portfolio
-  }));
-  const remaining = data.agencies.slice(rows.length);
-  if (rows.length && remaining.length) rows.push({
-    name: 'Остальные', overdue: total(remaining, item => item.snapshot.overdue),
-    critical: total(remaining, item => item.snapshot.critical), invoices: remaining.flatMap(item => item.portfolio)
-  });
-  return `<article class="panel">
-    ${heading('Агентства с наибольшей просрочкой', '', detailsLink('agencies', 'К агентствам'))}
-    ${rows.length ? `<table class="overview-table agency-summary" aria-label="Агентства с наибольшей просрочкой, в миллионах рублей">
-      <thead><tr><th scope="col">Агентство</th><th class="number" scope="col">Просрочка</th><th class="number" scope="col" title="Критическая задолженность">Крит. ДЗ</th></tr></thead>
-      <tbody>${rows.map(row => `<tr><th scope="row">${row.name}</th>
-        <td class="number">${drill('overdue', mln(row.overdue), { invoices: row.invoices })}</td>
-        <td class="number ${row.critical ? 'is-critical' : ''}">${drill('critical', mln(row.critical), { invoices: row.invoices })}</td></tr>`).join('')}</tbody>
-    </table><p class="panel-unit table-unit">Суммы в млн ₽</p>` : '<p class="subtle">Просроченной задолженности нет.</p>'}
-    </article>`;
-}
-
 function chartShell(id, series) {
   const legend = `<div class="legend">${series.map(([name, color]) => `<span>${dot(color)}${name}</span>`).join('')}</div>`;
   return `${id === 'trend' ? '' : legend}<div class="chart" data-chart="${id}"><canvas aria-hidden="true"></canvas>
@@ -1261,7 +1483,7 @@ function chartPlot(id, points, series, percentAxis = false) {
   controls.style.setProperty('--points', points.length);
   controls.innerHTML = points.map((point, index) => {
     const label = `${point.label}. ${series.map(([name], i) => name + ' ' + format(point.values[i])).join('. ')}. Открыть детализацию`;
-    return `<button type="button" aria-label="${label}" aria-pressed="false" data-point="${index}"></button>`;
+    return `<button type="button" aria-label="${label}" aria-pressed="false" data-point="${index}"${point.values.every(value => value === null) ? ' disabled' : ''}></button>`;
   }).join('');
   function show(index) {
     active = index;
@@ -1294,7 +1516,7 @@ function chartPlot(id, points, series, percentAxis = false) {
     const x = index => left + spacing * (index + .5);
     const y = value => bottom - (bottom - top) * value * scale / (step * 4);
     ctx.font = '12px system-ui, sans-serif';
-    ctx.fillStyle = '#bfc1c8';
+    ctx.fillStyle = '#526177';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     for (let mark = 0; mark <= 4; mark++) {
@@ -1303,7 +1525,7 @@ function chartPlot(id, points, series, percentAxis = false) {
       ctx.setLineDash(mark ? [3, 4] : []);
       ctx.moveTo(left, markY);
       ctx.lineTo(right, markY);
-      ctx.strokeStyle = '#43464d';
+      ctx.strokeStyle = '#d7e0eb';
       ctx.stroke();
       ctx.fillText(whole.format(mark * step) + (percentAxis ? '%' : ''), left - 6, markY);
     }
@@ -1314,12 +1536,12 @@ function chartPlot(id, points, series, percentAxis = false) {
       ctx.lineTo(x(points.length - 1), bottom);
       ctx.lineTo(x(0), bottom);
       ctx.closePath();
-      ctx.fillStyle = color;
+      ctx.fillStyle = index ? '#bd906b' : '#aac0dc';
       ctx.fill();
     });
     if (active !== null) {
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = '#b7bdc8';
+      ctx.strokeStyle = '#889bb6';
       ctx.beginPath();
       ctx.moveTo(x(active), top);
       ctx.lineTo(x(active), bottom);
@@ -1351,7 +1573,7 @@ function chartPlot(id, points, series, percentAxis = false) {
       });
     });
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#bfc1c8';
+    ctx.fillStyle = '#526177';
     ctx.font = `${width < 400 ? 10 : 12}px system-ui, sans-serif`;
     const stride = points.length > 7 && width < 500 ? 2 : 1;
     points.forEach((point, i) => {
@@ -1382,7 +1604,7 @@ function overviewChart(data) {
 }
 function yearSeries() {
   const year = jsDate(period.end).getUTCFullYear();
-  return [[String(year - 1), '#949caf'], [String(year), '#9ccbb9']];
+  return [[String(year - 1), '#8492a8'], [String(year), '#316ba4']];
 }
 function disciplineChart(data) {
   chartPlot('annual', data.cohorts.map((row, i) => {
@@ -1599,7 +1821,7 @@ function peopleView(data) {
       ['Общая ДЗ', 'Просрочка', 'Критическая ДЗ', 'Оплачено в срок'], rows,
       (person, settings) => [drill('total', amountM(person.snapshot.total), settings), drill('overdue', amountM(person.snapshot.overdue), settings),
         drill('critical', amountM(person.snapshot.critical), settings), drill('ontime', percent(person.context.onTime), settings)])}
-    ${personTable('Контролируемые действия', 'Напоминания и эскалации по задачам со сроком в периоде.',
+    ${personTable('Контролируемые действия', 'Работа сотрудника оценивается по соблюдению сроков напоминаний и эскалаций за период.',
       ['Напоминания вовремя', 'Эскалации вовремя'], rows, (person, settings) => [
         taskMetric(person.reminders, 'reminder', settings), taskMetric(person.escalations, 'escalation', settings)])}
     ${personTable('Контекст портфеля', 'Условия оплаты, объём к оплате и самая крупная причина открытой просрочки.',
@@ -1769,6 +1991,7 @@ function render() {
   period = Model.range(Model.fromISO(filters.d), filters.p, Model.comparisons.find(item => item.id === filters.c));
   scope = Model.select(filters, period.end);
   current = Model.report(scope, period);
+  executiveData = activeTab === 'overview' ? Model.executive(scope, period, current, rules) : null;
   $('#page-title').textContent = panels[activeTab];
   const month = monthName(period.end);
   controls.p.options[0].textContent = month;
@@ -1783,11 +2006,17 @@ function render() {
     if (link.dataset.tab === activeTab) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  const renderers = { overview, discipline, movement, risk, agencies: agencyView, people: peopleView };
+  const renderers = { discipline, movement, risk, agencies: agencyView, people: peopleView, history: historyView };
   const viewsWithNavigation = ['agencies', 'people'];
-  view.innerHTML = scope.length || viewsWithNavigation.includes(activeTab) ? renderers[activeTab](current)
-    : empty('По этому сочетанию фильтров нет счетов. Измените один из фильтров.');
-  if (scope.length && activeTab === 'overview') overviewChart(current);
+  if (activeTab === 'overview') {
+    view.innerHTML = scope.length ? overview(current, executiveData)
+      : attention(executiveData, false);
+    if (scope.length) executiveCohortPlot(executiveData);
+  } else {
+    view.innerHTML = scope.length || viewsWithNavigation.includes(activeTab) ? renderers[activeTab](current)
+      : empty('По этому сочетанию фильтров нет счетов. Измените один из фильтров.');
+  }
+  if (scope.length && activeTab === 'history') overviewChart(current);
   if (scope.length && activeTab === 'discipline') disciplineChart(current);
 }
 function drillChanged(focus) {
@@ -1797,6 +2026,17 @@ function drillChanged(focus) {
   ($('#drill-body ' + focus) ?? $('#drill-title')).focus({ preventScroll: true });
 }
 document.addEventListener('click', event => {
+  const point = event.target.closest('[data-horizon]');
+  if (point) {
+    horizon = Number(point.dataset.horizon);
+    render();
+    $('[data-horizon="' + horizon + '"]').focus({ preventScroll: true });
+    return;
+  }
+  if (event.target.closest('[data-rule-open]')) {
+    showRules();
+    return;
+  }
   const tab = event.target.closest('[data-tab]');
   if (tab && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
@@ -1877,6 +2117,20 @@ $('#filters').addEventListener('reset', event => {
   for (const [key, control] of Object.entries(controls)) control.value = defaults[key];
   filterUpdate('Фильтры сброшены');
 });
+$('#alert-settings').addEventListener('click', event => {
+  if (event.target.closest('[data-rule-close]')) $('#alert-settings').close();
+  if (event.target.closest('[data-rule-reset]')) {
+    for (const [key, value] of Object.entries(defaultRules)) $('#rules-form').elements[key].value = value;
+  }
+});
+$('#rules-form').addEventListener('submit', event => {
+  event.preventDefault();
+  rules = Object.fromEntries(Object.keys(ruleFields).map(key => [key, event.currentTarget.elements[key].valueAsNumber]));
+  try { localStorage.setItem(ruleStorage, JSON.stringify(rules)); } catch {}
+  $('#alert-settings').close();
+  render();
+  $('[data-rule-open]')?.focus({ preventScroll: true });
+});
 $('#method-open').addEventListener('click', () => $('#method').showModal());
 window.addEventListener('popstate', () => { restore(); render(); });
 window.addEventListener('hashchange', () => {
@@ -1885,6 +2139,8 @@ window.addEventListener('hashchange', () => {
 });
 $('#methods').innerHTML = `
   <dt>Срез и сравнение</dt><dd>Остатки берутся на конец выбранной даты. База сравнения — срез на один, три или двенадцать месяцев раньше. Показатели за период сравниваются с тем же окном, сдвинутым на выбранное число месяцев. Для дат конца месяца сохраняется правило конца месяца.</dd>
+  <dt>Управленческий обзор</dt><dd>Остатки и доля просрочки в верхней строке всегда сравниваются с аналогичной датой прошлого года. Таблица результативности сравнивает выбранный период с базой из фильтров. Для когорт сравниваются пары месячных групп за шесть месяцев до двух срезов. Для каждого горизонта в обе стороны входят только пары с полным наблюдением. Доли взвешены по номиналу счетов.</dd>
+  <dt>Требует внимания</dt><dd>Сигналы рассчитываются по сумме, доле критической просрочки, росту доли общей просрочки год к году, погашению старой просрочки и падению D+30. Из общих и критических остатков в блок попадает один сигнал, критический приоритетнее. Суммы сигналов не складываются. Для каждого сигнала указаны крупнейшие доли по агентству и портфелю ответственного. Настроенные пороги действуют в этом браузере.</dd>
   <dt>Светофор</dt><dd>«Согласован срок» — действует первая договорённость. «Переносы» — дата уже менялась или согласованный срок пропущен. «Критическая» — 91+ день после срока по договору, 14+ дней после согласованной даты либо 61+ день по договору с пропущенной договорённостью. Давность считается независимо от статуса. Фильтр по светофору фиксирует состав счетов на дату среза.</dd>
   <dt>Когорты</dt><dd>Счета сгруппированы по месяцу договорной оплаты. D0 — дата по договору. D+30, D+60 и D+90 — даты через соответствующее число дней. В ячейке — сумма накопленных оплат к контрольным датам ÷ номинал счетов когорты. Если хотя бы один счёт ещё не достиг срока наблюдения, ячейка незрелая. Год к году сопоставлены одинаковые месяцы и горизонты.</dd>
   <dt>Контролируемые действия</dt><dd>Напоминание запланировано за три дня до срока, если накануне счёт открыт. Эскалация запланирована на 7-й день просрочки, если на 6-й день остался долг. Своевременность оценивается по сроку задачи.</dd>
